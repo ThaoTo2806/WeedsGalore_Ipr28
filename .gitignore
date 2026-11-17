@@ -1,0 +1,13 @@
+**/__pycache__/
+weedmap_tiles_full/
+exp09_20261106T064320Z_evidence/
+exp10/
+# Evidence archives
+doc/*.zip
+doc/*.7z
+doc/*.rar
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.safetensors

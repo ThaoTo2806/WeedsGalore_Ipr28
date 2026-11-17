@@ -1,0 +1,12 @@
+arm,seed,config_available,split_hash,epochs,batch_size,grad_accum_steps,lr,weight_bg,weight_crop,weight_weed,dice_weight,lr_schedule,warmup_epochs,min_lr_ratio,ema_decay,input_scale,use_multiscale_fusion
+RAW_LLR,0,True,675667edf3f35f16,100,8,1,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+NO_LLR,0,True,675667edf3f35f16,100,8,4,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+RAW_LLR,1,True,675667edf3f35f16,100,8,1,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+NO_LLR,1,True,675667edf3f35f16,100,8,4,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+RAW_LLR,2,True,675667edf3f35f16,100,8,1,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+NO_LLR,2,True,675667edf3f35f16,100,8,4,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+RAW_LLR,3,True,675667edf3f35f16,100,8,1,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+NO_LLR,3,True,675667edf3f35f16,100,8,4,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+RAW_LLR,4,True,675667edf3f35f16,100,8,1,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+NO_LLR,4,True,675667edf3f35f16,100,8,4,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
+F1_LLR,0,True,675667edf3f35f16,100,8,4,0.0003,0.9,1.0,1.3,0.3,cosine,5,0.01,0.99,1.0,True
