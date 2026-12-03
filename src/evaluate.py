@@ -66,8 +66,11 @@ def main(_):
         net = UNet(in_channels=FLAGS.in_channels, num_classes=FLAGS.num_classes)
         print("Architecture: U-Net")
     elif FLAGS.segformer:
+        # The from-scratch encoder only implements b0; b1/b2 need the HF MiT structure. Weights are
+        # fully overwritten by the strict checkpoint load below, so only the structure matters.
+        pretrained_arch = FLAGS.pretrained_backbone or FLAGS.backbone != 'b0'
         net = SegFormer5Band(num_classes=FLAGS.num_classes,
-                             pretrained_backbone=FLAGS.pretrained_backbone,
+                             pretrained_backbone=pretrained_arch,
                              in_channels=FLAGS.in_channels,
                              use_low_level_refine=FLAGS.use_low_level_refine,
                              use_multiscale_fusion=FLAGS.use_multiscale_fusion,
@@ -95,6 +98,8 @@ def main(_):
     # load checkpoint
     model_weights_dir = FLAGS.ckpt
     model_dict = torch.load(model_weights_dir, map_location=device)
+    if isinstance(model_dict, dict) and 'model' in model_dict and 'optimizer' in model_dict:
+        model_dict = model_dict['model']  # full training state (last.pth)
     # thop.profile() (used in train.py's measure_model_stats to count FLOPs) registers
     # 'total_ops'/'total_params' buffers on every submodule to do its counting. These get
     # saved into the checkpoint's state_dict as a side effect, but a freshly-constructed
@@ -104,7 +109,7 @@ def main(_):
         print(f"Stripping {len(thop_keys)} thop profiling buffer(s) from checkpoint (harmless, not model weights)")
         for k in thop_keys:
             del model_dict[k]
-    net.load_state_dict(model_dict)
+    net.load_state_dict(model_dict, strict=True)
 
     # Dataset and dataloader
     dataset_path = FLAGS.dataset_path
@@ -152,7 +157,6 @@ def main(_):
 
         # calculate metric
         evaluator.update(pred, labels)
-        scene_scores = evaluator(pred, labels)
         mcce.update(out, labels)
         confmat.update(pred, labels)
 
