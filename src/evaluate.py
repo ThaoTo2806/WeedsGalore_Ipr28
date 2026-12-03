@@ -37,6 +37,8 @@ flags.DEFINE_boolean('spectral_guided', False, 'set True if the checkpoint was t
 flags.DEFINE_boolean('segformer', False, 'set True if the checkpoint was trained with SegFormer5Band')
 flags.DEFINE_boolean('use_low_level_refine', True, 'must match the SegFormer checkpoint architecture')
 flags.DEFINE_boolean('use_multiscale_fusion', True, 'must match the SegFormer checkpoint architecture')
+flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2'], 'must match the SegFormer checkpoint architecture')
+flags.DEFINE_string('backbone', 'b0', 'SegFormer MiT backbone (b0/b1/b2), must match the checkpoint')
 flags.DEFINE_boolean('unet', False, 'set True if the checkpoint was trained with U-Net')
 flags.DEFINE_boolean('pretrained_backbone', False, 'set True if SegFormer used pretrained MiT-B0')
 flags.DEFINE_boolean('use_attention', False, 'set True if the checkpoint was trained with '
@@ -68,8 +70,9 @@ def main(_):
                              pretrained_backbone=FLAGS.pretrained_backbone,
                              in_channels=FLAGS.in_channels,
                              use_low_level_refine=FLAGS.use_low_level_refine,
-                             use_multiscale_fusion=FLAGS.use_multiscale_fusion)
-        print(f"Architecture: SegFormer ({FLAGS.in_channels}-channel, "
+                             use_multiscale_fusion=FLAGS.use_multiscale_fusion,
+                             llr_source=FLAGS.llr_source, backbone=FLAGS.backbone)
+        print(f"Architecture: SegFormer-{FLAGS.backbone} llr_source={FLAGS.llr_source} ({FLAGS.in_channels}-channel, "
               f"LowLevelRefine={FLAGS.use_low_level_refine}, "
               f"MultiScaleFusion={FLAGS.use_multiscale_fusion})")
     elif FLAGS.spectral_guided:

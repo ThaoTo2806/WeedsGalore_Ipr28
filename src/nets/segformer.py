@@ -230,8 +230,10 @@ class SegFormer5Band(nn.Module):
     # llr_source (controls requested in the review): 'raw' = LiteSent (raw 5-band branch);
     # 'none' = same 1/2-resolution refine decoder WITHOUT any low-level input;
     # 'f1' = low-level input is the MiT stage-1 feature F1 (upsampled x2) instead of raw bands.
-    if llr_source not in ('raw', 'none', 'f1'):
-      raise ValueError('llr_source must be raw, none or f1')
+    # 'encoder_h2' = encoder-only H/2 control: F1 is projected at 1/4 res, upsampled to the
+    # raw-LLR grid (stride-2 output) and refined by a depthwise 3x3; no raw pixels are used.
+    if llr_source not in ('raw', 'none', 'f1', 'encoder_h2'):
+      raise ValueError('llr_source must be raw, none, f1 or encoder_h2')
     self.llr_source = llr_source
     if use_low_level_refine:
       refine_in = decoder_dim + (0 if llr_source == 'none' else low_level_channels)
@@ -240,6 +242,18 @@ class SegFormer5Band(nn.Module):
       elif llr_source == 'f1':
         self.low_level = nn.Sequential(
           nn.Conv2d(dims[0], low_level_channels, kernel_size=1, bias=False),
+          nn.BatchNorm2d(low_level_channels),
+          nn.ReLU(inplace=True),
+        )
+      elif llr_source == 'encoder_h2':
+        self.low_level = nn.Sequential(
+          nn.Conv2d(dims[0], low_level_channels, kernel_size=1, bias=False),
+          nn.BatchNorm2d(low_level_channels),
+          nn.ReLU(inplace=True),
+        )
+        self.low_level_refine_h2 = nn.Sequential(
+          nn.Conv2d(low_level_channels, low_level_channels, kernel_size=3, padding=1,
+                    groups=low_level_channels, bias=False),
           nn.BatchNorm2d(low_level_channels),
           nn.ReLU(inplace=True),
         )
@@ -282,6 +296,10 @@ class SegFormer5Band(nn.Module):
       elif self.llr_source == 'f1':
         f1_up = F.interpolate(feature1, size=half_size, mode='bilinear', align_corners=False)
         parts = [coarse_up, self.low_level(f1_up)]
+      elif self.llr_source == 'encoder_h2':
+        low = F.interpolate(self.low_level(feature1), size=half_size,
+                            mode='bilinear', align_corners=False)
+        parts = [coarse_up, self.low_level_refine_h2(low)]
       else:
         parts = [coarse_up]
       coarse = self.refine(torch.cat(parts, dim=1))

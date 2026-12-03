@@ -98,8 +98,9 @@ flags.DEFINE_boolean('dlv3p_do', False, 'set True to use probabilistic variant o
 flags.DEFINE_boolean('segformer', False, 'set True to use the 5-band SegFormer architecture')
 flags.DEFINE_boolean('use_low_level_refine', True, 'use the raw-input LowLevelRefine branch in SegFormer')
 flags.DEFINE_boolean('use_multiscale_fusion', True, 'use multi-scale feature fusion in SegFormer')
-flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1'], 'input of the 1/2-res refine decoder: '
-                  'raw bands (LiteSent), none (decoder-1/2 only), f1 (MiT stage-1 feature)')
+flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2'], 'input of the 1/2-res refine decoder: '
+                  'raw bands (LiteSent), none (decoder-1/2 only), f1 (MiT stage-1 feature), '
+                  'encoder_h2 (encoder-only H/2 control: projected F1 + depthwise refine, no raw pixels)')
 flags.DEFINE_boolean('unet', False, 'set True to use the U-Net baseline')
 flags.DEFINE_boolean('spectral_guided', True, 'set True to use the spectral-guided architecture: ResNet34 RGB backbone '
                      '+ tiny NIR/RE spectral branch (Spectral Gate, replaces CBAM) + Lite-ASPP')

@@ -18,7 +18,7 @@ def define_model_flags():
     flags.DEFINE_boolean('ccmc', True, 'checkpoint is a CCMCSegFormer (else SegFormer5Band)')
     flags.DEFINE_boolean('use_low_level_refine', False, 'LLR branch (LiteSent=True, L0/L3=False)')
     flags.DEFINE_boolean('use_multiscale_fusion', True, 'multi-scale decoder fusion')
-    flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1'], 'refine-decoder input (SegFormer5Band)')
+    flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2'], 'refine-decoder input (SegFormer5Band)')
     flags.DEFINE_enum('prior_mode', 'none', ['none', 'ndvi', 'learned_veg', 'learned_weed',
                                              'learned_free', 'gt_veg', 'gt_weed'],
                       'prior mode used at TRAIN time (architecture)')
