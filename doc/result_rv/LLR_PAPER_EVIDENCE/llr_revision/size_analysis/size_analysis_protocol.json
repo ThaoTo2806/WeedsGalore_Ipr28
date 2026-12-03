@@ -1,0 +1,109 @@
+{
+  "instance_source": "official_dataset_instance_masks",
+  "instance_source_counts": {
+    "official": 156
+  },
+  "n_images": 156,
+  "image_size": [
+    600,
+    600
+  ],
+  "area_unit": "pixels",
+  "bin_reference_split": "train",
+  "quantiles": [
+    0.3333333333333333,
+    0.6666666666666666
+  ],
+  "edges": [
+    45.0,
+    147.0
+  ],
+  "bin_definition": {
+    "small": "area <= q33",
+    "medium": "q33 < area <= q67",
+    "large": "area > q67"
+  },
+  "split_counts": {
+    "train": {
+      "n_images": 104,
+      "n_instances": 6509,
+      "n_small": 2188,
+      "n_medium": 2160,
+      "n_large": 2161,
+      "area_quantiles_px": [
+        3.0,
+        19.0,
+        34.0,
+        79.0,
+        215.0,
+        536.2,
+        8068.0
+      ]
+    },
+    "val": {
+      "n_images": 26,
+      "n_instances": 1808,
+      "n_small": 620,
+      "n_medium": 567,
+      "n_large": 621,
+      "area_quantiles_px": [
+        4.0,
+        18.7,
+        32.0,
+        87.0,
+        235.2,
+        580.8,
+        5009.0
+      ]
+    },
+    "test": {
+      "n_images": 26,
+      "n_instances": 1712,
+      "n_small": 622,
+      "n_medium": 501,
+      "n_large": 589,
+      "area_quantiles_px": [
+        4.0,
+        19.0,
+        31.0,
+        77.0,
+        238.5,
+        653.7,
+        6803.0
+      ]
+    }
+  },
+  "historical_comparison": [
+    {
+      "path": "doc/exp01_results/results/exp01/instance_bins.json",
+      "source": "official",
+      "edges": [
+        45.0,
+        147.0
+      ],
+      "same_edges": true
+    },
+    {
+      "path": "doc/exp01_results/results/instance_bins.json",
+      "source": "official",
+      "edges": [
+        45.0,
+        147.0
+      ],
+      "same_edges": true
+    },
+    {
+      "path": "doc/exp02_results/results/exp02/instance_bins.json",
+      "source": "official",
+      "edges": [
+        45.0,
+        147.0
+      ],
+      "same_edges": true
+    }
+  ],
+  "connected_component_fallback": false,
+  "test_status": "exploratory_previously_exposed",
+  "training_executed": false,
+  "inference_executed": false
+}

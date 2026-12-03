@@ -1,0 +1,88 @@
+{
+  "seed": 0,
+  "tta": "none",
+  "selection_metric": "per_image_weed_iou_difference",
+  "representative_rule": "closest_to_median_raw_minus_baseline",
+  "strong_rule": "maximum_raw_minus_baseline",
+  "failure_rule": "minimum_raw_minus_baseline",
+  "negative_failure_exists": false,
+  "rgb_channels_assumed": [
+    0,
+    1,
+    2
+  ],
+  "rgb_channel_order_verified": false,
+  "display_percentile_stretch": [
+    1,
+    99
+  ],
+  "zoom_window_px": 128,
+  "zoom_selection": "median/max/min small-instance recall gain",
+  "test_status": "exploratory_previously_exposed",
+  "training_executed": false,
+  "inference_executed": false,
+  "cases": {
+    "representative": {
+      "name": "2023-05-25_0170",
+      "weed_iou": {
+        "B2_NO_LLR": 25.46728971962617,
+        "B2_ENCODER_H2": 28.08764940239044,
+        "B2_F1_LLR": 24.77396021699819,
+        "B2_RAW_LLR": 30.045871559633028
+      },
+      "raw_vs_baseline_pp": 4.5785818400068585,
+      "raw_vs_f1_pp": 5.271911342634837,
+      "bounds_xyxy": [
+        0,
+        14,
+        128,
+        142
+      ],
+      "selected_instance": {
+        "instance_id": 6,
+        "area_px": 15,
+        "recall_delta_pp": 0.0
+      }
+    },
+    "strong_improvement": {
+      "name": "2023-05-25_0681",
+      "weed_iou": {
+        "B2_NO_LLR": 45.09090909090909,
+        "B2_ENCODER_H2": 52.37603305785124,
+        "B2_F1_LLR": 48.055987558320375,
+        "B2_RAW_LLR": 56.18393234672305
+      },
+      "raw_vs_baseline_pp": 11.093023255813954,
+      "raw_vs_f1_pp": 8.127944788402672,
+      "bounds_xyxy": [
+        76,
+        472,
+        204,
+        600
+      ],
+      "selected_instance": {
+        "instance_id": 64,
+        "area_px": 13,
+        "recall_delta_pp": 53.846153846153854
+      }
+    },
+    "failure": {
+      "name": "2023-06-15_0169",
+      "weed_iou": {
+        "B2_NO_LLR": 75.8719116067318,
+        "B2_ENCODER_H2": 75.91608511001557,
+        "B2_F1_LLR": 77.13320761551657,
+        "B2_RAW_LLR": 77.15027554048325
+      },
+      "raw_vs_baseline_pp": 1.27836393375145,
+      "raw_vs_f1_pp": 0.017067924966681858,
+      "bounds_xyxy": [
+        236,
+        236,
+        364,
+        364
+      ],
+      "selected_instance": null
+    }
+  }
+}

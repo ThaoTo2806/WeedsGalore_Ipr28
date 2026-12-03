@@ -1,0 +1,53 @@
+{
+  "arm": "B2_RAW_LLR",
+  "n_seeds": 5,
+  "split_hash": "675667edf3f35f16",
+  "num_params": 24607827,
+  "checkpoint_type": "final_ema.pth",
+  "mean_final_ema_val_miou": 84.11802978515625,
+  "std_final_ema_val_miou": 0.39031309119763463,
+  "min_final_ema_val_miou": 83.42830657958984,
+  "max_final_ema_val_miou": 84.385986328125,
+  "seeds": [
+    {
+      "seed": 0,
+      "best_val_miou": 84.48777770996094,
+      "best_epoch": 63,
+      "final_val_miou": 84.33454895019531,
+      "final_ema_val_miou": 84.28572082519531,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_RAW_LLR/seed0/final_ema.pth"
+    },
+    {
+      "seed": 1,
+      "best_val_miou": 84.654296875,
+      "best_epoch": 59,
+      "final_val_miou": 84.09078979492188,
+      "final_ema_val_miou": 84.2180404663086,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_RAW_LLR/seed1/final_ema.pth"
+    },
+    {
+      "seed": 2,
+      "best_val_miou": 84.64263153076172,
+      "best_epoch": 63,
+      "final_val_miou": 84.26464080810547,
+      "final_ema_val_miou": 84.2720947265625,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_RAW_LLR/seed2/final_ema.pth"
+    },
+    {
+      "seed": 3,
+      "best_val_miou": 84.49172973632812,
+      "best_epoch": 70,
+      "final_val_miou": 84.38571166992188,
+      "final_ema_val_miou": 84.385986328125,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_RAW_LLR/seed3/final_ema.pth"
+    },
+    {
+      "seed": 4,
+      "best_val_miou": 83.87493896484375,
+      "best_epoch": 57,
+      "final_val_miou": 83.37539672851562,
+      "final_ema_val_miou": 83.42830657958984,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_RAW_LLR/seed4/final_ema.pth"
+    }
+  ]
+}

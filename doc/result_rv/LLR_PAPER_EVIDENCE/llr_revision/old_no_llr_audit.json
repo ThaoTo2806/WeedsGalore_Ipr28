@@ -1,0 +1,182 @@
+{
+  "arm": "B2_NO_LLR",
+  "current_commit": "5d0c96bdc7c3a99dc37109e071220566229de41a",
+  "tracked_modifications": "",
+  "expected_split": "675667edf3f35f16",
+  "expected_params": 24401155,
+  "flags_pass": 5,
+  "source_pass": 0,
+  "decision": "RETRAIN RECOMMENDED: use current source and frozen training protocol.",
+  "seeds": [
+    {
+      "seed": 0,
+      "config_path": "/kaggle/working/WeedsGalore_Ipr28/doc/exp31/B2_NO_LLR/seed0/run_config.json",
+      "checkpoint_path": "/kaggle/input/datasets/thothanh28/exp31-chkpt/results/exp31/B2_NO_LLR/seed0/final_ema.pth",
+      "config_exists": true,
+      "checkpoint_exists": true,
+      "flags_match": true,
+      "source_verified": false,
+      "checks": {
+        "split_match": true,
+        "params_match": true,
+        "seed_match": true,
+        "epochs_match": true,
+        "llr_disabled": true,
+        "llr_source_none": true,
+        "backbone_b2": true,
+        "checkpoint_nonempty": true,
+        "other_flags_match": true
+      },
+      "flags_differences": {},
+      "old_commit": "66b5470",
+      "old_commit_available": false,
+      "old_env": {
+        "python": "3.13.15",
+        "torch": "2.11.0+cu128",
+        "cuda": "12.8",
+        "numpy": "2.1.3",
+        "transformers": "4.45.2",
+        "gpu": "Tesla T4",
+        "git_commit": "66b5470"
+      },
+      "checkpoint_bytes": 97736267,
+      "checkpoint_sha256": "d295d07e5f888e383112a79e1c113b9991e16e1ac3b665df70c8980956bfdc3b"
+    },
+    {
+      "seed": 1,
+      "config_path": "/kaggle/working/WeedsGalore_Ipr28/doc/exp31/B2_NO_LLR/seed1/run_config.json",
+      "checkpoint_path": "/kaggle/input/datasets/thothanh28/exp31-chkpt/results/exp31/B2_NO_LLR/seed1/final_ema.pth",
+      "config_exists": true,
+      "checkpoint_exists": true,
+      "flags_match": true,
+      "source_verified": false,
+      "checks": {
+        "split_match": true,
+        "params_match": true,
+        "seed_match": true,
+        "epochs_match": true,
+        "llr_disabled": true,
+        "llr_source_none": true,
+        "backbone_b2": true,
+        "checkpoint_nonempty": true,
+        "other_flags_match": true
+      },
+      "flags_differences": {},
+      "old_commit": "66b5470",
+      "old_commit_available": false,
+      "old_env": {
+        "python": "3.13.15",
+        "torch": "2.11.0+cu128",
+        "cuda": "12.8",
+        "numpy": "2.1.3",
+        "transformers": "4.45.2",
+        "gpu": "Tesla T4",
+        "git_commit": "66b5470"
+      },
+      "checkpoint_bytes": 97736267,
+      "checkpoint_sha256": "4f1a3e0e639cd611dafb0a76a53deaceff0e7205e6b9cf362abe3a795cd4053e"
+    },
+    {
+      "seed": 2,
+      "config_path": "/kaggle/working/WeedsGalore_Ipr28/doc/exp31/B2_NO_LLR/seed2/run_config.json",
+      "checkpoint_path": "/kaggle/input/datasets/thothanh28/exp31-chkpt/results/exp31/B2_NO_LLR/seed2/final_ema.pth",
+      "config_exists": true,
+      "checkpoint_exists": true,
+      "flags_match": true,
+      "source_verified": false,
+      "checks": {
+        "split_match": true,
+        "params_match": true,
+        "seed_match": true,
+        "epochs_match": true,
+        "llr_disabled": true,
+        "llr_source_none": true,
+        "backbone_b2": true,
+        "checkpoint_nonempty": true,
+        "other_flags_match": true
+      },
+      "flags_differences": {},
+      "old_commit": "66b5470",
+      "old_commit_available": false,
+      "old_env": {
+        "python": "3.13.15",
+        "torch": "2.11.0+cu128",
+        "cuda": "12.8",
+        "numpy": "2.1.3",
+        "transformers": "4.45.2",
+        "gpu": "Tesla T4",
+        "git_commit": "66b5470"
+      },
+      "checkpoint_bytes": 97736267,
+      "checkpoint_sha256": "b782216fdfbed837478990b53171248444f1a2686eaa29c86464a7a9e9eab999"
+    },
+    {
+      "seed": 3,
+      "config_path": "/kaggle/working/WeedsGalore_Ipr28/doc/exp31/B2_NO_LLR/seed3/run_config.json",
+      "checkpoint_path": "/kaggle/input/datasets/thothanh28/exp31-chkpt/results/exp31/B2_NO_LLR/seed3/final_ema.pth",
+      "config_exists": true,
+      "checkpoint_exists": true,
+      "flags_match": true,
+      "source_verified": false,
+      "checks": {
+        "split_match": true,
+        "params_match": true,
+        "seed_match": true,
+        "epochs_match": true,
+        "llr_disabled": true,
+        "llr_source_none": true,
+        "backbone_b2": true,
+        "checkpoint_nonempty": true,
+        "other_flags_match": true
+      },
+      "flags_differences": {},
+      "old_commit": "66b5470",
+      "old_commit_available": false,
+      "old_env": {
+        "python": "3.13.15",
+        "torch": "2.11.0+cu128",
+        "cuda": "12.8",
+        "numpy": "2.1.3",
+        "transformers": "4.45.2",
+        "gpu": "Tesla T4",
+        "git_commit": "66b5470"
+      },
+      "checkpoint_bytes": 97736267,
+      "checkpoint_sha256": "76b990e3e48acbc4881248cab84a3520473e8a2e59d582f9070fd450aac966bc"
+    },
+    {
+      "seed": 4,
+      "config_path": "/kaggle/working/WeedsGalore_Ipr28/doc/exp31/B2_NO_LLR/seed4/run_config.json",
+      "checkpoint_path": "/kaggle/input/datasets/thothanh28/exp31-chkpt/results/exp31/B2_NO_LLR/seed4/final_ema.pth",
+      "config_exists": true,
+      "checkpoint_exists": true,
+      "flags_match": true,
+      "source_verified": false,
+      "checks": {
+        "split_match": true,
+        "params_match": true,
+        "seed_match": true,
+        "epochs_match": true,
+        "llr_disabled": true,
+        "llr_source_none": true,
+        "backbone_b2": true,
+        "checkpoint_nonempty": true,
+        "other_flags_match": true
+      },
+      "flags_differences": {},
+      "old_commit": "66b5470",
+      "old_commit_available": false,
+      "old_env": {
+        "python": "3.13.15",
+        "torch": "2.11.0+cu128",
+        "cuda": "12.8",
+        "numpy": "2.1.3",
+        "transformers": "4.45.2",
+        "gpu": "Tesla T4",
+        "git_commit": "66b5470"
+      },
+      "checkpoint_bytes": 97736267,
+      "checkpoint_sha256": "0be3dc75dab8d40c793bb01952c387f6d643315ad22824c794900ea2d86a78f3"
+    }
+  ]
+}

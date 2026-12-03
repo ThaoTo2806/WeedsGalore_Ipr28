@@ -1,0 +1,36 @@
+{
+  "arm": "B2_NO_LLR",
+  "seed": 3,
+  "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_NO_LLR/seed3/final_ema.pth",
+  "checkpoint_sha256": "a22809c3beb64df2b763afa1f4cf5f9ff7cc55829a698f2b91e908d9d43b1e0d",
+  "results": {
+    "none": {
+      "arm": "B2_NO_LLR",
+      "seed": 3,
+      "tta": "none",
+      "num_params": 24401155,
+      "n_images": 26,
+      "mIoU": 84.53272843776251,
+      "IoU_bg": 98.3289573630377,
+      "IoU_crop": 77.45475886800126,
+      "IoU_weed": 77.81446908224858,
+      "BF1_crop": 93.21402540286654,
+      "BF1_weed": 90.530197527407,
+      "BF1_fg_mean": 91.87211146513677
+    },
+    "d4": {
+      "arm": "B2_NO_LLR",
+      "seed": 3,
+      "tta": "d4",
+      "num_params": 24401155,
+      "n_images": 26,
+      "mIoU": 84.88785627319781,
+      "IoU_bg": 98.36087938431002,
+      "IoU_crop": 78.13743378321286,
+      "IoU_weed": 78.16525565207054,
+      "BF1_crop": 93.48952721187769,
+      "BF1_weed": 90.86817187924305,
+      "BF1_fg_mean": 92.17884954556037
+    }
+  }
+}

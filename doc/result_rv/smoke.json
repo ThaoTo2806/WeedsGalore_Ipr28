@@ -1,0 +1,79 @@
+{
+  "backbone": "b2",
+  "size": 600,
+  "device": "cuda",
+  "precision": "fp32",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu128",
+  "pretrained": true,
+  "train_check_batch": 2,
+  "latency_batch": 1,
+  "warmup": 10,
+  "runs": 30,
+  "sources": {
+    "baseline": {
+      "params": 24401155,
+      "branch_params": 0,
+      "macs": 24918646528.0,
+      "macs_note": "THOP lower bound: attention matmuls / interpolate / unsupported ops are not counted; do not report as complete FLOPs",
+      "amp": false,
+      "latency_ms_median": 40.31243400004314,
+      "extra_params_vs_baseline": 0,
+      "extra_macs_vs_baseline": 0.0,
+      "extra_params_vs_none": -149120,
+      "extra_macs_vs_none": -13492800000.0
+    },
+    "none": {
+      "params": 24550275,
+      "branch_params": 0,
+      "macs": 38411446528.0,
+      "macs_note": "THOP lower bound: attention matmuls / interpolate / unsupported ops are not counted; do not report as complete FLOPs",
+      "amp": false,
+      "latency_ms_median": 47.23101400009,
+      "extra_params_vs_baseline": 149120,
+      "extra_macs_vs_baseline": 13492800000.0,
+      "extra_params_vs_none": 0,
+      "extra_macs_vs_none": 0.0
+    },
+    "raw": {
+      "params": 24607827,
+      "branch_params": 2256,
+      "macs": 43599766528.0,
+      "macs_note": "THOP lower bound: attention matmuls / interpolate / unsupported ops are not counted; do not report as complete FLOPs",
+      "amp": false,
+      "latency_ms_median": 49.66871299996001,
+      "extra_params_vs_baseline": 206672,
+      "extra_macs_vs_baseline": 18681120000.0,
+      "extra_params_vs_none": 57552,
+      "extra_macs_vs_none": 5188320000.0
+    },
+    "f1": {
+      "params": 24608739,
+      "branch_params": 3168,
+      "macs": 43681846528.0,
+      "macs_note": "THOP lower bound: attention matmuls / interpolate / unsupported ops are not counted; do not report as complete FLOPs",
+      "amp": false,
+      "latency_ms_median": 50.08548900002552,
+      "extra_params_vs_baseline": 207584,
+      "extra_macs_vs_baseline": 18763200000.0,
+      "extra_params_vs_none": 58464,
+      "extra_macs_vs_none": 5270400000.0
+    },
+    "encoder_h2": {
+      "params": 24609267,
+      "branch_params": 3696,
+      "macs": 43517686528.0,
+      "macs_note": "THOP lower bound: attention matmuls / interpolate / unsupported ops are not counted; do not report as complete FLOPs",
+      "amp": false,
+      "latency_ms_median": 50.328234999938104,
+      "extra_params_vs_baseline": 208112,
+      "extra_macs_vs_baseline": 18599040000.0,
+      "extra_params_vs_none": 58992,
+      "extra_macs_vs_none": 5106240000.0
+    }
+  },
+  "status": "PASS",
+  "reasons": [],
+  "encoder_h2_vs_raw_extra_params_ratio": 1.025020850708924,
+  "encoder_h2_vs_raw_extra_macs_ratio": 0.984179850124896
+}

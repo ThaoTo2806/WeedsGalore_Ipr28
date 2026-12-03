@@ -1,0 +1,24 @@
+{
+  "checkpoint_count": 15,
+  "arms": [
+    "B2_RAW_LLR",
+    "B2_F1_LLR",
+    "B2_ENCODER_H2"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "checkpoint_type": "final_ema.pth",
+  "split_hash": "675667edf3f35f16",
+  "planned_tta": [
+    "none",
+    "d4"
+  ],
+  "boundary_implementations": [],
+  "test_status": "exploratory_previously_exposed",
+  "test_inference_executed": false
+}

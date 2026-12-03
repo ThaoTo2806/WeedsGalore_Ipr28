@@ -1,0 +1,28 @@
+{
+  "config_exists": true,
+  "checkpoint_exists": true,
+  "verified_equivalent": false,
+  "split_hash": "675667edf3f35f16",
+  "num_params": 24608739,
+  "flags_differences": {},
+  "old_env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "numpy": "2.1.3",
+    "transformers": "4.45.2",
+    "gpu": "Tesla T4",
+    "git_commit": "66b5470"
+  },
+  "current_env": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "numpy": "2.1.3",
+    "transformers": "4.45.2",
+    "gpu": "Tesla T4",
+    "git_commit": "5d0c96b"
+  },
+  "checkpoint": "/kaggle/input/datasets/thothanh28/exp31-chkpt/results/exp31/B2_F1_LLR/seed0/final_ema.pth",
+  "flags_match": true
+}

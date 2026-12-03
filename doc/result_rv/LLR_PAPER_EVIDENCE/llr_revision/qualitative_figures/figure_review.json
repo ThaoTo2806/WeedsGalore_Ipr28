@@ -1,0 +1,36 @@
+{
+  "rgb_channel_order_verified": true,
+  "dataset_channel_order": [
+    "R",
+    "G",
+    "B",
+    "NIR",
+    "RE"
+  ],
+  "rgb_display_channels": [
+    0,
+    1,
+    2
+  ],
+  "rgb_verification_source": "WeedsGaloreDataset source printed in Cell 20",
+  "seed": 0,
+  "tta": "none",
+  "negative_full_image_failure_exists": false,
+  "failure_scope": "seed0, no TTA, eligible test images, Weed IoU",
+  "representative_case": "2023-05-25_0170",
+  "strong_improvement_case": "2023-05-25_0681",
+  "least_improved_case": "2023-06-15_0169",
+  "original_figures_preserved": true,
+  "publication_layout_review_required": true,
+  "notes": [
+    "Use original PNG or PDF, not log screenshots.",
+    "Label least-improved case, not full-image failure.",
+    "Consider adding strong-improvement case to main figure.",
+    "Separate semantic and error-map legends.",
+    "Weed IoU labels refer to full images.",
+    "Representative zoom includes missed small weeds.",
+    "Least-improved zoom uses a central region because no small instance was selected.",
+    "Original RGB panels use per-channel percentile stretch.",
+    "Figure selection is exploratory and outcome-based."
+  ]
+}

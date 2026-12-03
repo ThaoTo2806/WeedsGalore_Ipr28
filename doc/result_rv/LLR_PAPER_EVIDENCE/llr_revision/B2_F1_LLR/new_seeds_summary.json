@@ -1,0 +1,70 @@
+{
+  "arm": "B2_F1_LLR",
+  "n_new_seeds": 4,
+  "split_hash": "675667edf3f35f16",
+  "num_params": 24608739,
+  "mean_final_ema_val_miou": 83.57804679870605,
+  "std_final_ema_val_miou": 0.2454676423386222,
+  "seeds": [
+    {
+      "seed": 1,
+      "best_val_miou": 83.56800079345703,
+      "best_epoch": 91,
+      "final_val_miou": 83.47225189208984,
+      "final_ema_val_miou": 83.51792907714844,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_F1_LLR/seed1/final_ema.pth"
+    },
+    {
+      "seed": 2,
+      "best_val_miou": 83.54317474365234,
+      "best_epoch": 75,
+      "final_val_miou": 83.26506805419922,
+      "final_ema_val_miou": 83.30492401123047,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_F1_LLR/seed2/final_ema.pth"
+    },
+    {
+      "seed": 3,
+      "best_val_miou": 84.04022216796875,
+      "best_epoch": 86,
+      "final_val_miou": 83.90946960449219,
+      "final_ema_val_miou": 83.89801025390625,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_F1_LLR/seed3/final_ema.pth"
+    },
+    {
+      "seed": 4,
+      "best_val_miou": 83.68807220458984,
+      "best_epoch": 81,
+      "final_val_miou": 83.51507568359375,
+      "final_ema_val_miou": 83.59132385253906,
+      "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_revision/B2_F1_LLR/seed4/final_ema.pth"
+    }
+  ],
+  "old_seed0_audit": {
+    "config_exists": true,
+    "checkpoint_exists": true,
+    "verified_equivalent": false,
+    "split_hash": "675667edf3f35f16",
+    "num_params": 24608739,
+    "flags_differences": {},
+    "old_env": {
+      "python": "3.13.15",
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "numpy": "2.1.3",
+      "transformers": "4.45.2",
+      "gpu": "Tesla T4",
+      "git_commit": "66b5470"
+    },
+    "current_env": {
+      "python": "3.13.15",
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "numpy": "2.1.3",
+      "transformers": "4.45.2",
+      "gpu": "Tesla T4",
+      "git_commit": "5d0c96b"
+    },
+    "checkpoint": "/kaggle/input/datasets/thothanh28/exp31-chkpt/results/exp31/B2_F1_LLR/seed0/final_ema.pth",
+    "flags_match": true
+  }
+}

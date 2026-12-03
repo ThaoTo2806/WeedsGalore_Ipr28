@@ -1,0 +1,45 @@
+{
+  "split": "validation",
+  "metric": "final_ema_val_miou",
+  "n_seeds": 5,
+  "encoder_h2_mean": 83.36561584472656,
+  "encoder_h2_sd": 0.18357057469524957,
+  "raw_llr_mean": 84.11802978515625,
+  "raw_llr_sd": 0.39031309119763463,
+  "mean_paired_delta_pp": 0.7524139404296875,
+  "sd_paired_delta_pp": 0.3841983070049892,
+  "raw_llr_wins": 5,
+  "ties": 0,
+  "paired_results": [
+    {
+      "seed": 0,
+      "encoder_h2": 83.39508056640625,
+      "raw_llr": 84.28572082519531,
+      "delta_pp": 0.8906402587890625
+    },
+    {
+      "seed": 1,
+      "encoder_h2": 83.34425354003906,
+      "raw_llr": 84.2180404663086,
+      "delta_pp": 0.8737869262695312
+    },
+    {
+      "seed": 2,
+      "encoder_h2": 83.13275146484375,
+      "raw_llr": 84.2720947265625,
+      "delta_pp": 1.13934326171875
+    },
+    {
+      "seed": 3,
+      "encoder_h2": 83.64228820800781,
+      "raw_llr": 84.385986328125,
+      "delta_pp": 0.7436981201171875
+    },
+    {
+      "seed": 4,
+      "encoder_h2": 83.31370544433594,
+      "raw_llr": 83.42830657958984,
+      "delta_pp": 0.11460113525390625
+    }
+  ]
+}
