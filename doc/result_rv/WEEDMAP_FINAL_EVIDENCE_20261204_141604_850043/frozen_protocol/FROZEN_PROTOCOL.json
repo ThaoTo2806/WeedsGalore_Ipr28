@@ -1,0 +1,234 @@
+{
+  "protocol_version": "weedmap_zero_shot_v1",
+  "status": "FROZEN_PENDING_MODEL_SMOKE_TEST",
+  "frozen_utc": "2026-12-04T13:27:32.097688+00:00",
+  "source_dataset": "WeedsGalore",
+  "target_dataset": "WeedMap RedEdge",
+  "target_crop": "sugar_beet",
+  "source_crop": "maize",
+  "evaluation_type": "exploratory_zero_shot_cross_dataset",
+  "previous_target_dataset_exposure": true,
+  "untouched_independent_test": false,
+  "training": false,
+  "fine_tuning": false,
+  "target_based_model_selection": false,
+  "target_based_threshold_tuning": false,
+  "target_based_normalization": false,
+  "scenes": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "total_frames": 970,
+  "effective_frames": 557,
+  "empty_padding_frames": 413,
+  "scene_inventory": [
+    {
+      "scene": "000",
+      "total_frames": 221,
+      "effective_frames": 117,
+      "empty_frames": 104,
+      "valid_pixels": 15047026,
+      "ignore_pixels": 23141774,
+      "background_pixels": 13339985,
+      "crop_pixels": 884498,
+      "weed_pixels": 822543,
+      "excluded_foreground_pixels": 258
+    },
+    {
+      "scene": "001",
+      "total_frames": 176,
+      "effective_frames": 97,
+      "empty_frames": 79,
+      "valid_pixels": 12380508,
+      "ignore_pixels": 18032292,
+      "background_pixels": 11005440,
+      "crop_pixels": 554380,
+      "weed_pixels": 820688,
+      "excluded_foreground_pixels": 415
+    },
+    {
+      "scene": "002",
+      "total_frames": 252,
+      "effective_frames": 159,
+      "empty_frames": 93,
+      "valid_pixels": 22376396,
+      "ignore_pixels": 21169204,
+      "background_pixels": 21319437,
+      "crop_pixels": 740322,
+      "weed_pixels": 316637,
+      "excluded_foreground_pixels": 47
+    },
+    {
+      "scene": "003",
+      "total_frames": 204,
+      "effective_frames": 102,
+      "empty_frames": 102,
+      "valid_pixels": 13012439,
+      "ignore_pixels": 22238761,
+      "background_pixels": 12000413,
+      "crop_pixels": 668227,
+      "weed_pixels": 343799,
+      "excluded_foreground_pixels": 129
+    },
+    {
+      "scene": "004",
+      "total_frames": 117,
+      "effective_frames": 82,
+      "empty_frames": 35,
+      "valid_pixels": 10957123,
+      "ignore_pixels": 9260477,
+      "background_pixels": 10300373,
+      "crop_pixels": 424640,
+      "weed_pixels": 232110,
+      "excluded_foreground_pixels": 97
+    }
+  ],
+  "checkpoint_type": "final_ema",
+  "checkpoint_count": 25,
+  "arms": {
+    "B2_NO_LLR": "baseline",
+    "B2_ENCODER_H2": "encoder_h2",
+    "B2_F1_LLR": "f1",
+    "B2_RAW_LLR": "raw",
+    "B2_RAW_RGB": "raw_rgb"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "strict_checkpoint_loading": true,
+  "input": {
+    "band_order": [
+      "R",
+      "G",
+      "B",
+      "NIR",
+      "RE"
+    ],
+    "shape_chw": [
+      5,
+      360,
+      480
+    ],
+    "dtype": "float32",
+    "scaling": "uint8_divide_255",
+    "resize": false,
+    "additional_normalization": false,
+    "batch_size": 1,
+    "precision": "fp32",
+    "autocast": false,
+    "augmentation": false,
+    "model_mode": "eval"
+  },
+  "semantic_target": {
+    "primary_source": "GroundTruth_color.png",
+    "color_mapping": {
+      "0,0,0": 0,
+      "0,255,0": 1,
+      "255,0,0": 2
+    },
+    "classes": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "imap_used_for_semantic_labels": false,
+    "imap_used_for_consistency_check": true,
+    "observed_imap_color_mapping": {
+      "0": "black",
+      "2": "red",
+      "10000": "green"
+    },
+    "official_readme_conflict": true,
+    "decision_basis": "Official documented color semantics and exact color-iMap correspondence over all 970 frames.",
+    "author_confirmation_received": false
+  },
+  "valid_region": {
+    "definition": "any_raw_band_nonzero",
+    "equivalent_observed_mask_value": 0,
+    "mask_spectral_support_agreement": 1.0,
+    "official_readme_mask_conflict": true,
+    "author_confirmation_received": false,
+    "ignore_index": -1,
+    "valid_pixels": 73773492,
+    "ignore_pixels": 93842508,
+    "excluded_foreground_pixels": 946,
+    "excluded_weed_pixels": 579,
+    "excluded_crop_pixels": 367,
+    "empty_frame_policy": "retain_in_inventory_skip_inference"
+  },
+  "ground_truth_support": {
+    "background": 67965648,
+    "crop": 3272067,
+    "weed": 2535777
+  },
+  "prediction": {
+    "output_shape_hw": [
+      360,
+      480
+    ],
+    "rule": "argmax",
+    "weed_bias": 0.0,
+    "tta_modes": [
+      "none",
+      "d4"
+    ],
+    "d4_views": 8,
+    "d4_transform_order": "horizontal_flip_then_rot90",
+    "d4_inverse_order": "rot90_inverse_then_horizontal_flip",
+    "d4_aggregation": "mean_inverse_aligned_logits",
+    "reuse_identity_view_for_none": true
+  },
+  "metrics": {
+    "primary": [
+      "mIoU",
+      "IoU_weed"
+    ],
+    "secondary": [
+      "IoU_bg",
+      "IoU_crop",
+      "Precision_weed",
+      "Recall_weed"
+    ],
+    "confusion_matrix_orientation": "rows_gt_columns_prediction",
+    "aggregation": "pooled_confusion_per_seed_then_mean_sd",
+    "seed_sd_ddof": 1,
+    "per_scene_metrics": true,
+    "undefined_metric_policy": "NaN_if_denominator_zero",
+    "miou_definition": "fixed_three_class_mean;NaN_if_any_class_IoU_undefined",
+    "boundary_f1_planned": false,
+    "instance_size_metrics_planned": false,
+    "scene_selection_by_predictions": false
+  },
+  "limitations": {
+    "previous_dataset_exposure": true,
+    "independent_untouched_test": false,
+    "official_imap_semantics_conflict": true,
+    "official_mask_polarity_conflict": true,
+    "spectral_coregistration_verified": false,
+    "radiometric_equivalence_verified": false,
+    "semantic_mapping_author_confirmed": false,
+    "mask_polarity_author_confirmed": false,
+    "annotation_completeness_verified": false
+  },
+  "planned_evaluation_combinations": 50,
+  "planned_image_mode_results": 27850,
+  "planned_model_forward_calls": 111400,
+  "protocol_frozen": true,
+  "model_smoke_test_completed": false,
+  "full_inference_authorized": false,
+  "git_head": "6714b30905ee85d02d56dac60747f0daade3ee0e",
+  "loader_sha256": "b9852aa6fbe0ded15acfbe9c0e6f67f7449f3aa01fc4337c2eaf83e90ec1ef55",
+  "checkpoint_inventory_sha256": "e201ed11a70afbe4942c71d0b2818abb729b988ba95dd0eee60ac3b951892c49",
+  "effective_inventory_sha256": "89d70052f1af490ce66b612bc26d51c6966487ddd10c746d8ba2df7dfc499ecd",
+  "canonical_data_manifest_sha256": "23be329f71cfb8ab120e513664062dae99007689ae1f67ae60521000ff9c0d58",
+  "source_provenance_sha256": "3073fb87c5117ebedcaabe01fec59213c54d845e1879771d6fb3f3a774312408",
+  "readme_sha256": "602c15e49d5877fc964c6c6ce38f4197406cda3a7816c9419812533811687e15",
+  "cell36c_report_sha256": "8c5e5a8236cc29b44b165a48ee20de92fab2806edd62da8016c81334c367f861"
+}

@@ -1,0 +1,55 @@
+{
+  "cell": "37A",
+  "status": "GPU_SMOKE_PASS_REVIEW_REQUIRED",
+  "completed_utc": "2026-12-04T13:33:41.687559+00:00",
+  "protocol_sha256": "41608b03d9c73df4644f7d65b78df9a9d7be35742d68a7ea7e5a99608dfb4f6f",
+  "protocol_unchanged": true,
+  "checkpoint_sha_verified": 25,
+  "checkpoint_config_verified": 25,
+  "strict_load_pass": 25,
+  "rectangular_forward_pass": 25,
+  "rotated_forward_pass": 25,
+  "fp32_pass": 25,
+  "d4_pass": 25,
+  "confusion_support_pass": 25,
+  "nonfinite_logits_detected": false,
+  "gpu_inventory": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "memory_gib": 14.56219482421875
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "memory_gib": 14.56219482421875
+    }
+  ],
+  "smoke_device": "cuda:0",
+  "smoke_sample": {
+    "scene": "000",
+    "frame": "frame0007",
+    "selection": "first_effective_frame_sorted_by_id",
+    "valid_pixels": 7883
+  },
+  "warmup_d4_per_checkpoint": 1,
+  "timed_d4_per_checkpoint": 3,
+  "smoke_forward_calls": 800,
+  "planned_full_forward_calls": 111400,
+  "estimated_single_gpu_compute_minutes": 41.739433684040264,
+  "estimated_single_gpu_total_minutes": 54.26126378925235,
+  "estimate_io_allowance_fraction": 0.3,
+  "max_peak_allocated_gib": 0.271028995513916,
+  "training_started": false,
+  "fine_tuning_started": false,
+  "smoke_inference_started": true,
+  "smoke_inference_completed": true,
+  "full_inference_started": false,
+  "full_inference_authorized": false,
+  "target_accuracy_reported": false,
+  "target_based_tuning": false,
+  "checkpoint_files_modified": false,
+  "repository_source_modified": false,
+  "git_head": "6714b30905ee85d02d56dac60747f0daade3ee0e",
+  "elapsed_seconds": 78.23
+}

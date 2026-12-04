@@ -1,0 +1,1377 @@
+[
+  {
+    "run": "B2_NO_LLR/seed0",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed0/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 0,
+        "expected": 0,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 0
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": false,
+        "expected": false,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": false
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_NO_LLR/seed1",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed1/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 1,
+        "expected": 1,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 1
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": false,
+        "expected": false,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": false
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_NO_LLR/seed2",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed2/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 2,
+        "expected": 2,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 2
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": false,
+        "expected": false,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": false
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_NO_LLR/seed3",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed3/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 3,
+        "expected": 3,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 3
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": false,
+        "expected": false,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": false
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_NO_LLR/seed4",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed4/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 4,
+        "expected": 4,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 4
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": false,
+        "expected": false,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": false
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_ENCODER_H2/seed0",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed0/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 0,
+        "expected": 0,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 0
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "encoder_h2",
+        "expected": "encoder_h2",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "encoder_h2"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_ENCODER_H2/seed1",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed1/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 1,
+        "expected": 1,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 1
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "encoder_h2",
+        "expected": "encoder_h2",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "encoder_h2"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_ENCODER_H2/seed2",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed2/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 2,
+        "expected": 2,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 2
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "encoder_h2",
+        "expected": "encoder_h2",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "encoder_h2"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_ENCODER_H2/seed3",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed3/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 3,
+        "expected": 3,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 3
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "encoder_h2",
+        "expected": "encoder_h2",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "encoder_h2"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_ENCODER_H2/seed4",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed4/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 4,
+        "expected": 4,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 4
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "encoder_h2",
+        "expected": "encoder_h2",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "encoder_h2"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_F1_LLR/seed0",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed0/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 0,
+        "expected": 0,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 0
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "f1",
+        "expected": "f1",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "f1"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_F1_LLR/seed1",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed1/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 1,
+        "expected": 1,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 1
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "f1",
+        "expected": "f1",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "f1"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_F1_LLR/seed2",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed2/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 2,
+        "expected": 2,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 2
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "f1",
+        "expected": "f1",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "f1"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_F1_LLR/seed3",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed3/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 3,
+        "expected": 3,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 3
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "f1",
+        "expected": "f1",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "f1"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_F1_LLR/seed4",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed4/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 4,
+        "expected": 4,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 4
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "f1",
+        "expected": "f1",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "f1"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_LLR/seed0",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed0/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 0,
+        "expected": 0,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 0
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw",
+        "expected": "raw",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_LLR/seed1",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed1/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 1,
+        "expected": 1,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 1
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw",
+        "expected": "raw",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_LLR/seed2",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed2/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 2,
+        "expected": 2,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 2
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw",
+        "expected": "raw",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_LLR/seed3",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed3/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 3,
+        "expected": 3,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 3
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw",
+        "expected": "raw",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_LLR/seed4",
+    "config": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed4/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 4,
+        "expected": 4,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 4
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw",
+        "expected": "raw",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_RGB/seed0",
+    "config": "/kaggle/input/datasets/phpadmin123/b2-raw-rgb-all5-20261204-080951-702862-backup/B2_RAW_RGB/seed0/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 0,
+        "expected": 0,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 0
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw_rgb",
+        "expected": "raw_rgb",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw_rgb"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_RGB/seed1",
+    "config": "/kaggle/input/datasets/phpadmin123/b2-raw-rgb-all5-20261204-080951-702862-backup/B2_RAW_RGB/seed1/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 1,
+        "expected": 1,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 1
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw_rgb",
+        "expected": "raw_rgb",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw_rgb"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_RGB/seed2",
+    "config": "/kaggle/input/datasets/phpadmin123/b2-raw-rgb-all5-20261204-080951-702862-backup/B2_RAW_RGB/seed2/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 2,
+        "expected": 2,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 2
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw_rgb",
+        "expected": "raw_rgb",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw_rgb"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_RGB/seed3",
+    "config": "/kaggle/input/datasets/phpadmin123/b2-raw-rgb-all5-20261204-080951-702862-backup/B2_RAW_RGB/seed3/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 3,
+        "expected": 3,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 3
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw_rgb",
+        "expected": "raw_rgb",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw_rgb"
+          }
+        ]
+      }
+    },
+    "pass": true
+  },
+  {
+    "run": "B2_RAW_RGB/seed4",
+    "config": "/kaggle/input/datasets/phpadmin123/b2-raw-rgb-all5-20261204-080951-702862-backup/B2_RAW_RGB/seed4/run_config.json",
+    "resolved_fields": {
+      "backbone": {
+        "value": "b2",
+        "expected": "b2",
+        "locations": [
+          {
+            "path": "flags.backbone",
+            "value": "b2"
+          }
+        ]
+      },
+      "seed": {
+        "value": 4,
+        "expected": 4,
+        "locations": [
+          {
+            "path": "flags.seed",
+            "value": 4
+          }
+        ]
+      },
+      "use_low_level_refine": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_low_level_refine",
+            "value": true
+          }
+        ]
+      },
+      "use_multiscale_fusion": {
+        "value": true,
+        "expected": true,
+        "locations": [
+          {
+            "path": "flags.use_multiscale_fusion",
+            "value": true
+          }
+        ]
+      },
+      "llr_source": {
+        "value": "raw_rgb",
+        "expected": "raw_rgb",
+        "locations": [
+          {
+            "path": "flags.llr_source",
+            "value": "raw_rgb"
+          }
+        ]
+      }
+    },
+    "pass": true
+  }
+]

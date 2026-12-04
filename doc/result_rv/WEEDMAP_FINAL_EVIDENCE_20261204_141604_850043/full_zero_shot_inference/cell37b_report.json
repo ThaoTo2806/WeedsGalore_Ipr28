@@ -1,0 +1,91 @@
+{
+  "cell": "37B",
+  "status": "FULL_ZERO_SHOT_PASS",
+  "completed_utc": "2026-12-04T14:07:50.323960+00:00",
+  "evaluation_type": "exploratory_zero_shot_cross_dataset",
+  "source_dataset": "WeedsGalore",
+  "target_dataset": "WeedMap RedEdge",
+  "protocol_sha256": "41608b03d9c73df4644f7d65b78df9a9d7be35742d68a7ea7e5a99608dfb4f6f",
+  "protocol_unchanged": true,
+  "checkpoint_sha_verified": 25,
+  "checkpoint_config_verified": 25,
+  "canonical_data_sha_verified": 7760,
+  "arms": [
+    "B2_NO_LLR",
+    "B2_ENCODER_H2",
+    "B2_F1_LLR",
+    "B2_RAW_LLR",
+    "B2_RAW_RGB"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "scenes": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "total_dataset_frames": 970,
+  "effective_frames": 557,
+  "empty_padding_frames": 413,
+  "completed_checkpoints": 25,
+  "resumed_checkpoints": 0,
+  "newly_completed_checkpoints": 25,
+  "global_evaluation_combinations": 50,
+  "scene_evaluation_combinations": 250,
+  "image_mode_results": 27850,
+  "model_forward_calls": 111400,
+  "new_completed_run_forward_calls": 111400,
+  "valid_pixels_per_mode_per_seed": 73773492,
+  "ground_truth_support": {
+    "background": 67965648,
+    "crop": 3272067,
+    "weed": 2535777
+  },
+  "confusion_array_shape": [
+    25,
+    557,
+    2,
+    3,
+    3
+  ],
+  "confusion_reconstruction_pass": true,
+  "strict_checkpoint_loading": true,
+  "precision": "fp32",
+  "batch_size": 1,
+  "d4_views": 8,
+  "identity_view_reused": true,
+  "gpu_inventory": [
+    {
+      "device": "cuda:0",
+      "name": "Tesla T4",
+      "memory_gib": 14.56219482421875
+    },
+    {
+      "device": "cuda:1",
+      "name": "Tesla T4",
+      "memory_gib": 14.56219482421875
+    }
+  ],
+  "worker_errors": 0,
+  "training_started": false,
+  "fine_tuning_started": false,
+  "target_based_tuning": false,
+  "target_based_model_selection": false,
+  "checkpoint_files_modified": false,
+  "repository_source_modified": false,
+  "previous_target_dataset_exposure": true,
+  "untouched_independent_test": false,
+  "semantic_mapping_author_confirmed": false,
+  "mask_polarity_author_confirmed": false,
+  "official_documentation_conflicts_disclosed": true,
+  "git_head": "6714b30905ee85d02d56dac60747f0daade3ee0e",
+  "elapsed_seconds": 1742.47,
+  "elapsed_minutes": 29.04
+}

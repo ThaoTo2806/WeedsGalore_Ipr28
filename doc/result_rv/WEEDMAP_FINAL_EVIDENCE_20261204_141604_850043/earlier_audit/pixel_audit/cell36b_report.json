@@ -1,0 +1,28 @@
+{
+  "cell": "36B",
+  "dataset": "WeedMap RedEdge",
+  "canonical_data": "/kaggle/working/weedmap_audit_20261204_130241_506203/pixel_audit/canonical_data",
+  "canonical_files": 7760,
+  "duplicate_copies_verified": 9528,
+  "scenes": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "expected_frames": 970,
+  "audited_frames": 970,
+  "pixel_errors": 0,
+  "checkpoint_sha_verified": 25,
+  "scene004_included_in_audit": true,
+  "official_label_mapping_verified": false,
+  "official_mask_polarity_verified": false,
+  "physical_radiometric_equivalence_verified": false,
+  "previous_dataset_exposure": true,
+  "protocol_frozen": false,
+  "training_started": false,
+  "inference_started": false,
+  "elapsed_seconds": 267.88,
+  "status": "PIXEL_AUDIT_PASS_REVIEW_REQUIRED"
+}

@@ -1,0 +1,136 @@
+{
+  "protocol_sha256": "41608b03d9c73df4644f7d65b78df9a9d7be35742d68a7ea7e5a99608dfb4f6f",
+  "completed_before_session": 0,
+  "pending": 25,
+  "assignments": [
+    {
+      "device": "cuda:0",
+      "arm": "B2_RAW_RGB",
+      "seed": 0
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_RAW_RGB",
+      "seed": 4
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_RAW_RGB",
+      "seed": 1
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_RAW_LLR",
+      "seed": 1
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_ENCODER_H2",
+      "seed": 1
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_F1_LLR",
+      "seed": 4
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_F1_LLR",
+      "seed": 0
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_ENCODER_H2",
+      "seed": 3
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_ENCODER_H2",
+      "seed": 4
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_F1_LLR",
+      "seed": 2
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_NO_LLR",
+      "seed": 2
+    },
+    {
+      "device": "cuda:0",
+      "arm": "B2_NO_LLR",
+      "seed": 3
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_RAW_RGB",
+      "seed": 3
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_RAW_RGB",
+      "seed": 2
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_RAW_LLR",
+      "seed": 4
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_F1_LLR",
+      "seed": 3
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_RAW_LLR",
+      "seed": 2
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_F1_LLR",
+      "seed": 1
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_RAW_LLR",
+      "seed": 3
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_RAW_LLR",
+      "seed": 0
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_ENCODER_H2",
+      "seed": 2
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_ENCODER_H2",
+      "seed": 0
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_NO_LLR",
+      "seed": 0
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_NO_LLR",
+      "seed": 4
+    },
+    {
+      "device": "cuda:1",
+      "arm": "B2_NO_LLR",
+      "seed": 1
+    }
+  ],
+  "estimated_gpu_seconds": [
+    1210.3432333708192,
+    1294.0227876715967
+  ]
+}

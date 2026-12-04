@@ -1,0 +1,133 @@
+{
+  "cell": "36A-FIX",
+  "dataset": "WeedMap RedEdge",
+  "nested_archives_inspected": 6,
+  "nested_archives_success": 6,
+  "scenes": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "scene_count": 5,
+  "scene_summary": [
+    {
+      "scene": "000",
+      "unique_frames": 221,
+      "structurally_complete": 221,
+      "incomplete": 0,
+      "file_types": {
+        "R": 221,
+        "RE": 221,
+        "DERIVED_IMAGE": 221,
+        "B": 221,
+        "G": 221,
+        "NIR": 221,
+        "MASK": 221,
+        "IMAP": 221,
+        "GT_OTHER": 221,
+        "GT_COLOR": 221
+      },
+      "incomplete_examples": []
+    },
+    {
+      "scene": "001",
+      "unique_frames": 176,
+      "structurally_complete": 176,
+      "incomplete": 0,
+      "file_types": {
+        "IMAP": 176,
+        "GT_OTHER": 176,
+        "GT_COLOR": 176,
+        "R": 176,
+        "G": 176,
+        "DERIVED_IMAGE": 176,
+        "NIR": 176,
+        "B": 176,
+        "RE": 176,
+        "MASK": 176
+      },
+      "incomplete_examples": []
+    },
+    {
+      "scene": "002",
+      "unique_frames": 252,
+      "structurally_complete": 252,
+      "incomplete": 0,
+      "file_types": {
+        "GT_COLOR": 252,
+        "IMAP": 252,
+        "GT_OTHER": 252,
+        "R": 252,
+        "G": 252,
+        "DERIVED_IMAGE": 252,
+        "NIR": 252,
+        "B": 252,
+        "RE": 252,
+        "MASK": 252
+      },
+      "incomplete_examples": []
+    },
+    {
+      "scene": "003",
+      "unique_frames": 204,
+      "structurally_complete": 204,
+      "incomplete": 0,
+      "file_types": {
+        "GT_OTHER": 204,
+        "GT_COLOR": 204,
+        "IMAP": 204,
+        "R": 204,
+        "G": 204,
+        "DERIVED_IMAGE": 204,
+        "NIR": 204,
+        "B": 204,
+        "RE": 204,
+        "MASK": 204
+      },
+      "incomplete_examples": []
+    },
+    {
+      "scene": "004",
+      "unique_frames": 117,
+      "structurally_complete": 117,
+      "incomplete": 0,
+      "file_types": {
+        "GT_OTHER": 117,
+        "IMAP": 117,
+        "GT_COLOR": 117,
+        "R": 117,
+        "G": 117,
+        "DERIVED_IMAGE": 117,
+        "NIR": 117,
+        "B": 117,
+        "RE": 117,
+        "MASK": 117
+      },
+      "incomplete_examples": []
+    }
+  ],
+  "unknown_paths": 0,
+  "manifest_candidates": [
+    "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/ARCHIVE_MANIFEST.json",
+    "/kaggle/input/datasets/phpadmin123/b2-raw-rgb-all5-20261204-080951-702862-backup/ARCHIVE_MANIFEST.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/FINAL_PACKAGE_MANIFEST.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/checkpoint_manifests/B2_RAW_RGB_ALL5_20261204_080951_702862_BACKUP_MANIFEST.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/checkpoint_manifests/ORIGINAL20_MANIFEST.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/master_results/ARCHIVE_MANIFEST.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/LLR_PAPER_EVIDENCE/ARCHIVE_MANIFEST.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/LLR_PAPER_EVIDENCE/llr_revision/test_eval_manifest.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/LLR_PAPER_EVIDENCE/llr_revision/test_eval_manifest_all20.json",
+    "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754/ARCHIVE_MANIFEST.json"
+  ],
+  "scene004_found": true,
+  "scene004_excluded": false,
+  "official_label_mapping_verified": false,
+  "checkpoint_manifest_sha_verified": false,
+  "previous_dataset_exposure": true,
+  "training_started": false,
+  "inference_started": false,
+  "elapsed_seconds": 5.75,
+  "status": "NESTED_AUDIT_COMPLETE_REVIEW_REQUIRED"
+}

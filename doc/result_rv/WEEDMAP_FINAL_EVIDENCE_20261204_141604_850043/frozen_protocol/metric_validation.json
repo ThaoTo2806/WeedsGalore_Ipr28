@@ -1,0 +1,36 @@
+{
+  "confusion_matrix_orientation": "rows_gt_columns_pred",
+  "known_confusion_matrix": [
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "known_metrics": {
+    "mIoU": 0.38888888888888884,
+    "IoU_bg": 0.3333333333333333,
+    "IoU_crop": 0.3333333333333333,
+    "IoU_weed": 0.5,
+    "Precision_weed": 0.6666666666666666,
+    "Recall_weed": 0.6666666666666666,
+    "support_bg": 2,
+    "support_crop": 2,
+    "support_weed": 3,
+    "valid_pixels": 7
+  },
+  "ignore_exclusion_pass": true,
+  "perfect_prediction_pass": true,
+  "undefined_metric_pass": true,
+  "pooled_confusion_additivity_pass": true
+}

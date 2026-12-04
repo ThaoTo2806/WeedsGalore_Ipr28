@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETE",
+  "arm": "B2_NO_LLR",
+  "seed": 0,
+  "device": "cuda:1",
+  "protocol_sha256": "41608b03d9c73df4644f7d65b78df9a9d7be35742d68a7ea7e5a99608dfb4f6f",
+  "checkpoint_sha256": "1e3a668a1460beb31968d2222937ca4aa0c5b84adeed5840c2cc4b4c4a004986",
+  "config_sha256": "53d58f982631196be7db5c58cd9b6e3057841423f894ec1f0b71d6f94f306f39",
+  "frames": 557,
+  "tta_modes": [
+    "none",
+    "d4"
+  ],
+  "forward_calls": 4456,
+  "valid_pixels_per_mode": 73773492,
+  "strict_loading": true,
+  "precision": "fp32",
+  "nonfinite_logits": false,
+  "training": false,
+  "fine_tuning": false,
+  "target_based_tuning": false,
+  "peak_gpu_gib": 0.1815934181213379,
+  "elapsed_seconds": 127.06311011314392,
+  "completed_utc": "2026-12-04T14:04:00.360179+00:00",
+  "file_sha256": {
+    "frame_confusions.npz": "3e8bd5c726104db958e782bd4cae8ae5f71ae23d9586878c95bd9f8ac2bf17b5",
+    "global_metrics.json": "865d5574ae0b2499093c2d92a69e94f2609ef509587fcf3fc948f666ed7d1efc",
+    "scene_metrics.json": "a0a426d8bf1525bb828faf0ebb6d4bb3a5ab23d357ba510e7f8387b8c5fb1f05"
+  }
+}

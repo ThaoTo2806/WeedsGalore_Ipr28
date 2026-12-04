@@ -1,0 +1,41 @@
+Exploratory Cross-Dataset Evaluation
+
+The WeedsGalore-trained checkpoints were evaluated
+without target-domain training or fine-tuning on
+five WeedMap RedEdge scenes. Of 970 inventoried
+tiles, 557 contained evaluable pixels under the
+frozen operational mask and label convention.
+Results were obtained by pooling pixel confusion
+matrices within each seed and reporting the mean
+and sample standard deviation across five seeds.
+
+With D4 test-time augmentation, the raw
+multispectral refinement achieved 43.76 ± 4.28%
+mIoU and 23.45 ± 3.37% weed IoU, compared with
+45.56 ± 2.19% and 26.76 ± 1.47% for the MiT-B2
+baseline, respectively. The corresponding
+paired mean differences were -1.80 and
+-3.31 percentage points. Weed recall changed
+by -12.41 percentage points.
+
+Thus, the improvement observed on the source
+dataset did not consistently transfer to this
+external dataset. Sensitivity of raw spectral
+features to cross-dataset differences is one
+possible explanation, but the present experiment
+does not establish a causal mechanism.
+
+The target dataset had been accessed previously,
+and the operational semantic mapping and mask
+polarity have not been confirmed by the dataset
+authors. Consequently, these results are
+exploratory rather than independent external
+validation. All three-class metrics are
+conditional on the frozen operational mapping.
+
+Paired percentile bootstrap intervals are
+reported descriptively using seed-image
+resampling, with seed-scene resampling as a
+cluster sensitivity analysis. These analyses
+are exploratory, use only five scene clusters,
+and are not adjusted for multiple comparisons.

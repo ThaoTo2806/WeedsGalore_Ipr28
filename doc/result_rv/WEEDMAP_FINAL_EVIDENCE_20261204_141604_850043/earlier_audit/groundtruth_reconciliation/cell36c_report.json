@@ -1,0 +1,64 @@
+{
+  "cell": "36C",
+  "checkpoint_sha_verified": 25,
+  "canonical_files_sha_verified": 7760,
+  "scenes_audited": 5,
+  "frames_audited": 970,
+  "color_imap_mismatch_pixels": 0,
+  "observed_color_mapping_consistent": true,
+  "documentation_retrieved": 2,
+  "documentation_sources": [
+    {
+      "name": "eth_readme",
+      "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3ae97814-1570-4760-95b8-a9a3eac21975/content",
+      "retrieved": true,
+      "recovered_from_existing_pdf": true,
+      "pdf_pages": 9,
+      "bytes": 1802356,
+      "sha256": "602c15e49d5877fc964c6c6ce38f4197406cda3a7816c9419812533811687e15",
+      "text_path": "/kaggle/working/weedmap_audit_20261204_130241_506203/groundtruth_reconciliation/eth_readme.txt"
+    },
+    {
+      "name": "eth_dataset",
+      "url": "https://projects.asl.ethz.ch/datasets/weedmap-2018/",
+      "retrieved": true,
+      "http_status": 200,
+      "final_url": "https://projects.asl.ethz.ch/datasets/weedmap-2018/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7762,
+      "sha256": "b46bfdaf65a87086a328ec102a2e4c8a72d0a23fbff27db70a972f8a87039acd",
+      "text_path": "/kaggle/working/weedmap_audit_20261204_130241_506203/groundtruth_reconciliation/eth_dataset.txt"
+    }
+  ],
+  "mask_evidence": {
+    "0": {
+      "pixels": 73773492,
+      "all_bands_zero": 0,
+      "any_band_nonzero": 73773492,
+      "all_bands_zero_percent": 0.0,
+      "gt_black": 67965648,
+      "gt_red": 2535777,
+      "gt_green": 3272067
+    },
+    "255": {
+      "pixels": 93842508,
+      "all_bands_zero": 93842508,
+      "any_band_nonzero": 0,
+      "all_bands_zero_percent": 100.0,
+      "gt_black": 93841562,
+      "gt_red": 579,
+      "gt_green": 367
+    }
+  },
+  "visual_audit_images": 5,
+  "visual_examples": 10,
+  "official_semantic_mapping_verified": false,
+  "official_mask_polarity_verified": false,
+  "protocol_draft_created": true,
+  "protocol_frozen": false,
+  "previous_dataset_exposure": true,
+  "training_started": false,
+  "inference_started": false,
+  "elapsed_seconds": 51.94,
+  "status": "RECONCILIATION_COMPLETE_REVIEW_REQUIRED"
+}

@@ -1,0 +1,90 @@
+{
+  "protocol_version": "weedmap_zero_shot_v1_draft",
+  "status": "REVIEW_REQUIRED_NOT_FROZEN",
+  "source_dataset": "WeedsGalore",
+  "target_dataset": "WeedMap RedEdge",
+  "evaluation_type": "exploratory_zero_shot_cross_dataset",
+  "previous_target_dataset_exposure": true,
+  "untouched_independent_test": false,
+  "scenes": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "candidate_frames": 970,
+  "checkpoints": 25,
+  "checkpoint_type": "final_ema",
+  "checkpoint_sha_verified": true,
+  "training": false,
+  "fine_tuning": false,
+  "target_based_model_selection": false,
+  "target_based_threshold_tuning": false,
+  "target_based_normalization": false,
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "NIR",
+    "RE"
+  ],
+  "input_dtype": "float32",
+  "input_scaling_proposed": "uint8_divide_255",
+  "input_size_proposed": [
+    360,
+    480
+  ],
+  "prediction_size": [
+    360,
+    480
+  ],
+  "spectral_coregistration_verified": false,
+  "radiometric_equivalence_verified": false,
+  "observed_imap_color_mapping": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "2": [
+      255,
+      0,
+      0
+    ],
+    "10000": [
+      0,
+      255,
+      0
+    ]
+  },
+  "semantic_label_source": null,
+  "semantic_class_mapping": null,
+  "valid_mask_value": null,
+  "ignore_policy": null,
+  "empty_valid_frame_policy_proposed": "retain_in_inventory_but_exclude_from_metrics",
+  "tta_modes": [
+    "none",
+    "d4"
+  ],
+  "d4_aggregation": "mean_inverse_aligned_logits",
+  "prediction_rule": "argmax",
+  "weed_bias": 0.0,
+  "primary_metrics": [
+    "mIoU",
+    "IoU_weed"
+  ],
+  "secondary_metrics": [
+    "IoU_bg",
+    "IoU_crop",
+    "Precision_weed",
+    "Recall_weed"
+  ],
+  "aggregation": "pooled_confusion_per_seed_then_mean_sd",
+  "per_scene_metrics": true,
+  "undefined_metric_policy": "NaN_if_denominator_zero_report_support",
+  "no_scene_selection_by_predictions": true,
+  "planned_checkpoint_tta_combinations": 50,
+  "protocol_frozen": false,
+  "inference_authorized": false
+}

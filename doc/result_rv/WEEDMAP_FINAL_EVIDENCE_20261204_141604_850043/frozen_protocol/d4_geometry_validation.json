@@ -1,0 +1,96 @@
+{
+  "views": [
+    {
+      "rotation_k": 0,
+      "horizontal_flip": false,
+      "input_shape": [
+        1,
+        5,
+        360,
+        480
+      ],
+      "inverse_exact": true
+    },
+    {
+      "rotation_k": 1,
+      "horizontal_flip": false,
+      "input_shape": [
+        1,
+        5,
+        480,
+        360
+      ],
+      "inverse_exact": true
+    },
+    {
+      "rotation_k": 2,
+      "horizontal_flip": false,
+      "input_shape": [
+        1,
+        5,
+        360,
+        480
+      ],
+      "inverse_exact": true
+    },
+    {
+      "rotation_k": 3,
+      "horizontal_flip": false,
+      "input_shape": [
+        1,
+        5,
+        480,
+        360
+      ],
+      "inverse_exact": true
+    },
+    {
+      "rotation_k": 0,
+      "horizontal_flip": true,
+      "input_shape": [
+        1,
+        5,
+        360,
+        480
+      ],
+      "inverse_exact": true
+    },
+    {
+      "rotation_k": 1,
+      "horizontal_flip": true,
+      "input_shape": [
+        1,
+        5,
+        480,
+        360
+      ],
+      "inverse_exact": true
+    },
+    {
+      "rotation_k": 2,
+      "horizontal_flip": true,
+      "input_shape": [
+        1,
+        5,
+        360,
+        480
+      ],
+      "inverse_exact": true
+    },
+    {
+      "rotation_k": 3,
+      "horizontal_flip": true,
+      "input_shape": [
+        1,
+        5,
+        480,
+        360
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "unique_views": 8,
+  "inverse_exact": true,
+  "mean_logits_exact": true,
+  "model_forward_executed": false
+}

@@ -1,0 +1,36 @@
+{
+  "files": 970,
+  "original_modes": {
+    "L": 478,
+    "RGB": 492
+  },
+  "original_shapes": {
+    "(360, 480)": 478,
+    "(360, 480, 3)": 492
+  },
+  "transparency_metadata": {
+    "False": 970
+  },
+  "alpha_values": {},
+  "examples": {
+    "L": {
+      "path": "/kaggle/working/weedmap_audit_20261204_130241_506203/pixel_audit/canonical_data/000/groundtruth/000_frame0000_GroundTruth_color.png",
+      "mode": "L",
+      "shape": [
+        360,
+        480
+      ],
+      "dtype": "uint8"
+    },
+    "RGB": {
+      "path": "/kaggle/working/weedmap_audit_20261204_130241_506203/pixel_audit/canonical_data/000/groundtruth/000_frame0008_GroundTruth_color.png",
+      "mode": "RGB",
+      "shape": [
+        360,
+        480,
+        3
+      ],
+      "dtype": "uint8"
+    }
+  }
+}
