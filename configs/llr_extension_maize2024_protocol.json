@@ -1,0 +1,16 @@
+{
+  "_comment": "Independent test (Maize2024 candidate). Everything below is UNVERIFIED: inference must stop until every audit item is filled in and frozen BEFORE looking at predictions.",
+  "status": "audit_required",
+  "audit": {
+    "dataset_available": null, "license": null, "has_5_bands_R_G_B_NIR_RE": null,
+    "bands_co_registered": null, "label_mapping_to_bg_crop_weed": null,
+    "unlabeled_or_ignore_mask": null, "gsd_cm_per_px": null, "access_history": null
+  },
+  "rules": [
+    "never synthesize NIR/RE", "unlabeled regions are ignored, not background",
+    "freeze tile size/overlap/stitching before inference (default 600x600)",
+    "metrics only on labeled pixels", "report independent scene/region counts, tiles are not independent",
+    "zero-shot: no fine-tuning, no threshold tuning on this data"
+  ],
+  "tiling": {"size": 600, "overlap": null, "stitching": null}
+}

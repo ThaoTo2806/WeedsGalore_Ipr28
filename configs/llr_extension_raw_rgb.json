@@ -1,0 +1,17 @@
+{
+  "_comment": "Frozen from Raw LLR seed0 run_config.json (Cell 1-21). Only llr_source, seed and output dir change vs. the raw arm. Not run locally.",
+  "arm": "B2_RAW_RGB",
+  "seeds": [0, 1, 2, 3, 4],
+  "out_dir": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/B2_RAW_RGB",
+  "base_run_config": "<evidence>/.../B2_RAW/seed0/run_config.json",
+  "inherit_all_flags_from_base": true,
+  "runtime_flags_set_by_cell": ["seed", "out_dir", "run_name", "dataset_path", "arm_id"],
+  "must_equal_base": ["epochs", "lr", "lr_schedule", "warmup_epochs", "min_lr_ratio", "batch_size", "grad_accum_steps", "amp",
+    "ema_decay", "weight_bg", "weight_crop", "weight_weed", "use_dice_loss", "dice_weight", "dataset_size_train", "ignore_index",
+    "use_multiscale_fusion", "use_spectral_indices", "input_scale", "num_workers", "prior_mode", "resume", "backbone",
+    "pretrained_backbone", "in_channels", "num_classes", "segformer", "use_low_level_refine"],
+  "overrides": {"llr_source": "raw_rgb", "ccmc": false, "head": "bilinear", "exp16_point_refine": false,
+    "exp17_safety_gate": false, "spectral_guide": false},
+  "eval": {"checkpoint": "final_ema.pth", "tta": ["none", "d4"], "split": "test", "status": "exploratory_previously_exposed"},
+  "acceptance": ["src/scripts/llr_control_smoke.py PASS incl. raw_rgb mask checks", "param count == raw (24,607,827)"]
+}

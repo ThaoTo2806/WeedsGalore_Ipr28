@@ -14,8 +14,43 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch
 from nets import SegFormer5Band
 
-SOURCES = ('baseline', 'none', 'raw', 'f1', 'encoder_h2')
-BRANCH_SOURCES = ('raw', 'f1', 'encoder_h2')
+SOURCES = ('baseline', 'none', 'raw', 'f1', 'encoder_h2', 'raw_rgb')
+BRANCH_SOURCES = ('raw', 'f1', 'encoder_h2', 'raw_rgb')
+
+
+def check_raw_rgb(model, a, device):
+  """Hook-based checks on the real forward path of raw_rgb."""
+  seen = {}
+  h1 = model.encoder.register_forward_pre_hook(lambda m, args: seen.__setitem__('enc', args[0].detach().clone()))
+  h2 = model.low_level.register_forward_pre_hook(lambda m, args: seen.__setitem__('llr', args[0].detach().clone()))
+  try:
+    model.train()
+    x = torch.randn(1, 5, a.size, a.size, device=device)
+    x_ref = x.clone()
+    out = model(x)
+    assert torch.equal(x, x_ref), 'raw_rgb mutated the input tensor'
+    assert torch.equal(seen['enc'], x_ref), 'encoder did not receive the full 5-band input'
+    assert torch.equal(seen['llr'][:, :3], x_ref[:, :3]), 'LLR branch RGB input altered'
+    assert seen['llr'][:, 3:].abs().sum() == 0, 'LLR branch NIR/RE input is not zero'
+    out.float().square().mean().backward()
+    conv = next(p for n, p in model.named_parameters() if n.startswith('low_level') and p.ndim == 4)
+    assert conv.shape[1] == 5, conv.shape
+    assert conv.grad[:, 3:].abs().sum() == 0, 'NIR/RE branch weights received gradient'
+    assert conv.grad[:, :3].abs().sum() > 0, 'RGB branch weights received no gradient'
+    model.zero_grad(set_to_none=True)
+    model.eval()
+    with torch.no_grad():
+      x2 = x.clone()
+      x2[:, 3:] += 1.0
+      model(x2)
+      assert torch.equal(seen['enc'][:, 3:], x2[:, 3:]), 'encoder must see changed NIR/RE'
+      assert torch.equal(seen['llr'], torch.cat((x2[:, :3], torch.zeros_like(x2[:, 3:])), dim=1))
+      llr_a = model.low_level(seen['llr']).clone()
+      model(x_ref)
+      assert torch.equal(llr_a, model.low_level(seen['llr'])), 'branch output depends on NIR/RE'
+  finally:
+    h1.remove()
+    h2.remove()
 
 
 def build(source, a):
@@ -107,6 +142,8 @@ def main():
     clone = build(source, a)
     clone.load_state_dict(model.state_dict(), strict=True)
     del clone
+    if source == 'raw_rgb':
+      check_raw_rgb(model, a, device)
     model.eval()
     macs, note = count_macs(model, x1)
     report['sources'][source] = {
@@ -126,6 +163,15 @@ def main():
       r[f'extra_macs_vs_{ref}'] = (None if r['macs'] is None or base['macs'] is None
                                    else r['macs'] - base['macs'])
   raw, enc = report['sources']['raw'], report['sources']['encoder_h2']
+  rgb = report['sources']['raw_rgb']
+  if rgb['params'] != raw['params']:
+    report['reasons'].append(f"raw_rgb params {rgb['params']} != raw {raw['params']}")
+  if a.backbone == 'b2' and raw['params'] != 24607827:
+    report['reasons'].append(f"raw params {raw['params']} != 24,607,827 (Cell 1-21 reference)")
+  if rgb['macs'] is None or raw['macs'] is None:
+    report['reasons'].append('MACs missing (install thop): raw_rgb == raw MACs not verified')
+  elif rgb['macs'] != raw['macs']:
+    report['reasons'].append(f"raw_rgb MACs {rgb['macs']} != raw {raw['macs']}")
   # raw LLR extra cost is measured against 'none' (same refine decoder, no low-level input)
   p_ratio = enc['extra_params_vs_none'] / max(raw['extra_params_vs_none'], 1)
   report['encoder_h2_vs_raw_extra_params_ratio'] = p_ratio

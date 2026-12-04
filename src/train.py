@@ -98,8 +98,9 @@ flags.DEFINE_boolean('dlv3p_do', False, 'set True to use probabilistic variant o
 flags.DEFINE_boolean('segformer', False, 'set True to use the 5-band SegFormer architecture')
 flags.DEFINE_boolean('use_low_level_refine', True, 'use the raw-input LowLevelRefine branch in SegFormer')
 flags.DEFINE_boolean('use_multiscale_fusion', True, 'use multi-scale feature fusion in SegFormer')
-flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2'], 'input of the 1/2-res refine decoder: '
+flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2', 'raw_rgb'], 'input of the 1/2-res refine decoder: '
                   'raw bands (LiteSent), none (decoder-1/2 only), f1 (MiT stage-1 feature), '
+                  'raw_rgb (raw branch with NIR/RE zeroed at the branch input only), '
                   'encoder_h2 (encoder-only H/2 control: projected F1 + depthwise refine, no raw pixels)')
 flags.DEFINE_boolean('unet', False, 'set True to use the U-Net baseline')
 flags.DEFINE_boolean('spectral_guided', True, 'set True to use the spectral-guided architecture: ResNet34 RGB backbone '
@@ -281,6 +282,13 @@ def measure_model_stats(model, device, in_channels, input_size=(512, 512)):
 
 
 def main(_):
+    if FLAGS.llr_source == 'raw_rgb' and not (
+            FLAGS.segformer and FLAGS.use_low_level_refine and FLAGS.in_channels == 5 and not FLAGS.ccmc
+            and FLAGS.head == 'bilinear' and not FLAGS.exp16_point_refine
+            and not FLAGS.exp17_safety_gate and not FLAGS.spectral_guide and not FLAGS.unet):
+        raise SystemExit('--llr_source=raw_rgb needs --segformer=True --use_low_level_refine=True '
+                         '--in_channels=5 --ccmc=False --head=bilinear --unet=False and no '
+                         'exp16/exp17/spectral_guide')
     exp12_info = None
     if FLAGS.grad_accum_steps < 1:
         raise SystemExit('--grad_accum_steps must be >=1')

@@ -37,7 +37,7 @@ flags.DEFINE_boolean('spectral_guided', False, 'set True if the checkpoint was t
 flags.DEFINE_boolean('segformer', False, 'set True if the checkpoint was trained with SegFormer5Band')
 flags.DEFINE_boolean('use_low_level_refine', True, 'must match the SegFormer checkpoint architecture')
 flags.DEFINE_boolean('use_multiscale_fusion', True, 'must match the SegFormer checkpoint architecture')
-flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2'], 'must match the SegFormer checkpoint architecture')
+flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2', 'raw_rgb'], 'must match the SegFormer checkpoint architecture')
 flags.DEFINE_string('backbone', 'b0', 'SegFormer MiT backbone (b0/b1/b2), must match the checkpoint')
 flags.DEFINE_boolean('unet', False, 'set True if the checkpoint was trained with U-Net')
 flags.DEFINE_boolean('pretrained_backbone', False, 'set True if SegFormer used pretrained MiT-B0')

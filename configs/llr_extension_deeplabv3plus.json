@@ -1,0 +1,18 @@
+{
+  "_comment": "Deterministic DeepLabV3+ ResNet-50, 5 seeds, same training protocol as the SegFormer arms. conv1 is a fresh 5-channel conv (not copied from the RGB ImageNet weights). Not the probabilistic DeepLabV3+ of the original paper. If batch 8 OOMs, stop and decide on microbatching explicitly (BN statistics change); do not change flags silently.",
+  "arm": "DEEPLABV3PLUS",
+  "seeds": [0, 1, 2, 3, 4],
+  "out_dir": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/DEEPLABV3PLUS",
+  "ckpt_resnet": {"path": "ckpts/resnet50-19c8e357.pth", "sha256": "RECORD_AT_RUN_TIME",
+                  "source_url": "https://download.pytorch.org/models/resnet50-19c8e357.pth"},
+  "base_run_config": "<evidence>/.../B2_RAW/seed0/run_config.json",
+  "inherit_all_flags_from_base": true,
+  "runtime_flags_set_by_cell": ["seed", "out_dir", "run_name", "dataset_path", "arm_id", "ckpt_resnet"],
+  "must_equal_base": ["epochs", "lr", "lr_schedule", "warmup_epochs", "min_lr_ratio", "batch_size", "grad_accum_steps", "amp",
+    "ema_decay", "weight_bg", "weight_crop", "weight_weed", "use_dice_loss", "dice_weight", "dataset_size_train", "ignore_index",
+    "input_scale", "num_workers", "prior_mode", "resume", "pretrained_backbone", "in_channels", "num_classes"],
+  "overrides": {"segformer": false, "unet": false, "dlv3p_do": false, "spectral_guided": false,
+    "use_attention": false, "ccmc": false, "exp16_point_refine": false, "exp17_safety_gate": false,
+    "use_low_level_refine": false, "llr_source": "none"},
+  "eval": {"checkpoint": "final_ema.pth", "tta": ["none", "d4"], "split": "test", "status": "exploratory_previously_exposed"}
+}

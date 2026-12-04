@@ -232,12 +232,15 @@ class SegFormer5Band(nn.Module):
     # 'f1' = low-level input is the MiT stage-1 feature F1 (upsampled x2) instead of raw bands.
     # 'encoder_h2' = encoder-only H/2 control: F1 is projected at 1/4 res, upsampled to the
     # raw-LLR grid (stride-2 output) and refined by a depthwise 3x3; no raw pixels are used.
-    if llr_source not in ('raw', 'none', 'f1', 'encoder_h2'):
-      raise ValueError('llr_source must be raw, none, f1 or encoder_h2')
+    # 'raw_rgb' = raw branch (same Conv 5->48) whose NIR/RE input is zeroed; the encoder still sees 5 bands.
+    if llr_source not in ('raw', 'none', 'f1', 'encoder_h2', 'raw_rgb'):
+      raise ValueError('llr_source must be raw, none, f1, encoder_h2 or raw_rgb')
+    if llr_source == 'raw_rgb' and in_channels != 5:
+      raise ValueError('llr_source=raw_rgb requires in_channels=5')
     self.llr_source = llr_source
     if use_low_level_refine:
       refine_in = decoder_dim + (0 if llr_source == 'none' else low_level_channels)
-      if llr_source == 'raw':
+      if llr_source in ('raw', 'raw_rgb'):
         self.low_level = LowLevelRefine(in_channels=in_channels, out_channels=low_level_channels)
       elif llr_source == 'f1':
         self.low_level = nn.Sequential(
@@ -293,6 +296,9 @@ class SegFormer5Band(nn.Module):
       coarse_up = F.interpolate(coarse, size=half_size, mode='bilinear', align_corners=False)
       if self.llr_source == 'raw':
         parts = [coarse_up, self.low_level(x)]
+      elif self.llr_source == 'raw_rgb':
+        x_llr = torch.cat((x[:, :3], torch.zeros_like(x[:, 3:])), dim=1)  # x itself is not modified
+        parts = [coarse_up, self.low_level(x_llr)]
       elif self.llr_source == 'f1':
         f1_up = F.interpolate(feature1, size=half_size, mode='bilinear', align_corners=False)
         parts = [coarse_up, self.low_level(f1_up)]
