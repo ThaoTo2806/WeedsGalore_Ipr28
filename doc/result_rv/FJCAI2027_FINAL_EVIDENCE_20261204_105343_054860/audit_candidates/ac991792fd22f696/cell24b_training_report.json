@@ -1,0 +1,100 @@
+{
+  "cell": "24B",
+  "status": "PASS",
+  "arm": "DEEPLABV3PLUS",
+  "role": "architecture_comparison_baseline",
+  "architecture": "DeepLabV3+ ResNet-50",
+  "seeds": [
+    0
+  ],
+  "completed_seeds": [
+    0
+  ],
+  "epochs": 100,
+  "batch_size": 8,
+  "effective_batch_size": 8,
+  "grad_accum_steps": 1,
+  "num_params": 39763491,
+  "optimizer_step_attempts_expected": 1300,
+  "five_channel_conv1": "fresh initialization",
+  "train_sha256": "36cd438de4cb345e890278f1fd9c2eca61feae86a3997fac4d49b1997373301e",
+  "evaluator_sha256": "5296bc8ef976fce2c725647d3ba59bfeb55981a8cec70ca7054ad98a4afff790",
+  "pretrained_sha256": "446ad81435ea99431c3f6f26631a208bdf16305d018c214bee0ddc721303fb78",
+  "training_command_sha256": "5887385fdc63a153cc12c73632064abb9d443a3e7daec0fe966e38616ef3c2d1",
+  "recovery_report_sha256": "f2f2b19c6451f13dad913fa6b58152b87bb88d6d2a643f5e587019c1d95eb75c",
+  "training_authorized": true,
+  "official_training_started": true,
+  "test_evaluation_started": false,
+  "log_path": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/training_audits/cell24b_seed0_20261204_062211_279019/seed0_training.log",
+  "run_dir": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/DEEPLABV3PLUS/seed0",
+  "returncode": 0,
+  "checkpoint": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/DEEPLABV3PLUS/seed0/final_ema.pth",
+  "checkpoint_sha256": "af5c4948fe1fb135d9e17281f8f991365b9b4d45c2c8d6634e87260fcbe94d18",
+  "checkpoint_bytes": 159400267,
+  "checkpoint_readable": true,
+  "checkpoint_tensor_count": 368,
+  "checkpoint_tensors_finite": true,
+  "run_config": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/DEEPLABV3PLUS/seed0/run_config.json",
+  "run_config_sha256": "eef19abb2ad93fc29351b9309be047c0936e4002ad6b944d0b621651f9465f73",
+  "split_hash": "675667edf3f35f16",
+  "actual_training_flags_verified": true,
+  "artifacts": [
+    {
+      "path": "0.pth",
+      "bytes": 159386203
+    },
+    {
+      "path": "38.pth",
+      "bytes": 159386641
+    },
+    {
+      "path": "76.pth",
+      "bytes": 159386641
+    },
+    {
+      "path": "best_val.pth",
+      "bytes": 159408533
+    },
+    {
+      "path": "events.out.tfevents.1796365341.42693c41592d.376.0",
+      "bytes": 37423
+    },
+    {
+      "path": "final.pth",
+      "bytes": 159379187
+    },
+    {
+      "path": "final_ema.pth",
+      "bytes": 159400267
+    },
+    {
+      "path": "history.jsonl",
+      "bytes": 44559
+    },
+    {
+      "path": "last.pth",
+      "bytes": 637033229
+    },
+    {
+      "path": "optimizer.pth",
+      "bytes": 318263819
+    },
+    {
+      "path": "run_config.json",
+      "bytes": 3701
+    },
+    {
+      "path": "run_summary.json",
+      "bytes": 295
+    }
+  ],
+  "repository_source_modified": false,
+  "epoch_history_review_pending": true,
+  "elapsed_seconds": 3026.1106287499997,
+  "elapsed_minutes": 50.43517714583333,
+  "backup_zip": "/kaggle/working/DEEPLABV3PLUS_SEED0_BACKUP.zip",
+  "backup_zip_sha256": "8b98be24cac0e48269b5437899be1d460460394ccc883eba19fbc158653c8f9f",
+  "backup_zip_bytes": 148355744,
+  "backup_zip_integrity": "PASS",
+  "backup_files": 17
+}

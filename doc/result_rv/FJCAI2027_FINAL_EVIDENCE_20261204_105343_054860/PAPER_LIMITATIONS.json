@@ -1,0 +1,14 @@
+{
+  "test_status": "exploratory_previously_exposed",
+  "independent_test": "BLOCKED_NOT_VERIFIED",
+  "ablation_seeds": 5,
+  "architecture_baseline_seeds": 1,
+  "unet_in_verified_master_results": false,
+  "rgb_only_applies_to_refinement_branch": true,
+  "encoder_input_channels": 5,
+  "raw_llr_best_for_all_instance_sizes": false,
+  "bootstrap_multiplicity_correction": false,
+  "actual_gradient_accumulation_steps": 1,
+  "checkpoint_selection": "final EMA",
+  "large_checkpoints_included": false
+}

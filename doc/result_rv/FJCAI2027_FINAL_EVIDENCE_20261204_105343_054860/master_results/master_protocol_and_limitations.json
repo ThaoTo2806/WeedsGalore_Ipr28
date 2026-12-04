@@ -1,0 +1,81 @@
+{
+  "dataset": "WeedsGalore",
+  "split_hash": "675667edf3f35f16",
+  "train_images": 104,
+  "validation_images": 26,
+  "test_images": 26,
+  "test_date_clusters": 4,
+  "input_height": 600,
+  "input_width": 600,
+  "encoder_input_channels": 5,
+  "bands": [
+    "R",
+    "G",
+    "B",
+    "NIR",
+    "RE"
+  ],
+  "num_classes": 3,
+  "ignore_index": -1,
+  "training_epochs": 100,
+  "batch_size": 8,
+  "effective_batch_size": 8,
+  "actual_gradient_accumulation_steps": 1,
+  "optimizer": "Adam",
+  "learning_rate": 0.0003,
+  "lr_schedule": "cosine",
+  "warmup_epochs": 5,
+  "ema_decay": 0.99,
+  "checkpoint_selection": "final_ema",
+  "inference_precision": "FP32",
+  "tta_modes": [
+    "none",
+    "d4"
+  ],
+  "d4_transforms": 8,
+  "d4_aggregation": "mean_logits",
+  "segformer_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "deeplabv3plus_seeds": [
+    0
+  ],
+  "segmentation_metric_units": "percent",
+  "delta_units": "percentage_points",
+  "boundary_tolerance_pixels": 3,
+  "size_recall_metric": "instance_macro_pixel_recall",
+  "size_thresholds_pixels": {
+    "small_max": 45,
+    "medium_max": 147
+  },
+  "test_instance_counts": {
+    "small": 622,
+    "medium": 501,
+    "large": 589
+  },
+  "bootstrap_replicates": 10000,
+  "bootstrap_ci": "percentile_95",
+  "bootstrap_indices_sha256": "ac585adc99a09b0d0352cd890e028b3080f1191202004ff4d3b2c73c414cf8d4",
+  "multiple_comparison_correction": false,
+  "test_status": "exploratory_previously_exposed",
+  "independent_test_completed": false,
+  "independent_dataset": {
+    "name": "Maize2024",
+    "status": "BLOCKED_NOT_VERIFIED"
+  },
+  "limitations": [
+    "Test set previously exposed during development.",
+    "Only four acquisition-date clusters.",
+    "Confidence intervals are not multiplicity-adjusted.",
+    "DeepLabV3+ is a single-seed descriptive baseline.",
+    "U-Net historical results are not included in the verified current-protocol master table.",
+    "RGB-only LLR retains a five-band encoder.",
+    "NIR and red-edge contributions are not separated.",
+    "Raw multispectral LLR does not outperform RGB-only LLR on all instance-size recall metrics.",
+    "No independent external test result is claimed."
+  ]
+}

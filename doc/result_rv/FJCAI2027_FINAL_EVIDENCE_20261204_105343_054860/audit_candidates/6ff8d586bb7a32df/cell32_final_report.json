@@ -1,0 +1,375 @@
+{
+  "cell": "32",
+  "status": "PASS",
+  "training_runs_completed": 26,
+  "segformer_checkpoints": 25,
+  "deeplabv3plus_checkpoints": 1,
+  "test_evaluations": 52,
+  "ablation_table_rows": 10,
+  "architecture_seed0_rows": 6,
+  "size_recall_per_seed_rows": 150,
+  "segmentation_bootstrap_rows": 112,
+  "size_bootstrap_rows": 48,
+  "observed_deltas_verified": 160,
+  "max_segmentation_delta_error_pp": 1.509903313490213e-14,
+  "max_size_delta_error_pp": 8.548717289613705e-15,
+  "validation_records_recovered": 26,
+  "validation_records_expected": 26,
+  "validation_complete": true,
+  "validation_missing": [],
+  "bootstrap_indices_reused": true,
+  "bootstrap_recomputed": false,
+  "training_started": false,
+  "inference_repeated": false,
+  "repository_source_modified": false,
+  "original_evidence_modified": false,
+  "test_status": "exploratory_previously_exposed",
+  "independent_test_status": "BLOCKED_NOT_VERIFIED",
+  "spectral_zip": "/kaggle/working/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip",
+  "spectral_zip_sha256": "080ef7bc5bafdeb1fe87aeacc1180697f1055db8997078db0bd5344646f51169",
+  "bootstrap_summary": [
+    {
+      "family": "segmentation",
+      "analysis": "paired_seed_date_cluster",
+      "comparisons": 56,
+      "positive_ci": 48,
+      "negative_ci": 0,
+      "ci_contains_zero": 8,
+      "invalid_draws_across_comparisons": 0
+    },
+    {
+      "family": "segmentation",
+      "analysis": "paired_seed_image",
+      "comparisons": 56,
+      "positive_ci": 52,
+      "negative_ci": 0,
+      "ci_contains_zero": 4,
+      "invalid_draws_across_comparisons": 0
+    },
+    {
+      "family": "size_recall",
+      "analysis": "paired_seed_date_cluster",
+      "comparisons": 24,
+      "positive_ci": 4,
+      "negative_ci": 12,
+      "ci_contains_zero": 8,
+      "invalid_draws_across_comparisons": 656
+    },
+    {
+      "family": "size_recall",
+      "analysis": "paired_seed_image",
+      "comparisons": 24,
+      "positive_ci": 4,
+      "negative_ci": 10,
+      "ci_contains_zero": 10,
+      "invalid_draws_across_comparisons": 0
+    }
+  ],
+  "paper_ablation": [
+    {
+      "Method": "MiT-B2",
+      "TTA": "none",
+      "Seeds": 5,
+      "Params_M": 24.401155,
+      "mIoU": "84.31 \u00b1 0.15",
+      "IoU_bg": "98.33 \u00b1 0.02",
+      "IoU_crop": "77.05 \u00b1 0.27",
+      "IoU_weed": "77.54 \u00b1 0.24",
+      "BF1_crop": "92.68 \u00b1 0.38",
+      "BF1_weed": "89.85 \u00b1 0.44",
+      "BF1_fg_mean": "91.27 \u00b1 0.40"
+    },
+    {
+      "Method": "MiT-B2 + Encoder H/2 LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "Params_M": 24.609267,
+      "mIoU": "84.95 \u00b1 0.12",
+      "IoU_bg": "98.46 \u00b1 0.03",
+      "IoU_crop": "77.67 \u00b1 0.20",
+      "IoU_weed": "78.71 \u00b1 0.27",
+      "BF1_crop": "92.73 \u00b1 0.20",
+      "BF1_weed": "90.77 \u00b1 0.31",
+      "BF1_fg_mean": "91.75 \u00b1 0.16"
+    },
+    {
+      "Method": "MiT-B2 + F1 LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "Params_M": 24.608739,
+      "mIoU": "85.10 \u00b1 0.19",
+      "IoU_bg": "98.45 \u00b1 0.02",
+      "IoU_crop": "78.03 \u00b1 0.34",
+      "IoU_weed": "78.82 \u00b1 0.22",
+      "BF1_crop": "92.84 \u00b1 0.24",
+      "BF1_weed": "90.85 \u00b1 0.24",
+      "BF1_fg_mean": "91.85 \u00b1 0.22"
+    },
+    {
+      "Method": "MiT-B2 + RGB-only LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "Params_M": 24.607827,
+      "mIoU": "85.12 \u00b1 0.18",
+      "IoU_bg": "98.46 \u00b1 0.03",
+      "IoU_crop": "78.05 \u00b1 0.23",
+      "IoU_weed": "78.87 \u00b1 0.35",
+      "BF1_crop": "92.84 \u00b1 0.34",
+      "BF1_weed": "90.80 \u00b1 0.39",
+      "BF1_fg_mean": "91.82 \u00b1 0.33"
+    },
+    {
+      "Method": "MiT-B2 + Raw multispectral LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "Params_M": 24.607827,
+      "mIoU": "86.07 \u00b1 0.23",
+      "IoU_bg": "98.61 \u00b1 0.01",
+      "IoU_crop": "78.98 \u00b1 0.39",
+      "IoU_weed": "80.61 \u00b1 0.33",
+      "BF1_crop": "93.39 \u00b1 0.33",
+      "BF1_weed": "91.94 \u00b1 0.30",
+      "BF1_fg_mean": "92.67 \u00b1 0.29"
+    },
+    {
+      "Method": "MiT-B2",
+      "TTA": "d4",
+      "Seeds": 5,
+      "Params_M": 24.401155,
+      "mIoU": "84.64 \u00b1 0.15",
+      "IoU_bg": "98.36 \u00b1 0.02",
+      "IoU_crop": "77.56 \u00b1 0.34",
+      "IoU_weed": "77.99 \u00b1 0.14",
+      "BF1_crop": "92.89 \u00b1 0.38",
+      "BF1_weed": "90.22 \u00b1 0.42",
+      "BF1_fg_mean": "91.56 \u00b1 0.40"
+    },
+    {
+      "Method": "MiT-B2 + Encoder H/2 LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "Params_M": 24.609267,
+      "mIoU": "85.43 \u00b1 0.19",
+      "IoU_bg": "98.50 \u00b1 0.02",
+      "IoU_crop": "78.39 \u00b1 0.40",
+      "IoU_weed": "79.40 \u00b1 0.25",
+      "BF1_crop": "93.00 \u00b1 0.19",
+      "BF1_weed": "91.19 \u00b1 0.25",
+      "BF1_fg_mean": "92.09 \u00b1 0.18"
+    },
+    {
+      "Method": "MiT-B2 + F1 LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "Params_M": 24.608739,
+      "mIoU": "85.53 \u00b1 0.15",
+      "IoU_bg": "98.48 \u00b1 0.02",
+      "IoU_crop": "78.72 \u00b1 0.31",
+      "IoU_weed": "79.39 \u00b1 0.17",
+      "BF1_crop": "93.21 \u00b1 0.21",
+      "BF1_weed": "91.22 \u00b1 0.17",
+      "BF1_fg_mean": "92.22 \u00b1 0.19"
+    },
+    {
+      "Method": "MiT-B2 + RGB-only LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "Params_M": 24.607827,
+      "mIoU": "85.65 \u00b1 0.27",
+      "IoU_bg": "98.50 \u00b1 0.03",
+      "IoU_crop": "78.88 \u00b1 0.41",
+      "IoU_weed": "79.58 \u00b1 0.39",
+      "BF1_crop": "93.41 \u00b1 0.43",
+      "BF1_weed": "91.34 \u00b1 0.30",
+      "BF1_fg_mean": "92.38 \u00b1 0.36"
+    },
+    {
+      "Method": "MiT-B2 + Raw multispectral LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "Params_M": 24.607827,
+      "mIoU": "86.39 \u00b1 0.23",
+      "IoU_bg": "98.63 \u00b1 0.01",
+      "IoU_crop": "79.55 \u00b1 0.43",
+      "IoU_weed": "81.00 \u00b1 0.30",
+      "BF1_crop": "93.90 \u00b1 0.39",
+      "BF1_weed": "92.25 \u00b1 0.27",
+      "BF1_fg_mean": "93.08 \u00b1 0.31"
+    }
+  ],
+  "paper_size_recall": [
+    {
+      "Method": "MiT-B2",
+      "TTA": "none",
+      "Seeds": 5,
+      "small": "46.57 \u00b1 0.77",
+      "medium": "70.94 \u00b1 0.64",
+      "large": "89.56 \u00b1 0.26"
+    },
+    {
+      "Method": "MiT-B2 + Encoder H/2 LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "small": "55.18 \u00b1 2.72",
+      "medium": "76.58 \u00b1 0.71",
+      "large": "90.81 \u00b1 0.51"
+    },
+    {
+      "Method": "MiT-B2 + F1 LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "small": "57.03 \u00b1 1.50",
+      "medium": "77.92 \u00b1 0.71",
+      "large": "91.35 \u00b1 0.44"
+    },
+    {
+      "Method": "MiT-B2 + RGB-only LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "small": "56.81 \u00b1 0.83",
+      "medium": "76.16 \u00b1 0.58",
+      "large": "90.85 \u00b1 0.47"
+    },
+    {
+      "Method": "MiT-B2 + Raw multispectral LLR",
+      "TTA": "none",
+      "Seeds": 5,
+      "small": "54.41 \u00b1 1.77",
+      "medium": "74.98 \u00b1 0.72",
+      "large": "90.18 \u00b1 0.43"
+    },
+    {
+      "Method": "MiT-B2",
+      "TTA": "d4",
+      "Seeds": 5,
+      "small": "47.37 \u00b1 1.02",
+      "medium": "71.17 \u00b1 0.69",
+      "large": "89.71 \u00b1 0.32"
+    },
+    {
+      "Method": "MiT-B2 + Encoder H/2 LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "small": "55.88 \u00b1 2.09",
+      "medium": "77.19 \u00b1 0.94",
+      "large": "91.08 \u00b1 0.55"
+    },
+    {
+      "Method": "MiT-B2 + F1 LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "small": "57.94 \u00b1 1.90",
+      "medium": "78.27 \u00b1 0.35",
+      "large": "91.73 \u00b1 0.47"
+    },
+    {
+      "Method": "MiT-B2 + RGB-only LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "small": "57.62 \u00b1 1.01",
+      "medium": "76.68 \u00b1 0.70",
+      "large": "91.16 \u00b1 0.42"
+    },
+    {
+      "Method": "MiT-B2 + Raw multispectral LLR",
+      "TTA": "d4",
+      "Seeds": 5,
+      "small": "55.39 \u00b1 1.48",
+      "medium": "75.15 \u00b1 0.82",
+      "large": "90.31 \u00b1 0.46"
+    }
+  ],
+  "paper_miou_ci": [
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2",
+      "TTA": "none",
+      "Delta_mIoU_pp": "+1.76",
+      "Seed_image_CI95": "[1.29, 2.56]",
+      "Seed_date_CI95": "[1.10, 2.88]",
+      "Seed_wins": "5/5"
+    },
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2",
+      "TTA": "d4",
+      "Delta_mIoU_pp": "+1.76",
+      "Seed_image_CI95": "[1.31, 2.53]",
+      "Seed_date_CI95": "[1.10, 2.65]",
+      "Seed_wins": "5/5"
+    },
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2 + Encoder H/2 LLR",
+      "TTA": "none",
+      "Delta_mIoU_pp": "+1.12",
+      "Seed_image_CI95": "[0.75, 1.55]",
+      "Seed_date_CI95": "[0.55, 1.60]",
+      "Seed_wins": "5/5"
+    },
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2 + Encoder H/2 LLR",
+      "TTA": "d4",
+      "Delta_mIoU_pp": "+0.96",
+      "Seed_image_CI95": "[0.64, 1.35]",
+      "Seed_date_CI95": "[0.49, 1.37]",
+      "Seed_wins": "5/5"
+    },
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2 + F1 LLR",
+      "TTA": "none",
+      "Delta_mIoU_pp": "+0.97",
+      "Seed_image_CI95": "[0.56, 1.48]",
+      "Seed_date_CI95": "[0.46, 1.44]",
+      "Seed_wins": "5/5"
+    },
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2 + F1 LLR",
+      "TTA": "d4",
+      "Delta_mIoU_pp": "+0.86",
+      "Seed_image_CI95": "[0.51, 1.31]",
+      "Seed_date_CI95": "[0.41, 1.27]",
+      "Seed_wins": "5/5"
+    },
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2 + RGB-only LLR",
+      "TTA": "none",
+      "Delta_mIoU_pp": "+0.94",
+      "Seed_image_CI95": "[0.66, 1.28]",
+      "Seed_date_CI95": "[0.34, 1.21]",
+      "Seed_wins": "5/5"
+    },
+    {
+      "Reference": "MiT-B2 + Raw multispectral LLR",
+      "Control": "MiT-B2 + RGB-only LLR",
+      "TTA": "d4",
+      "Delta_mIoU_pp": "+0.74",
+      "Seed_image_CI95": "[0.44, 1.12]",
+      "Seed_date_CI95": "[0.25, 1.07]",
+      "Seed_wins": "5/5"
+    }
+  ],
+  "architecture_deltas": [
+    {
+      "tta": "none",
+      "seed": 0,
+      "mIoU_delta_pp": 4.449613140684846,
+      "weed_IoU_delta_pp": 5.725730069813892,
+      "params_reduction_percent": 38.114520679283416,
+      "statistical_inference": false
+    },
+    {
+      "tta": "d4",
+      "seed": 0,
+      "mIoU_delta_pp": 3.9390938295184412,
+      "weed_IoU_delta_pp": 5.150086198841834,
+      "params_reduction_percent": 38.114520679283416,
+      "statistical_inference": false
+    }
+  ],
+  "elapsed_minutes": 3.800818069750009
+}

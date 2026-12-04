@@ -1,0 +1,31 @@
+[
+  {
+    "label": "Original 20 checkpoints",
+    "source": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20",
+    "manifest_sha256": "e13fa328b6b87577f89bbd6b887920e957e01ac8f960f98b7d0469deed76f3f5",
+    "checkpoints_verified": 20,
+    "status": "VERIFIED_EXTRACTED",
+    "checkpoint_included_in_paper_zip": false
+  },
+  {
+    "label": "RGB-only five checkpoints",
+    "source": "/kaggle/working/B2_RAW_RGB_ALL5_20261204_080951_702862_BACKUP.zip",
+    "sha256": "d8b25793ec55dc3ca4596460469cb359c067f7559d126bcdc00f48464860356a",
+    "bytes": 458553163,
+    "status": "VERIFIED",
+    "checkpoint_included_in_paper_zip": false
+  },
+  {
+    "label": "DeepLabV3+ seed0 checkpoint",
+    "status": "VERIFIED_EXTRACTED",
+    "checkpoints": [
+      {
+        "seed": 0,
+        "source": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/DEEPLABV3PLUS/seed0/final_ema.pth",
+        "sha256": "af5c4948fe1fb135d9e17281f8f991365b9b4d45c2c8d6634e87260fcbe94d18",
+        "bytes": 159400267
+      }
+    ],
+    "checkpoint_included_in_paper_zip": false
+  }
+]

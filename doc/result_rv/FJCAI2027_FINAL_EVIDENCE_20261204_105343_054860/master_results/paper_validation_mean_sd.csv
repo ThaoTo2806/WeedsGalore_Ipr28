@@ -1,0 +1,7 @@
+Method,Seeds,Final_EMA_Val_mIoU
+MiT-B2,5,82.33 ± 0.19
+MiT-B2 + Encoder H/2 LLR,5,83.37 ± 0.18
+MiT-B2 + F1 LLR,5,83.56 ± 0.22
+MiT-B2 + RGB-only LLR,5,83.54 ± 0.29
+MiT-B2 + Raw multispectral LLR,5,84.12 ± 0.39
+DeepLabV3+,1,81.07

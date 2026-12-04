@@ -1,0 +1,52 @@
+{
+  "cell": "26",
+  "status": "READY_FOR_SMOKE_REVIEW",
+  "arm": "B2_RAW_RGB",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "reference_arm": "B2_RAW_LLR",
+  "reference_configs_verified": 5,
+  "training_commands_prepared": 5,
+  "training_commands": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/rgb_only_preflight/20261204_073115_489549/training_commands.json",
+  "training_commands_sha256": "04cb556c9352bcc934e8b877dd6b7d57b9d6eb162d8c52d705487d10b6e3d106",
+  "train_sha256": "36cd438de4cb345e890278f1fd9c2eca61feae86a3997fac4d49b1997373301e",
+  "model_sha256": "b92c13ecb36bf364dc923b7656ea9a6eba0131d7c3f7520a264bc4dbd81850e9",
+  "smoke_source_sha256": "0748bbdd672ec211a496874ee766ad895f5f120b30ba8c22b7649fe2401e475b",
+  "extension_config_sha256": "8b1b255d3cc6d050a8e95c33ec7001bfbe766d3bab9cd81e7172e1a91af9b0d4",
+  "split_hash": "675667edf3f35f16",
+  "expected_num_params": 24607827,
+  "encoder_input_channels": 5,
+  "llr_source": "raw_rgb",
+  "epochs_per_seed": 100,
+  "batch_size": 8,
+  "effective_batch_size": 8,
+  "grad_accum_steps": 1,
+  "gpu_inventory": [
+    {
+      "device": 0,
+      "name": "Tesla T4",
+      "free_gib": 14.45977783203125,
+      "total_gib": 14.56219482421875
+    },
+    {
+      "device": 1,
+      "name": "Tesla T4",
+      "free_gib": 14.45977783203125,
+      "total_gib": 14.56219482421875
+    }
+  ],
+  "disk_free_gib": 16.43311309814453,
+  "deeplab_history_supplement": "/kaggle/working/DEEPLABV3PLUS_HISTORY_20261204_073115_489549.zip",
+  "deeplab_history_supplement_sha256": "0746768c48f01d53d0ed6d9a15d09e761b525967c668c18a8e3b9ed1d4808640",
+  "smoke_cli_returncode": 0,
+  "batch8_smoke_verified": false,
+  "training_started": false,
+  "test_evaluation_started": false,
+  "repository_source_modified": false,
+  "training_authorized": false
+}

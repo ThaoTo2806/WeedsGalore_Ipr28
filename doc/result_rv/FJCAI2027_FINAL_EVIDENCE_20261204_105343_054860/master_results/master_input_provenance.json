@@ -1,0 +1,197 @@
+{
+  "original_test": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-paper-evidence/llr_revision/test_evaluation_all20/all_seed_test_results.csv",
+    "sha256": "e94050c961da82efc4cf197901aa05b33e44741cdf3ffcf5cd011c3ef0c2eca8",
+    "bytes": 6237
+  },
+  "original_per_image": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-paper-evidence/llr_revision/test_evaluation_all20/all_per_image_stats.csv",
+    "sha256": "bd9bbb595cba10f31fd217d80716bb8123902cbd1a594789ed26f94286adcfb1",
+    "bytes": 135392
+  },
+  "original_size": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-paper-evidence/llr_revision/size_analysis/size_metrics_per_seed.csv",
+    "sha256": "79eb3a7c7ff5863141693f641674ef6201c70fdfd1f0b1c46747f92819b3071d",
+    "bytes": 14281
+  },
+  "original_seg_boot": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-paper-evidence/llr_revision/bootstrap_analysis_all20/bootstrap_all_metrics.csv",
+    "sha256": "1308e1f5b3a432245ec096768ef4b266b6a94a8c62c0d3fc0b11dd165009479e",
+    "bytes": 16897
+  },
+  "original_size_boot": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-paper-evidence/llr_revision/size_analysis/size_recall_bootstrap.csv",
+    "sha256": "830d76504211ca73fdc99a3d730a2871d9cca78a93464dd5837758b289cf5eaf",
+    "bytes": 4948
+  },
+  "original_npz": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-paper-evidence/llr_revision/bootstrap_analysis_all20/bootstrap_resampling_indices.npz",
+    "sha256": "ac585adc99a09b0d0352cd890e028b3080f1191202004ff4d3b2c73c414cf8d4",
+    "bytes": 298666
+  },
+  "spectral_spectral_bootstrap_segmentation.csv": {
+    "location": "/kaggle/working/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip::spectral_bootstrap_segmentation.csv",
+    "sha256": "93c841c44afcd781a198197321e95684dccee1fcd5709f1b88a8c201adab5805",
+    "bytes": 7497
+  },
+  "spectral_spectral_bootstrap_size_recall.csv": {
+    "location": "/kaggle/working/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip::spectral_bootstrap_size_recall.csv",
+    "sha256": "bf0f385bc11528977f38ac4a5aca84cf41476841c77273d5a13750e9f92f2456",
+    "bytes": 3417
+  },
+  "spectral_spectral_bootstrap_miou.csv": {
+    "location": "/kaggle/working/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip::spectral_bootstrap_miou.csv",
+    "sha256": "f82bec7f004f1825423775d2187053f01a7e408dc3ea0ec7e2589daa0dab612a",
+    "bytes": 1305
+  },
+  "spectral_bootstrap_resampling_indices.npz": {
+    "location": "/kaggle/working/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip::bootstrap_resampling_indices.npz",
+    "sha256": "ac585adc99a09b0d0352cd890e028b3080f1191202004ff4d3b2c73c414cf8d4",
+    "bytes": 298666
+  },
+  "spectral_cell31_final_report.json": {
+    "location": "/kaggle/working/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip::cell31_final_report.json",
+    "sha256": "a1a3c7465289d84a417ae730d37742a67d30267be772e48ae9f253992b1da0e7",
+    "bytes": 14692
+  },
+  "spectral_cell30_final_report.json": {
+    "location": "/kaggle/working/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip::cell30_final_report.json",
+    "sha256": "e6121c117191090559c94fee38c3c069752dcad750ccf5c1ce518154eaaace30",
+    "bytes": 9661
+  },
+  "deeplab_test": {
+    "location": "/kaggle/working/DEEPLABV3PLUS_TEST_EVIDENCE_20261204_072749_213130.zip::deeplab_seed0_test_results.csv",
+    "sha256": "c1f76e0850c65cbe746a1fb79a12bd89ea452e6184b41d9f80f06c5e4734b865",
+    "bytes": 424
+  },
+  "validation_B2_NO_LLR_seed0": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed0/run_summary.json",
+    "sha256": "baf2a48b4a427f0c3867193a8121aa4413452953e427dd29ce2b18a78677cdb1",
+    "bytes": 275
+  },
+  "validation_B2_NO_LLR_seed1": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed1/run_summary.json",
+    "sha256": "c0c24c86e660871921bfe3d6d258665e170166662369113275b7a4e456a6a89e",
+    "bytes": 275
+  },
+  "validation_B2_NO_LLR_seed2": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed2/run_summary.json",
+    "sha256": "852fef98878933de803eb7b608dccec3494b30ba238e62151b2a3399b5865e53",
+    "bytes": 272
+  },
+  "validation_B2_NO_LLR_seed3": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed3/run_summary.json",
+    "sha256": "cf65710a23fd65208b1a3636334a446726682248836291f5d0e023d3d4a322e8",
+    "bytes": 270
+  },
+  "validation_B2_NO_LLR_seed4": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_NO_LLR/seed4/run_summary.json",
+    "sha256": "9387ec4631930ee5ef349b47fcd844721293e86ff3bc631b8550a10b9dbd37d3",
+    "bytes": 272
+  },
+  "validation_B2_ENCODER_H2_seed0": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed0/run_summary.json",
+    "sha256": "7aa40b580e57a10c5a8b7616635c6aaf1b8e0a824b8077ce081a34251884b8cd",
+    "bytes": 275
+  },
+  "validation_B2_ENCODER_H2_seed1": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed1/run_summary.json",
+    "sha256": "af941dc4c04d5437dfd21c28042e633a3bf69d850b90eb2094d92fbe0a1028a3",
+    "bytes": 274
+  },
+  "validation_B2_ENCODER_H2_seed2": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed2/run_summary.json",
+    "sha256": "7f9b5e815ce863b8cda951cca714a43245ec1296a187ece33e53541fc53cb2cf",
+    "bytes": 275
+  },
+  "validation_B2_ENCODER_H2_seed3": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed3/run_summary.json",
+    "sha256": "4e4198eb803d6a9d64105cbd66e85bf0d5b11facf36c63fc4011b5d3e976940b",
+    "bytes": 274
+  },
+  "validation_B2_ENCODER_H2_seed4": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_ENCODER_H2/seed4/run_summary.json",
+    "sha256": "3041f57effc84c07fa8bc4d93e84bb8fe0e98a3adfb2d1ea5e49f4da8aa3f0fb",
+    "bytes": 275
+  },
+  "validation_B2_F1_LLR_seed0": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed0/run_summary.json",
+    "sha256": "d2176f0a2d224c87db7e963bb63e6d41b8d537494b6be5de2e3c8186aca50cd8",
+    "bytes": 271
+  },
+  "validation_B2_F1_LLR_seed1": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed1/run_summary.json",
+    "sha256": "37a5bbd6fb5ddde2c5a6b9b9c7102c9a40a2cce291147496fe9cb3fe0a9d75e5",
+    "bytes": 275
+  },
+  "validation_B2_F1_LLR_seed2": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed2/run_summary.json",
+    "sha256": "f6b21f0a46ed21bfb9bd62afe43497d579220c5867a81573ca22669bdfd71213",
+    "bytes": 275
+  },
+  "validation_B2_F1_LLR_seed3": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed3/run_summary.json",
+    "sha256": "19f5d69ab101c8d644f2647f0ba73d1f3772c7f8c9934e4ef003bbec0f912919",
+    "bytes": 275
+  },
+  "validation_B2_F1_LLR_seed4": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_F1_LLR/seed4/run_summary.json",
+    "sha256": "41333f605a1ea80e51f6b09c80a0820ed202260b422cbeaa10ff08543aa86b92",
+    "bytes": 275
+  },
+  "validation_B2_RAW_LLR_seed0": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed0/run_summary.json",
+    "sha256": "add4145071a56021120526a10e759126d95a2225bf629217fb327820958f1412",
+    "bytes": 275
+  },
+  "validation_B2_RAW_LLR_seed1": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed1/run_summary.json",
+    "sha256": "939b637f94749d8f30d1c40672882d9fdbcd16378213f5ca0c859f2f9e932dce",
+    "bytes": 269
+  },
+  "validation_B2_RAW_LLR_seed2": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed2/run_summary.json",
+    "sha256": "3972129d9698d547c4351c17ba4ff86078133015c4874696df1a7e89b0f883e1",
+    "bytes": 274
+  },
+  "validation_B2_RAW_LLR_seed3": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed3/run_summary.json",
+    "sha256": "7bdc0a695f4939d3f73be49010dee4788a6c4df4108a117a17c5eaba892cc64f",
+    "bytes": 273
+  },
+  "validation_B2_RAW_LLR_seed4": {
+    "location": "/kaggle/input/datasets/phpadmin123/llr-final-checkpoints-20/llr_revision/B2_RAW_LLR/seed4/run_summary.json",
+    "sha256": "bdb79e2f06e419d069a57c4eb8e1b5804f26f0b3d7dd7c0b3e4a9f680a1ab740",
+    "bytes": 275
+  },
+  "validation_B2_RAW_RGB_seed0": {
+    "location": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/B2_RAW_RGB/seed0/run_summary.json",
+    "sha256": "44710cba1a40c853116744eb69a45f5128788015995c92b0f19ec7e4224cb409",
+    "bytes": 292
+  },
+  "validation_B2_RAW_RGB_seed1": {
+    "location": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/B2_RAW_RGB/seed1/run_summary.json",
+    "sha256": "f12583144425d7c38540f5fc132d5212de5e50fa4ff1c2c4fc1f8bac61aad026",
+    "bytes": 286
+  },
+  "validation_B2_RAW_RGB_seed2": {
+    "location": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/B2_RAW_RGB/seed2/run_summary.json",
+    "sha256": "40cc26928060e4fe775b37cff2b45e1aead379275d825bf66e3cf70f3345792c",
+    "bytes": 292
+  },
+  "validation_B2_RAW_RGB_seed3": {
+    "location": "/kaggle/working/WeedsGalore_Ipr28/results/llr_extension/B2_RAW_RGB/seed3/run_summary.json",
+    "sha256": "957e680d4bd1cfcfc0b4033502c3f43eea8a2192cf8a4bb889213fdc619b6e20",
+    "bytes": 286
+  },
+  "validation_B2_RAW_RGB_seed4": {
+    "location": "/kaggle/working/B2_RAW_RGB_ALL5_20261204_080951_702862_BACKUP.zip::B2_RAW_RGB/seed4/run_summary.json",
+    "sha256": "e8e439cc4ac6927a6c33a091d1a19ac07a56f2e1dabdb2d99a85d99bac2069b0",
+    "bytes": 291
+  },
+  "validation_DEEPLABV3PLUS_seed0": {
+    "location": "/kaggle/working/DEEPLABV3PLUS_TEST_EVIDENCE_20261204_072749_213130.zip::cell25_final_report.json",
+    "sha256": "9a7b26b930c105740bfeea9abb5ed1e46870d7ca7d0ec1fa0f388a18af063d55",
+    "bytes": 1672
+  }
+}

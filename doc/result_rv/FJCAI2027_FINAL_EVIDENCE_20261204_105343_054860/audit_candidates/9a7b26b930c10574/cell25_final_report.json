@@ -1,0 +1,57 @@
+{
+  "cell": "25",
+  "status": "PASS",
+  "arm": "DEEPLABV3PLUS",
+  "seeds": [
+    0
+  ],
+  "training_epochs_verified": 100,
+  "durable_backup_verified": true,
+  "durable_backup_files_verified": 17,
+  "checkpoint_sha256": "af5c4948fe1fb135d9e17281f8f991365b9b4d45c2c8d6634e87260fcbe94d18",
+  "run_config_sha256": "eef19abb2ad93fc29351b9309be047c0936e4002ad6b944d0b621651f9465f73",
+  "evaluator_sha256": "5296bc8ef976fce2c725647d3ba59bfeb55981a8cec70ca7054ad98a4afff790",
+  "split_hash": "675667edf3f35f16",
+  "num_params": 39763491,
+  "final_ema_val_miou": 81.07220458984375,
+  "test_images": 26,
+  "weed_instances_per_tta": 1712,
+  "tta_modes": [
+    "none",
+    "d4"
+  ],
+  "test_status": "exploratory_previously_exposed",
+  "results": [
+    {
+      "Method": "DeepLabV3+ ResNet-50",
+      "Seed": 0,
+      "TTA": "none",
+      "Params_M": 39.763491,
+      "mIoU": 0.8178185635506212,
+      "IoU_bg": 0.9830480803524015,
+      "IoU_crop": 0.7197645309317131,
+      "IoU_weed": 0.7506430793677488,
+      "BF1_crop": 0.906125663824656,
+      "BF1_weed": 0.8937504389551947,
+      "BF1_fg_mean": 0.8999380513899253
+    },
+    {
+      "Method": "DeepLabV3+ ResNet-50",
+      "Seed": 0,
+      "TTA": "d4",
+      "Params_M": 39.763491,
+      "mIoU": 0.8263605147135005,
+      "IoU_bg": 0.9833217017064415,
+      "IoU_crop": 0.7357941137183311,
+      "IoU_weed": 0.7599657287157288,
+      "BF1_crop": 0.9130175210836489,
+      "BF1_weed": 0.8964844186753888,
+      "BF1_fg_mean": 0.9047509698795189
+    }
+  ],
+  "training_started": false,
+  "test_evaluation_completed": true,
+  "repository_source_modified": false,
+  "checkpoint_modified": false,
+  "bootstrap_performed": false
+}
