@@ -1,9 +1,13 @@
 """Shared helpers for the CCMC-SR scripts (model flags, model building, checkpoint loading)."""
 
+import json
+from pathlib import Path
+
 import torch
 from absl import flags
 
 from nets import CCMCSegFormer, SegFormer5Band
+from nets.spectral_llr import ALL_NEW_SOURCES
 from nets.exp16_point import SpectralPointRefineSegFormer
 from nets.exp17_gate import SpectralSafetyGateSegFormer
 from nets.mcsd import MCSDSegFormer
@@ -18,7 +22,8 @@ def define_model_flags():
     flags.DEFINE_boolean('ccmc', True, 'checkpoint is a CCMCSegFormer (else SegFormer5Band)')
     flags.DEFINE_boolean('use_low_level_refine', False, 'LLR branch (LiteSent=True, L0/L3=False)')
     flags.DEFINE_boolean('use_multiscale_fusion', True, 'multi-scale decoder fusion')
-    flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2', 'raw_rgb'], 'refine-decoder input (SegFormer5Band)')
+    flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2', 'raw_rgb', *ALL_NEW_SOURCES], 'refine-decoder input (SegFormer5Band)')
+    flags.DEFINE_enum('llr_position', 'h2', ['h2', 'h4'], 'LLR fusion resolution (E2)')
     flags.DEFINE_enum('prior_mode', 'none', ['none', 'ndvi', 'learned_veg', 'learned_weed',
                                              'learned_free', 'gt_veg', 'gt_weed'],
                       'prior mode used at TRAIN time (architecture)')
@@ -46,11 +51,11 @@ def define_model_flags():
 
 
 def build_model(F):
-    if F.llr_source == 'raw_rgb' and (
+    if (F.llr_source == 'raw_rgb' or F.llr_source in ALL_NEW_SOURCES) and (
             F.ccmc or not F.use_low_level_refine or F.in_channels != 5 or F.head != 'bilinear'
             or getattr(F, 'exp16_point_refine', False) or getattr(F, 'exp17_safety_gate', False)
             or getattr(F, 'spectral_guide', False)):
-        raise ValueError('raw_rgb requires the plain 5-band non-CCMC SegFormer5Band with '
+        raise ValueError(f'{F.llr_source} requires the plain 5-band non-CCMC SegFormer5Band with '
                          '--use_low_level_refine=True --head=bilinear and no point-refine/safety-gate/'
                          'spectral_guide variants')
     if F.backbone != 'b0' and (F.ccmc or F.head in SC_LLR_HEADS):
@@ -100,11 +105,19 @@ def build_model(F):
                              stages=[int(s) for s in F.ccmc_stages], eps=F.ccmc_eps)
     # EXP16_POINT_MODEL_EVAL
     model_cls = SpectralSafetyGateSegFormer if getattr(F, "exp17_safety_gate", False) else SpectralPointRefineSegFormer if getattr(F, "exp16_point_refine", False) else SegFormer5Band
+    extra = {}
+    position = getattr(F, 'llr_position', 'h2')
+    if position != 'h2' or F.llr_source in ALL_NEW_SOURCES:
+        extra['llr_position'] = position
+        stats_path = getattr(F, 'norm_stats', '')
+        if getattr(F, 'input_norm', 'none') == 'zscore' and stats_path:
+            stats = json.loads(Path(stats_path).read_text())
+            extra['input_denorm'] = (stats['mean'], stats['std'])
     return model_cls(num_classes=F.num_classes, pretrained_backbone=True,
                           in_channels=F.in_channels,
                           use_low_level_refine=F.use_low_level_refine,
                           use_multiscale_fusion=F.use_multiscale_fusion,
-                          llr_source=F.llr_source, backbone=F.backbone)
+                          llr_source=F.llr_source, backbone=F.backbone, **extra)
 
 
 def load_checkpoint(net, path, device):

@@ -1,0 +1,19 @@
+
+Hạn chế chính
+Giao thức đánh giá: tập test đã bị dùng trong quá trình phát triển, nên mọi kết quả chỉ mang tính thăm dò.
+Tính mới yếu: nhánh LLR (conv 3×3 stride-2 ghép ở H/2) gần với spatial path của BiSeNet hay low-level skip của DeepLabV3+, và bài tự phủ nhận tính mới.
+Tổng quát hóa kém: trên WeedMap, mô hình đề xuất giảm khoảng 4,6 pp weed IoU so với baseline. Phân cực mặt nạ và thứ tự băng chưa được xác minh.
+Mâu thuẫn: bài đặt mục tiêu vào cỏ dại nhỏ, nhưng recall cỏ nhỏ lại thấp hơn F1 LLR và RGB-only.
+Baseline yếu: DeepLabV3+ chỉ chạy 1 seed, thấp hơn số công bố và khởi tạo không công bằng. Thiếu U-Net, UPerNet, Mamba và các mô hình viễn thám gần đây.
+Ablation chưa đủ: chưa tách riêng đóng góp của NIR và RE, chưa có chỉ số thực vật, chưa khảo sát thiết kế nhánh và cách chuẩn hóa đầu vào.
+Chi phí cao: MACs tăng 75% và latency tăng 22,6% để đổi lấy 1,76 pp mIoU. Chưa đo trên thiết bị biên.
+Trình bày: bài còn thiếu Discussion, thiếu công thức, Related Work rời rạc, khoảng 25 tài liệu tham khảo và nhiều tài liệu thiếu DOI.
+Hướng phát triển
+Làm lại đánh giá theo leave-one-date-out (4 fold), khóa siêu tham số bằng validation, chạy đủ 5 seed cho mọi mô hình.
+Định vị lại đóng góp: đề xuất một nhánh LLR nhận biết phổ (band attention, dẫn hướng NDVI/NDRE, chuẩn hóa phổ thích nghi). Đặt nó trong một khảo sát có hệ thống về việc băng phổ nên đi vào decoder ở đâu và như thế nào.
+Biến kết quả WeedMap âm thành điểm nhấn: ablation chuẩn hóa, augmentation phổ, fine-tuning few-shot, đánh giá theo giao thức chuẩn của WeedMap, và phân tích domain shift bằng histogram băng và t-SNE.
+Bổ sung đánh giá mức đối tượng (precision, F1, instance IoU) để làm rõ hành vi với cỏ nhỏ.
+Mở rộng baseline và ablation: thêm các mô hình còn thiếu ở mục 5, ablation từng băng và ablation thiết kế nhánh.
+Tối ưu triển khai: làm bản LLR nhẹ, đo trên Jetson, vẽ biểu đồ Pareto độ chính xác-độ trễ, tính FLOPs đầy đủ.
+Viết lại theo chuẩn tạp chí: đóng góp đánh số, phần Discussion có ca thất bại và giải thích (Grad-CAM, attribution theo băng), 45–60 tài liệu tham khảo, công bố mã nguồn.
+Tạp chí dự kiến: AgriEngineering (Q2) cho bản nâng cấp vừa phải. Smart Agricultural Technology 

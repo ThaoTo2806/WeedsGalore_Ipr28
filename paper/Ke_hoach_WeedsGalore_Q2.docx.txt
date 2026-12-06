@@ -1,0 +1,76 @@
+
+Kế hoạch nâng cấp bài báo hướng tới tạp chí Scopus Q2
+Đối chiếu bản FJCAI2027_final, góp ý của giảng viên và mã nguồn trong source.zip. Các kết quả dưới đây thuộc bản thảo cũ. Các thí nghiệm đề xuất chưa được chạy.
+Quyết định nghiên cứu
+Giữ SegFormer-B2 làm kiến trúc tham chiếu. Kiểm tra băng phổ nào hữu ích ở decoder, vị trí ghép nào phù hợp, và liệu lợi ích đó có duy trì qua ngày chụp và khi chuyển sang WeedMap. Xem nhận diện cỏ nhỏ và chi phí suy luận là các tiêu chí riêng.
+Bằng chứng hiện có
+Hệ quả cho thiết kế mới
+WeedsGalore, không TTA: Raw MSI đạt 86,07 ± 0,23% mIoU; +1,76 điểm so với No LLR; +0,94 điểm so với RGB-only.
+Giữ cả hai đối chứng. So sánh riêng RGB+NIR và RGB+RE để tách lợi ích của từng băng.
+Recall pixel trung bình từng cây nhỏ: No LLR 46,57%; Raw MSI 54,41%; RGB-only 56,81%; F1 LLR 57,03%.
+Giữ F1 LLR (đặc trưng tầng encoder thứ nhất). Đo thêm số cây bỏ sót, dự đoán thừa, và IoU từng cây.
+WeedMap D4: Raw MSI 38,07%; No LLR 42,63%; F1 LLR 44,08% weed IoU theo cách bỏ mã 10000.
+Kiểm chứng nhãn và mặt nạ trước khi giải thích mức giảm 4,56 điểm. Báo cáo cả kết quả âm.
+Góp ý ghi MACs tăng khoảng 75%; bản thảo ghi độ trễ T4 tăng 22,6%.
+Ưu tiên nhánh nhẹ, đo lại phép toán và độ trễ trên cùng cấu hình, thêm Jetson.
+Dữ liệu và thứ tự ưu tiên
+Danh sách trong source gồm 156 ID ảnh, split cũ 104 train / 26 val / 26 test. Cả ba tập đều chứa ảnh của cả bốn ngày. Thiết kế mới giữ nguyên một ngày làm outer test cho từng fold. Trình tự đầu tư: khóa split → kiểm tra pipeline → đối chứng phổ → kiến trúc và baseline → chuyển miền, triển khai, viết bài.
+
+1. File dữ liệu, huấn luyện và cấu hình
+Sửa · src/datasets/weedsgalore/weedsgalore.py  WeedsGaloreDataset đọc splits/{split}.txt cố định; khi training, độ dài do dataset_size quyết định. Cho truyền split_dir; mặc định giữ đường dẫn cũ. Kiểm tra sampler, độ dài và chỉ số theo danh sách từng fold. Giữ thứ tự [R,G,B,NIR,RE].
+Thêm · src/scripts/build_lodo_splits.py  Đọc src/datasets/weedsgalore/splits/scenes_list.txt; kiểm tra ID duy nhất, khớp split cũ, liên kết ảnh gốc/vùng bay nếu có metadata. Sinh manifests riêng cho bốn fold, danh sách ảnh train/val/test, tổng pixel theo lớp, SHA-256 và báo cáo giao nhau.
+Fold / ngày test
+Số ảnh test
+Ảnh còn lại cho train + val
+1 · 25/05/2023
+48
+108
+2 · 30/05/2023
+48
+108
+3 · 06/06/2023
+48
+108
+4 · 15/06/2023
+12
+144
+Trong ba ngày còn lại, dành trước khoảng 20% nhóm ảnh gốc/vùng của mỗi ngày cho validation theo quy tắc cố định. Khóa danh sách trước huấn luyện; nếu thiếu metadata vị trí thì ghi rõ chỉ xác minh được độc lập theo ID và ngày. Không dùng ảnh outer test để chọn biến thể hoặc điều chỉnh ngưỡng.
+Sửa · src/train.py  Truyền split_dir cho cả train/val; sửa split_hash() theo manifest thực tế; ghi fold, seed, đường dẫn trọng số, chuẩn hóa và quy tắc checkpoint. Hiện code lưu best_val.pth theo val mIoU nhưng summary ưu tiên final_ema.pth hoặc final.pth. Đề xuất dùng best_val.pth nhất quán cho giao thức mới; kiểm tra chính trọng số lưu tạo ra val score chọn mô hình, kể cả khi bật EMA.
+Thêm · configs/lodo_q2.json và src/scripts/run_lodo.py  Định nghĩa fold × arm × seed 0–4, lịch học, ngân sách bước, metric chính và checkpoint. Mỗi run có thư mục riêng; kiểm tra hash cấu hình trước resume, lưu thời gian và xuất danh sách run thiếu. configs/llr_extension_raw_rgb.json và llr_extension_deeplabv3plus.json làm mẫu lịch sử.
+Thêm · tests/test_lodo_protocol.py  Kiểm tra bốn ngày test phủ đúng 156 ID một lần, không trùng trong fold; train/eval cùng hash; từ chối checkpoint sai fold hoặc seed. Giữ nguyên bốn file .txt lịch sử để tái lập bản cũ.
+
+2. File kiến trúc, đánh giá và triển khai
+Sửa · src/nets/segformer.py + src/train.py  SegFormer5Band đã có raw, none, f1, encoder_h2, raw_rgb. raw_rgb đặt hai kênh NIR/RE của riêng nhánh LLR về 0. Tổng quát hóa mask để chạy RGB+NIR và RGB+RE với cùng số tham số, giữ encoder năm băng. Thêm tùy chọn vị trí H/2 hoặc H/4; ghi activation shape và quy tắc nội suy.
+Thêm · src/nets/spectral_llr.py  Một nhánh dẫn hướng bằng NDVI=(NIR−R)/(NIR+R+ε), NDRE=(NIR−RE)/(NIR+RE+ε). Tính từ băng cùng thang trước z-score, xử lý vùng vô hiệu và mẫu số nhỏ; chỉ gọi là chỉ số phản xạ khi có hiệu chuẩn. So sánh ghép chỉ số với raw cùng kích thước và đối chứng tham số. Thử depthwise-separable conv cho bản nhẹ.
+Dùng lại · src/nets/unet.py và src/nets/deeplabv3plus/  U-Net đã được gọi qua --unet. Bổ sung cấu hình, kiểm tra đầu vào năm kênh và provenance trọng số cho từng baseline. Thêm adapter src/nets/journal_baselines.py cho UPerNet, một Mamba thị giác và một kiến trúc viễn thám gần đây; khóa tên mô hình, nguồn công bố, phiên bản và license trước khi chạy.
+Thêm · src/scripts/eval_lodo.py  Kế thừa logic của src/scripts/llr_extension_eval_new.py. Evaluator cũ đọc final_ema.pth, kiểm hash split cố định, đã xuất per-image/per-instance và hỗ trợ D4. Evaluator mới dựng đúng từng kiến trúc, đọc checkpoint đã khóa và manifest của fold, lưu confusion counts, mask dự đoán cùng ID, ngày, seed, hash.
+Thêm · src/scripts/eval_weed_objects.py  Dùng load_instance_map trong src/ccmc_metrics.py và GT instance chính thức. Giữ nhóm nhỏ ≤45 px, vừa 46–147, lớn &gt;147 tại cùng độ phân giải đánh giá. Bổ sung ghép đối tượng và xuất TP/FP/FN; kiểm thử ca hai cây dính, một cây tách đôi và ảnh trống.
+Sửa · src/weedmap_evaluation.py và src/scripts/exp28_weedmap.py  Hợp nhất quy tắc đọc ảnh/nhãn giữa loader kiểm tra và script suy luận; loader hiện có đường dẫn GT gắn mã 003. Tham số hóa scene ID; kiểm tra đủ năm băng, độ sâu ảnh, valid-mask và mã 10000. Mở rộng tests/test_weedmap_evaluation.py cho nhiều cảnh.
+Mở rộng · src/scripts/exp28_efficiency.py  Hiện có warm-up, đồng bộ CUDA, median/p95 và TTA. Dựng đúng từng arm từ cấu hình; thêm MACs/FLOPs, bộ nhớ, precision và môi trường. Dùng src/scripts/profile_model.py làm tham chiếu. Thêm src/scripts/report_lodo.py để tổng hợp kết quả ghép cặp theo ngày và seed.
+
+3. Ma trận thí nghiệm trên WeedsGalore
+Chạy tuần tự theo nhóm dưới đây. Một cấu hình chính thức tương ứng 4 fold × 5 seed = 20 lần train. Dùng cùng seed, split và ngân sách tối ưu hóa cho các đối chứng. TTA none là đánh giá chính; D4 là đánh giá phụ trên cùng checkpoint.
+Đợt
+Cấu hình và đầu ra cần thu
+E0 · Kiểm tra
+Lập manifest và chạy ngắn 1 fold × 1 seed × 3 arm: No LLR, F1 LLR, Raw MSI. So khớp val score sau nạp lại, kích thước tensor, hash checkpoint, băng bị che và GT instance. Chỉ dùng validation trong lượt kiểm tra.
+E1 · Nguồn đặc trưng
+Chạy No LLR, F1 LLR, Encoder H/2, Raw RGB, Raw RGB+NIR, Raw RGB+RE, Raw MSI. Tổng 7 × 20 = 140 lượt. Đối chiếu hai cặp thêm từng băng từ RGB và hai cặp bỏ từng băng từ MSI. Tách hiệu ứng nguồn encoder khỏi nguồn ảnh gốc.
+E2 · Thiết kế nhánh
+So Raw MSI H/2 với Raw MSI H/4; ở H/2 so raw, raw + NDVI, raw + NDRE, raw + cả hai và đối chứng tăng kênh bằng đặc trưng raw với năng lực tương đương. Thêm một bản nhẹ cùng nguồn đầu vào. Nếu giữ toàn bộ: 6 cấu hình mới × 20 = 120 lượt, tái dùng Raw MSI H/2 từ E1.
+E3 · Baseline
+DeepLabV3+, U-Net, UPerNet, một Mamba, một mô hình viễn thám gần đây: 5 × 20 = 100 lượt chính thức. SegFormer-B2 No LLR đã có từ E1. Lập bảng pretrained/scratch, nguồn weights, cách mở rộng RGB→5 băng. Khi chênh nguồn khởi tạo, bổ sung cặp kiểm soát cùng chế độ cho kết luận liên quan.
+E4 · Chuẩn hóa
+Trên Raw MSI và nhánh đề xuất đã ấn định, so chuẩn gốc, z-score theo từng băng từ train của fold, augmentation phổ khi train và z-score + augmentation. Giữ augmentation hình học giống nhau. Nếu hai arm gốc đã có: 2 × 3 × 20 = 120 lượt bổ sung.
+Cách đọc kết quả và ước lượng thời gian
+Chính: macro mIoU trung bình đều bốn ngày, công bố riêng từng ngày và độ biến thiên qua năm seed. Phụ: weed/crop IoU, boundary IoU, recall pixel/cây và chỉ số đối tượng. Thêm kết quả gộp confusion counts để thấy ảnh hưởng của fold 12 ảnh. Tính chênh lệch ghép cặp cùng ngày/seed; bốn ngày là bốn cụm, tránh diễn giải 20 run như 20 ngày độc lập.
+E1–E4 theo ví dụ trên là 480 lượt train; chưa gồm E0, few-shot hoặc đối chứng khởi tạo bổ sung. Đo giờ GPU/run trong lượt pilot đủ epoch rồi nhân số lượt và dự trù chi phí suy luận. Có thể chia phiên Kaggle và lưu checkpoint; bảng kết quả chính cần đủ năm seed cho từng mô hình. Khóa trước các so sánh chính, tách các phân tích khám phá.
+
+4. Thí nghiệm ngoài miền và tiêu chí bàn giao
+E5 · WeedMap zero-shot  Đối chiếu tài liệu phân phối dữ liệu và protocol chuẩn về thứ tự băng, mask 0/255, giá trị 10000, camera, scene và split. Lưu nguồn xác minh, bảng số pixel hợp lệ và ảnh overlay theo cảnh; nếu còn bất định, báo hai cách tính như phân tích độ nhạy. Đánh giá cùng checkpoint E1/E2/E4 theo quy tắc chọn trước, tách none/D4, báo weed IoU từng cảnh và từng seed. Ghi rõ tập đích đã từng được xem.
+E6 · Phân tích chuyển miền và few-shot  So histogram năm băng và các chỉ số phổ theo cảm biến/cảnh; lấy mẫu cân bằng, dùng cùng cách chiếu t-SNE cho đặc trưng nguồn–đích, lưu seed, chỉ diễn giải định tính. Với few-shot, ưu tiên split chính thức khi phù hợp. Nếu tự chia, giữ toàn cảnh test riêng, khóa trước 1 và 5 tile có nhãn từ cảnh thích nghi, tách cảnh validation, tránh tile chồng lấn. So trước/sau tinh chỉnh với cùng ngân sách và năm seed; báo số cảnh, tile, nhãn, quy tắc lấy mẫu. Tách bảng khỏi zero-shot.
+E7 · Đếm cây cỏ  Tạo đối tượng dự đoán từ thành phần liên thông trên mask cỏ; ghép một–một với GT instance theo IoU, ngưỡng chính 0,5, độ nhạy 0,25. Báo precision, recall, F1 toàn bộ; TP/FN theo diện tích GT, FP theo diện tích dự đoán và ghi quy ước khi báo theo nhóm. Báo mean matched IoU và trung bình trên toàn GT (cây bỏ sót tính 0). Minh họa lỗi gộp, tách và nhầm ngô/cỏ.
+E8 · T4 và Jetson  So No LLR, Raw MSI, nhánh dẫn hướng và bản nhẹ. Khóa input, batch=1, precision, warm-up, số lần lặp, chế độ nguồn Jetson; ghi model Jetson, runtime, RAM/VRAM và nhiệt độ khi đo. Báo median/p95 ms, FPS, tham số, GMACs, quy ước FLOPs và toán tử chưa đếm. Pareto mIoU–độ trễ theo từng thiết bị. Nếu chưa mượn được Jetson, đánh dấu đầu việc còn thiếu.
+Bản thảo và hồ sơ tái lập
+Introduction: đánh số đóng góp về vị trí/nguồn phổ, kiểm chứng theo ngày và đánh đổi ngoài miền. Related Work: tổ chức theo fusion, mô hình viễn thám và domain shift. Methods: công thức LLR, chỉ số phổ, loss, IoU và quy tắc ghép cây. Discussion: nêu ngày thất bại, cỏ nhỏ, chuyển cảm biến và chi phí; bổ sung Grad-CAM hoặc attribution theo băng trên cùng ca đúng/sai. Đối chiếu 45–60 tài liệu có liên quan, kiểm DOI từng mục khi có.
+Bàn giao mã có phiên bản, cấu hình đã khóa, seed, manifest và hash, hướng dẫn tái lập từ dữ liệu gốc đến bảng/hình, log và kết quả từng run. Nêu rõ test cũ đã được xem, LODO trên cùng 156 ảnh chưa chứng minh tổng quát sang ruộng/năm mới. Theo gợi ý của thầy, đối chiếu phạm vi AgriEngineering và Smart Agricultural Technology; xác minh Scopus, năm, ngành và quartile theo hệ thống trường chấp nhận tại thời điểm nộp.

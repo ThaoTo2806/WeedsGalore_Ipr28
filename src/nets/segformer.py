@@ -2,6 +2,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from .spectral_llr import (ALL_NEW_SOURCES, EXTRA_MASK_SOURCES, SPECTRAL_SOURCES, SpectralLowLevel,
+                           band_mask)
+
 # Official MiT checkpoints (hidden sizes b0: 32/64/160/256, b1 and b2: 64/128/320/512)
 BACKBONES = {'b0': 'nvidia/mit-b0', 'b1': 'nvidia/mit-b1', 'b2': 'nvidia/mit-b2'}
 
@@ -181,23 +184,29 @@ class LowLevelRefine(nn.Module):
   higher-resolution (1/2) signal carrying raw edge/texture information (including
   NIR/RE contrast) to fuse back in before the final 2x upsample, similar in spirit to
   the low-level-feature fusion in DeepLabV3+'s decoder."""
-  def __init__(self, in_channels=5, out_channels=48):
+  def __init__(self, in_channels=5, out_channels=48, pool_to_h4=False):
     super(LowLevelRefine, self).__init__()
     self.proj = nn.Sequential(
         nn.Conv2d(in_channels, out_channels, kernel_size=3, stride=2, padding=1, bias=False),
         nn.BatchNorm2d(out_channels),
         nn.ReLU(inplace=True),
     )
+    # H/4 variant (E2): same conv, then a parameter-free 2x2 average pool (ceil) -> no extra params
+    self.pool = nn.AvgPool2d(2, ceil_mode=True) if pool_to_h4 else None
 
   def forward(self, x):
-    return self.proj(x)  # (N, out_channels, H/2, W/2)
+    y = self.proj(x)  # (N, out_channels, H/2, W/2)
+    return y if self.pool is None else self.pool(y)  # H/4 when pooled
 
 
 class SegFormer5Band(nn.Module):
   def __init__(self, num_classes=3, decoder_dim=128, pretrained_backbone=False,
                low_level_channels=48, in_channels=5, use_low_level_refine=True,
-               use_multiscale_fusion=True, encoder=None, llr_source='raw', backbone='b0'):
+               use_multiscale_fusion=True, encoder=None, llr_source='raw', backbone='b0',
+               llr_position='h2', input_denorm=None):
     super(SegFormer5Band, self).__init__()
+    if llr_position not in ('h2', 'h4'):
+      raise ValueError('llr_position must be h2 or h4')
     if backbone not in BACKBONES:
       raise ValueError(f'backbone must be one of {sorted(BACKBONES)}')
     self.backbone_name = backbone
@@ -233,15 +242,28 @@ class SegFormer5Band(nn.Module):
     # 'encoder_h2' = encoder-only H/2 control: F1 is projected at 1/4 res, upsampled to the
     # raw-LLR grid (stride-2 output) and refined by a depthwise 3x3; no raw pixels are used.
     # 'raw_rgb' = raw branch (same Conv 5->48) whose NIR/RE input is zeroed; the encoder still sees 5 bands.
-    if llr_source not in ('raw', 'none', 'f1', 'encoder_h2', 'raw_rgb'):
-      raise ValueError('llr_source must be raw, none, f1, encoder_h2 or raw_rgb')
-    if llr_source == 'raw_rgb' and in_channels != 5:
-      raise ValueError('llr_source=raw_rgb requires in_channels=5')
+    # Q2 sources (see nets/spectral_llr.py): raw_rgb_nir, raw_rgb_re, raw_ndvi, raw_ndre,
+    # raw_ndvi_ndre, raw_pad_*, raw_light. llr_position='h4' (E2) moves the fusion to 1/4 res.
+    if llr_source not in ('raw', 'none', 'f1', 'encoder_h2', 'raw_rgb') + ALL_NEW_SOURCES:
+      raise ValueError('unknown llr_source ' + repr(llr_source))
+    if (llr_source == 'raw_rgb' or llr_source in ALL_NEW_SOURCES) and in_channels != 5:
+      raise ValueError(f'llr_source={llr_source} requires in_channels=5')
+    if llr_position == 'h4' and llr_source not in ('raw', 'raw_rgb') + ALL_NEW_SOURCES:
+      raise ValueError('llr_position=h4 is only implemented for raw-input branches')
     self.llr_source = llr_source
+    self.llr_position = llr_position
     if use_low_level_refine:
       refine_in = decoder_dim + (0 if llr_source == 'none' else low_level_channels)
-      if llr_source in ('raw', 'raw_rgb'):
-        self.low_level = LowLevelRefine(in_channels=in_channels, out_channels=low_level_channels)
+      if llr_source in SPECTRAL_SOURCES:
+        self.low_level = SpectralLowLevel(llr_source, out_channels=low_level_channels,
+                                          stride=2, denorm=input_denorm)
+        if llr_position == 'h4':
+          self.low_level_pool = nn.AvgPool2d(2, ceil_mode=True)
+      elif llr_source in ('raw', 'raw_rgb') + EXTRA_MASK_SOURCES:
+        self.low_level = LowLevelRefine(in_channels=in_channels, out_channels=low_level_channels,
+                                        pool_to_h4=(llr_position == 'h4'))
+        if llr_source in EXTRA_MASK_SOURCES:
+          self.register_buffer('llr_band_mask', band_mask(llr_source), persistent=False)
       elif llr_source == 'f1':
         self.low_level = nn.Sequential(
           nn.Conv2d(dims[0], low_level_channels, kernel_size=1, bias=False),
@@ -277,6 +299,13 @@ class SegFormer5Band(nn.Module):
     output = self.classifier(self.decode_features(x, encoder_features))
     return F.interpolate(output, size=x.shape[-2:], mode='bilinear', align_corners=False)
 
+  @staticmethod
+  def _match(t, size):
+    """No-op when the branch already has the fusion size (always true for H/2 at even sizes)."""
+    if tuple(t.shape[-2:]) == tuple(size):
+      return t
+    return F.interpolate(t, size=size, mode='bilinear', align_corners=False)
+
   def decode_features(self, x, encoder_features):
     """Decoder feature map before the classifier (1/4 res, or 1/2 res with the refine branch)."""
     input_size = x.shape[-2:]
@@ -293,12 +322,22 @@ class SegFormer5Band(nn.Module):
 
     if self.use_low_level_refine:
       half_size = ((input_size[0] + 1) // 2, (input_size[1] + 1) // 2)  # = stride-2 conv output
-      coarse_up = F.interpolate(coarse, size=half_size, mode='bilinear', align_corners=False)
-      if self.llr_source == 'raw':
-        parts = [coarse_up, self.low_level(x)]
+      h4 = self.llr_position == 'h4'
+      fuse_size = target_size if h4 else half_size
+      coarse_up = coarse if h4 else F.interpolate(coarse, size=half_size, mode='bilinear',
+                                                   align_corners=False)
+      if self.llr_source in SPECTRAL_SOURCES:
+        low = self.low_level(x)
+        if h4:
+          low = self.low_level_pool(low)
+        parts = [coarse_up, self._match(low, fuse_size)]
+      elif self.llr_source in EXTRA_MASK_SOURCES:
+        parts = [coarse_up, self._match(self.low_level(x * self.llr_band_mask.to(x.dtype)), fuse_size)]
+      elif self.llr_source == 'raw':
+        parts = [coarse_up, self._match(self.low_level(x), fuse_size)]
       elif self.llr_source == 'raw_rgb':
         x_llr = torch.cat((x[:, :3], torch.zeros_like(x[:, 3:])), dim=1)  # x itself is not modified
-        parts = [coarse_up, self.low_level(x_llr)]
+        parts = [coarse_up, self._match(self.low_level(x_llr), fuse_size)]
       elif self.llr_source == 'f1':
         f1_up = F.interpolate(feature1, size=half_size, mode='bilinear', align_corners=False)
         parts = [coarse_up, self.low_level(f1_up)]

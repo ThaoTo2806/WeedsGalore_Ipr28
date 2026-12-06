@@ -161,6 +161,24 @@ def test_predictions_must_match_frames():
         aggregate_predictions({'a': np.array([[2]])}, {'b': np.array([[2]])})
 
 
+def test_mixed_bit_depth_rejected(tmp_path):
+    _write_synthetic_tile(tmp_path)
+    Image.fromarray(np.full((2, 2), 500, dtype=np.uint16)).save(
+        tmp_path / 'tile' / 'NIR' / 'frame0020.png')
+    with pytest.raises(ValueError, match='bit depths'):
+        load_tile(tmp_path, 'frame0020')
+
+
+def test_scene_id_selects_groundtruth_name(tmp_path):
+    _write_synthetic_tile(tmp_path)
+    gt = tmp_path / 'groundtruth'
+    (gt / '003_frame0020_GroundTruth_iMap.png').rename(gt / '005_frame0020_GroundTruth_iMap.png')
+    with pytest.raises(FileNotFoundError):
+        discover_frames(tmp_path)
+    assert discover_frames(tmp_path, scene_id='005') == ['frame0020']
+    assert load_tile(tmp_path, 'frame0020', scene_id='005').frame_id == 'frame0020'
+
+
 def test_float_prediction_not_accepted():
     with pytest.raises(ValueError, match='integer map'):
         confusion_matrix(np.array([[2]], dtype=np.int64),

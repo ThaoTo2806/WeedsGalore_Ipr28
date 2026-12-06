@@ -39,11 +39,13 @@ def _read_png(path: Path) -> np.ndarray:
         return np.array(img)
 
 
-def discover_frames(root: str | Path) -> list[str]:
+def discover_frames(root: str | Path, scene_id: str = '003') -> list[str]:
     """Validate identical frame IDs across all five bands and annotations.
 
-    `root` is the exact index folder: .../Tiles/RedEdge/003/003.
+    `root` is the exact index folder: .../Tiles/RedEdge/<scene_id>/<scene_id>.
     Empty/padded frames are retained; do not filter by target-label prevalence.
+    `scene_id` must match the folder actually evaluated (the plan evaluates each WeedMap scene
+    explicitly; it is no longer hard-coded to 003).
     """
     root = Path(root)
     band_sets = []
@@ -59,32 +61,37 @@ def discover_frames(root: str | Path) -> list[str]:
     frames = sorted(band_sets[0])
     for frame in frames:
         for path in (root / 'mask' / f'{frame}.png',
-                     root / 'groundtruth' / f'003_{frame}_GroundTruth_iMap.png'):
+                     root / 'groundtruth' / f'{scene_id}_{frame}_GroundTruth_iMap.png'):
             if not path.is_file():
                 raise FileNotFoundError(str(path))
     return frames
 
 
-def load_tile(root: str | Path, frame_id: str) -> Tile:
+def load_tile(root: str | Path, frame_id: str, scene_id: str = '003') -> Tile:
     """Load image/annotation without determining valid pixels or calibration.
 
     PNG numerical mapping matches matplotlib PNG imread for unsigned uint8/16:
     division by 255/65535. This is NOT a physical radiometric conversion.
+    All five bands must share one bit depth (mixed depths would put bands on different scales).
     """
     if not frame_id.startswith('frame') or not frame_id[5:].isdigit():
         raise ValueError('frame_id must have form frameNNNN')
     root = Path(root)
     channels = []
+    dtypes = set()
     for band in BANDS:
         arr = _read_png(root / 'tile' / band / f'{frame_id}.png')
         if arr.ndim != 2 or arr.dtype not in (np.dtype('uint8'), np.dtype('uint16')):
             raise ValueError(f'{band}: expected 2D uint8/uint16 grayscale PNG')
+        dtypes.add(arr.dtype)
         divisor = 255.0 if arr.dtype == np.uint8 else 65535.0
         channels.append(arr.astype(np.float32) / divisor)
+    if len(dtypes) != 1:
+        raise ValueError(f'Bands have different bit depths: {sorted(str(d) for d in dtypes)}')
     shape = channels[0].shape
     if any(c.shape != shape for c in channels):
         raise ValueError(f'Band spatial shapes do not agree: {frame_id}')
-    index_map = _read_png(root / 'groundtruth' / f'003_{frame_id}_GroundTruth_iMap.png')
+    index_map = _read_png(root / 'groundtruth' / f'{scene_id}_{frame_id}_GroundTruth_iMap.png')
     mask = _read_png(root / 'mask' / f'{frame_id}.png')
     if index_map.shape != shape or mask.shape != shape:
         raise ValueError(f'Label/mask spatial shapes do not agree: {frame_id}')

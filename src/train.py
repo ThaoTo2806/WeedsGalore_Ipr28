@@ -19,6 +19,7 @@ from nets.sc_llr import SC_LLR_HEADS, SCLLRSegFormer
 import exp12_config
 from nets.exp16_point import SpectralPointRefineSegFormer
 from nets.exp17_gate import SpectralSafetyGateSegFormer, exp17_safety_loss
+from nets.spectral_llr import ALL_NEW_SOURCES, BAND_MASK_SOURCES
 from exp15_losses import cw_lovasz_loss, spectral_spatial_cw_loss
 from exp14_vbb import vbb_loss
 from exp14_ascd import ascd_loss
@@ -98,10 +99,25 @@ flags.DEFINE_boolean('dlv3p_do', False, 'set True to use probabilistic variant o
 flags.DEFINE_boolean('segformer', False, 'set True to use the 5-band SegFormer architecture')
 flags.DEFINE_boolean('use_low_level_refine', True, 'use the raw-input LowLevelRefine branch in SegFormer')
 flags.DEFINE_boolean('use_multiscale_fusion', True, 'use multi-scale feature fusion in SegFormer')
-flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2', 'raw_rgb'], 'input of the 1/2-res refine decoder: '
+flags.DEFINE_enum('llr_source', 'raw', ['raw', 'none', 'f1', 'encoder_h2', 'raw_rgb', *ALL_NEW_SOURCES], 'input of the 1/2-res refine decoder: '
                   'raw bands (LiteSent), none (decoder-1/2 only), f1 (MiT stage-1 feature), '
                   'raw_rgb (raw branch with NIR/RE zeroed at the branch input only), '
+                  'raw_rgb_nir/raw_rgb_re (E1 single-band additions), raw_ndvi/raw_ndre/raw_ndvi_ndre, '
+                  'raw_pad_nir/raw_pad_re/raw_pad_both (E2 capacity controls), raw_light (E2 light branch), '
                   'encoder_h2 (encoder-only H/2 control: projected F1 + depthwise refine, no raw pixels)')
+flags.DEFINE_enum('llr_position', 'h2', ['h2', 'h4'], 'resolution where the LLR branch is fused (E2); h2 = legacy')
+flags.DEFINE_string('split_dir', '', 'directory with train.txt/val.txt/test.txt (LODO fold manifests); '
+                   'empty = legacy src/datasets/weedsgalore/splits')
+flags.DEFINE_string('fold_id', '', 'LODO fold name, recorded in run_config.json (e.g. lodo_2023-05-25)')
+flags.DEFINE_enum('best_ckpt_source', 'net', ['net', 'ema'], 'weights scored/saved as best_val.pth: net = legacy '
+                  '(raw net, selected by net val mIoU); ema = EMA weights selected by EMA val mIoU (Q2 protocol)')
+flags.DEFINE_enum('input_norm', 'none', ['none', 'zscore'], 'E4: per-band z-score with train-split statistics')
+flags.DEFINE_string('norm_stats', '', 'JSON {"mean":[5],"std":[5]} computed from the TRAIN list of the fold '
+                   '(src/scripts/build_lodo_splits.py writes it); required when --input_norm=zscore')
+flags.DEFINE_boolean('spectral_aug', False, 'E4: per-band gain/offset jitter + band dropout on train images only')
+flags.DEFINE_string('baseline_lock', '', 'configs/lodo_q2.json: E3 baselines must be locked there before training')
+flags.DEFINE_enum('journal_baseline', 'none', ['none', 'unet', 'upernet', 'mamba', 'remote'],
+                  'E3 baseline from nets/journal_baselines.py (name/source/license locked in the config)')
 flags.DEFINE_boolean('unet', False, 'set True to use the U-Net baseline')
 flags.DEFINE_boolean('spectral_guided', True, 'set True to use the spectral-guided architecture: ResNet34 RGB backbone '
                      '+ tiny NIR/RE spectral branch (Spectral Gate, replaces CBAM) + Lite-ASPP')
@@ -200,7 +216,10 @@ TRAIN_FLAGS = sorted(set(FLAGS) - _ABSL_FLAGS)
 
 
 def split_hash():
-    split_dir = Path(__file__).resolve().parent / 'datasets' / 'weedsgalore' / 'splits'
+    if FLAGS.split_dir:
+        split_dir = Path(FLAGS.split_dir)
+    else:
+        split_dir = Path(__file__).resolve().parent / 'datasets' / 'weedsgalore' / 'splits'
     digest = hashlib.sha256()
     for name in ('train.txt', 'val.txt', 'test.txt'):
         digest.update((split_dir / name).read_bytes())
@@ -282,13 +301,21 @@ def measure_model_stats(model, device, in_channels, input_size=(512, 512)):
 
 
 def main(_):
-    if FLAGS.llr_source == 'raw_rgb' and not (
+    raw_input_sources = ('raw_rgb', *ALL_NEW_SOURCES)
+    if FLAGS.llr_source in raw_input_sources and not (
             FLAGS.segformer and FLAGS.use_low_level_refine and FLAGS.in_channels == 5 and not FLAGS.ccmc
             and FLAGS.head == 'bilinear' and not FLAGS.exp16_point_refine
-            and not FLAGS.exp17_safety_gate and not FLAGS.spectral_guide and not FLAGS.unet):
-        raise SystemExit('--llr_source=raw_rgb needs --segformer=True --use_low_level_refine=True '
+            and not FLAGS.exp17_safety_gate and not FLAGS.spectral_guide and not FLAGS.unet
+            and FLAGS.journal_baseline == 'none'):
+        raise SystemExit(f'--llr_source={FLAGS.llr_source} needs --segformer=True --use_low_level_refine=True '
                          '--in_channels=5 --ccmc=False --head=bilinear --unet=False and no '
-                         'exp16/exp17/spectral_guide')
+                         'exp16/exp17/spectral_guide/journal_baseline')
+    if FLAGS.llr_position == 'h4' and FLAGS.llr_source not in ('raw', *raw_input_sources):
+        raise SystemExit('--llr_position=h4 is only implemented for raw-input LLR sources')
+    if FLAGS.input_norm == 'zscore' and not FLAGS.norm_stats:
+        raise SystemExit('--input_norm=zscore needs --norm_stats (train-split statistics of the fold)')
+    if FLAGS.split_dir and not FLAGS.fold_id:
+        raise SystemExit('--split_dir needs --fold_id so the run is attributable to a fold')
     exp12_info = None
     if FLAGS.grad_accum_steps < 1:
         raise SystemExit('--grad_accum_steps must be >=1')
@@ -327,11 +354,15 @@ def main(_):
         print(f"Cuda device name: {torch.cuda.get_device_name(0)}")
 
 
-    # Dataset
+    # Dataset (split_dir / norm / spectral_aug default to the legacy behaviour)
+    norm_stats = json.loads(Path(FLAGS.norm_stats).read_text()) if FLAGS.input_norm == 'zscore' else None
+    ds_kwargs = dict(split_dir=FLAGS.split_dir or None, norm_stats=norm_stats)
     train_dataset = WeedsGaloreDataset(dataset_path=FLAGS.dataset_path, dataset_size=FLAGS.dataset_size_train, in_bands=FLAGS.in_channels,
-                                        num_classes=FLAGS.num_classes, is_training=True, split='train', augmentation=True)
+                                        num_classes=FLAGS.num_classes, is_training=True, split='train', augmentation=True,
+                                        spectral_aug=FLAGS.spectral_aug, **ds_kwargs)
     val_dataset = WeedsGaloreDataset(dataset_path=FLAGS.dataset_path, dataset_size=None, in_bands=FLAGS.in_channels,
-                                        num_classes=FLAGS.num_classes, is_training=False, split='val', augmentation=False)
+                                        num_classes=FLAGS.num_classes, is_training=False, split='val', augmentation=False,
+                                        **ds_kwargs)
 
     # EXP18_CURRICULUM_HOOK -- changes train only; validation remains 26 full images.
     if FLAGS.exp18_curriculum:
@@ -408,16 +439,26 @@ def main(_):
                             prior_perturb=FLAGS.prior_perturb,
                             stages=[int(s) for s in FLAGS.ccmc_stages], eps=FLAGS.ccmc_eps,
                             lam_init=FLAGS.lam_init, learn_lambda=FLAGS.learn_lambda)
+    elif FLAGS.journal_baseline != 'none':
+        from nets.journal_baselines import build_baseline, set_lock_path
+        set_lock_path(FLAGS.baseline_lock)
+        net = build_baseline(FLAGS.journal_baseline, in_channels=FLAGS.in_channels,
+                             num_classes=FLAGS.num_classes, pretrained=FLAGS.pretrained_backbone)
     elif FLAGS.unet:
         net = UNet(in_channels=FLAGS.in_channels, num_classes=FLAGS.num_classes)
     elif FLAGS.segformer:
         # EXP16_POINT_MODEL_TRAIN
+        extra_llr = {}
+        if FLAGS.llr_position != 'h2' or FLAGS.llr_source in ALL_NEW_SOURCES:
+            extra_llr['llr_position'] = FLAGS.llr_position
+            if norm_stats is not None:
+                extra_llr['input_denorm'] = (norm_stats['mean'], norm_stats['std'])
         net = (SpectralSafetyGateSegFormer if FLAGS.exp17_safety_gate else SpectralPointRefineSegFormer if FLAGS.exp16_point_refine else SegFormer5Band)(num_classes=FLAGS.num_classes,
                              pretrained_backbone=FLAGS.pretrained_backbone,
                              in_channels=FLAGS.in_channels,
                              use_low_level_refine=FLAGS.use_low_level_refine,
                              use_multiscale_fusion=FLAGS.use_multiscale_fusion,
-                             llr_source=FLAGS.llr_source, backbone=FLAGS.backbone)
+                             llr_source=FLAGS.llr_source, backbone=FLAGS.backbone, **extra_llr)
     elif FLAGS.dlv3p_do:
         net = deeplabv3plus_resnet50_do(num_classes=FLAGS.num_classes, pretrained_backbone=FLAGS.pretrained_backbone)  # probabilistic DeepLabv3+
     elif FLAGS.use_attention:
@@ -429,7 +470,8 @@ def main(_):
         net = deeplabv3plus_resnet50(num_classes=FLAGS.num_classes, pretrained_backbone=FLAGS.pretrained_backbone)  # (determinsitic) DeepLabv3+
 
     # Modify first layer
-    if FLAGS.in_channels == 5 and not FLAGS.spectral_guided and not FLAGS.segformer and not FLAGS.ccmc:
+    if FLAGS.in_channels == 5 and not FLAGS.spectral_guided and not FLAGS.segformer and not FLAGS.ccmc \
+            and FLAGS.journal_baseline == 'none':
         net.backbone.conv1 = torch.nn.Conv2d(FLAGS.in_channels, net.backbone.conv1.out_channels, kernel_size=7, stride=2, padding=3, bias=False, device=device)
 
     if FLAGS.exp17_safety_gate and not FLAGS.exp16_point_refine:
@@ -506,7 +548,10 @@ def main(_):
     run_config = {'run_name': FLAGS.run_name, 'split_hash': split_hash(), 'env': environment_info(),
                   'flags': FLAGS.flag_values_dict(),
                   'num_params': sum(p.numel() for p in net.parameters()),
-                  'uses_gt_prior': is_oracle, 'aux_loss': use_aux, 'exp12': exp12_info}
+                  'uses_gt_prior': is_oracle, 'aux_loss': use_aux, 'exp12': exp12_info,
+                  'fold_id': FLAGS.fold_id, 'split_dir': FLAGS.split_dir,
+                  'norm_stats_sha256': hashlib.sha256(Path(FLAGS.norm_stats).read_bytes()).hexdigest()
+                  if FLAGS.norm_stats else None}
     with open(f'{FLAGS.out_dir}/run_config.json', 'w') as f:
         json.dump(run_config, f, indent=2, default=str)
     history_path = f'{FLAGS.out_dir}/history.jsonl'
@@ -690,11 +735,13 @@ def main(_):
         for weed_idx, weed_iou in enumerate(val_scores[2:], start=2):
             writer.add_scalar(f'val_iou_weed_{weed_idx-1} (%)', weed_iou, epoch + 1)
 
-        if val_miou > best_val_miou:
-            best_val_miou = val_miou
+        select_miou, select_state = (ema_miou, ema_model) if (FLAGS.best_ckpt_source == 'ema' and ema_model is not None) \
+            else (val_miou, net)
+        if select_miou > best_val_miou:
+            best_val_miou = select_miou
             best_epoch = epoch
-            torch.save(net.state_dict(), f'{FLAGS.out_dir}/best_val.pth')
-            print(f'Saved best_val.pth ({best_val_miou:.2f}%)')
+            torch.save(clean_state(select_state), f'{FLAGS.out_dir}/best_val.pth')
+            print(f'Saved best_val.pth ({best_val_miou:.2f}%, source={"ema" if select_state is ema_model else "net"})')
 
         lambdas = net.encoder.lambdas() if FLAGS.ccmc else []
         record = {'epoch': epoch, 'val_miou': val_miou, 'val_iou': val_scores.tolist(),
@@ -726,6 +773,10 @@ def main(_):
     if ema_model is not None:
         torch.save(clean_state(ema_model), f'{FLAGS.out_dir}/final_ema.pth')
     summary = {'run_name': FLAGS.run_name, 'best_val_miou': best_val_miou, 'best_epoch': best_epoch,
+               'best_ckpt_source': FLAGS.best_ckpt_source if ema_model is not None else 'net',
+               'fold_id': FLAGS.fold_id, 'seed': FLAGS.seed,
+               'best_val_sha256': hashlib.sha256(Path(f'{FLAGS.out_dir}/best_val.pth').read_bytes()).hexdigest()
+               if Path(f'{FLAGS.out_dir}/best_val.pth').exists() else None,
                'final_val_miou': last_val_miou, 'final_ema_val_miou': last_ema_miou,
                'final_checkpoint': 'final_ema.pth' if ema_model is not None else 'final.pth',
                'exp12': exp12_info,
