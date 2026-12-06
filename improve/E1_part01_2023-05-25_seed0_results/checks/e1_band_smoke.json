@@ -1,0 +1,38 @@
+{
+  "gpu": "Tesla T4",
+  "input_shape": [
+    2,
+    5,
+    128,
+    128
+  ],
+  "arms": {
+    "raw_rgb_nir": {
+      "status": "PASS",
+      "masked_llr_band": "RE",
+      "parameters": 24607827,
+      "abs_gradient_sum_by_band": {
+        "R": 0.13317519426345825,
+        "G": 0.13613060116767883,
+        "B": 0.1479882299900055,
+        "NIR": 0.128682479262352,
+        "RE": 0.0
+      },
+      "max_logit_diff_after_reload": 0.0
+    },
+    "raw_rgb_re": {
+      "status": "PASS",
+      "masked_llr_band": "NIR",
+      "parameters": 24607827,
+      "abs_gradient_sum_by_band": {
+        "R": 0.13515666127204895,
+        "G": 0.1314108967781067,
+        "B": 0.14481958746910095,
+        "NIR": 0.0,
+        "RE": 0.13491290807724
+      },
+      "max_logit_diff_after_reload": 0.0
+    }
+  },
+  "elapsed_seconds": 7.5
+}
