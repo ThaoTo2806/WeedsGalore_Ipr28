@@ -1,0 +1,8 @@
+part,arm,fold,seed,epochs,epoch_source,best_epoch,best_ema_val_miou_pct,best_val_sha256
+12,no_llr,lodo_2023-06-15,2,100,supplied training log (epoch 99),93,81.64556121826172,257c460ef4efb7fe6fb9f6e00b869487d2eb0457d1602a26f0b5f4b5e32a8fea
+12,f1,lodo_2023-06-15,2,100,supplied training log (epoch 99),99,83.16041564941406,27400473b37a9a4c9aa58fd1596eebdd5ebf9c27f10afa9afae36d063c22d777
+12,encoder_h2,lodo_2023-06-15,2,100,supplied training log (epoch 99),89,83.50411224365234,bfce286021098d46a13ed603dbe0c674f6f872a9987573589598c1774349f73d
+12,raw_rgb,lodo_2023-06-15,2,100,supplied training log (epoch 99),99,83.4412612915039,501618ed1763486b1e6234e8fc7ba7d7b9c13e9a45b35193e40cf917f04545fb
+12,raw_rgb_nir,lodo_2023-06-15,2,100,supplied training log (epoch 99),94,83.54064178466797,307e0e801b97217987bcf3586527c7f4ab5184e4dba685108dfcb03359f1c547
+12,raw_rgb_re,lodo_2023-06-15,2,100,supplied training log (epoch 99),91,83.96685791015625,95434a6ac52148bdc0e3efecc23ae516277ef21048afd2d854eaf09d168fb2ff
+12,raw_msi,lodo_2023-06-15,2,100,supplied training log (epoch 99),77,84.18440246582031,89b9ddbc637f2511fa1143de64bf95a90aba566cb9cbdaead483f9a3d45994a0
