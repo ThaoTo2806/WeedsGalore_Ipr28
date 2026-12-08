@@ -1,0 +1,12 @@
+{
+  "arm": "raw_msi",
+  "fold": "lodo_2023-05-25",
+  "seed": 3,
+  "epochs": 100,
+  "elapsed_minutes": 22.05,
+  "best_epoch": 75,
+  "best_val_miou_pct": 84.66770935058594,
+  "best_val_sha256": "0d6570f5d4aa2b9192a1806e325a7c5f24ebc7caa9c31f6b47e157ea8d719531",
+  "torch": "2.11.0+cu130",
+  "cuda_build": "13.0"
+}
