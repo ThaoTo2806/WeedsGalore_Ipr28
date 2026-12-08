@@ -1,0 +1,58 @@
+[
+  {
+    "arm": "no_llr",
+    "fold": "lodo_2023-06-15",
+    "seed": 4,
+    "best_epoch": 96,
+    "best_ema_val_miou_pct": 81.49160766601562,
+    "best_val_sha256": "6ffbae05d38403002af5c00422c7d781a69e362e632be603de286cfed29b5a6d"
+  },
+  {
+    "arm": "f1",
+    "fold": "lodo_2023-06-15",
+    "seed": 4,
+    "best_epoch": 98,
+    "best_ema_val_miou_pct": 83.15013885498047,
+    "best_val_sha256": "7db729199e9a154db2e8a102bfdc714b3629657964d7cfe585782695824e7daa"
+  },
+  {
+    "arm": "encoder_h2",
+    "fold": "lodo_2023-06-15",
+    "seed": 4,
+    "best_epoch": 91,
+    "best_ema_val_miou_pct": 83.2313232421875,
+    "best_val_sha256": "4854848ea74fa6c3a33598adc3aaf3717e8b9daf3494d5a5b9e9f234834c03a3"
+  },
+  {
+    "arm": "raw_rgb",
+    "fold": "lodo_2023-06-15",
+    "seed": 4,
+    "best_epoch": 99,
+    "best_ema_val_miou_pct": 82.53932189941406,
+    "best_val_sha256": "00db549c832d70c24485031af803a1aa53f7e6bc0c96bd83cb8eba832ecfd9af"
+  },
+  {
+    "arm": "raw_rgb_nir",
+    "fold": "lodo_2023-06-15",
+    "seed": 4,
+    "best_epoch": 99,
+    "best_ema_val_miou_pct": 82.47400665283203,
+    "best_val_sha256": "993d81e1e28311b0ea2b6432a3a060d653bd4373293673578702adaa3f5a0fd2"
+  },
+  {
+    "arm": "raw_rgb_re",
+    "fold": "lodo_2023-06-15",
+    "seed": 4,
+    "best_epoch": 95,
+    "best_ema_val_miou_pct": 83.84220886230469,
+    "best_val_sha256": "8c7fdb2c2f782caa3ed6b0d11f6c15c0b7cbe30907978e5ea54135375c30ca32"
+  },
+  {
+    "arm": "raw_msi",
+    "fold": "lodo_2023-06-15",
+    "seed": 4,
+    "best_epoch": 97,
+    "best_ema_val_miou_pct": 84.17100524902344,
+    "best_val_sha256": "6e8d796bc8dcf2aa1e2fe77feab1401e6d206522e06f39f7bf081b5e4ddd6505"
+  }
+]
