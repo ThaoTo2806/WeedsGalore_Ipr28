@@ -1,0 +1,25 @@
+{
+  "part": 16,
+  "fold": "lodo_2023-06-15",
+  "seed": 3,
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "train_val_test": [
+    114,
+    30,
+    12
+  ],
+  "dataset_root": "/kaggle/working/weedsgalore-dataset",
+  "split_sha256": {
+    "train": "a590eb025f5920ce94620208dd661e93a6698d74a499ada1f6d84ddfcdbfc6f3",
+    "val": "ac9203541c27ecd97bd8980fadc5621db4262cffc30f9e42511e88a6f0e50e19",
+    "test": "3003e6b7923814f7d6018af05ffe24ab2d82b0fe09920013c7a84266165c5066"
+  }
+}
