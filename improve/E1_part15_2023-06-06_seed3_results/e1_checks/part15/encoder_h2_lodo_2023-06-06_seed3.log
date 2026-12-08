@@ -1,0 +1,375 @@
+# E1: 1 to run, 0 already done (reused), 0 blocked partial runs
+python src/train.py --amp=True --backbone=b2 --baseline_lock=/kaggle/working/WeedsGalore_Ipr28/configs/lodo_q2.json --batch_size=8 --best_ckpt_source=ema --ccmc=False --dataset_path=/kaggle/working/weedsgalore-dataset --dataset_size_train=104 --dice_weight=0.3 --ema_decay=0.99 --epochs=100 --fold_id=lodo_2023-06-06 --grad_accum_steps=4 --head=bilinear --ignore_index=-1 --in_channels=5 --input_scale=1.0 --llr_source=encoder_h2 --lr=0.0003 --lr_schedule=cosine --min_lr_ratio=0.01 --num_classes=3 --num_workers=2 --out_dir=/kaggle/working/results/lodo_q2/encoder_h2/lodo_2023-06-06/seed3 --pretrained_backbone=True --prior_mode=none --resume=False --run_name=encoder_h2__lodo_2023-06-06__seed3 --seed=3 --segformer=True --split_dir=/kaggle/working/splits_lodo/lodo_2023-06-06 --use_dice_loss=True --use_low_level_refine=True --use_multiscale_fusion=True --use_spectral_indices=True --warmup_epochs=5 --weight_bg=0.9 --weight_crop=1.0 --weight_weed=1.3
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796722217.197005    5059 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Using cuda
+Cuda current device: 0
+Cuda device name: Tesla T4
+
+============================================================
+MODEL STATISTICS
+============================================================
+Total Parameters: 24,609,267
+Trainable Parameters: 24,609,267
+Non-trainable Parameters: 0
+FLOPs (forward pass): 31,444,762,624 (~31.44G)
+FLOPs per pixel: 119,952
+Inference time (avg 100 runs): 42.83 ms
+Throughput: 23.35 img/s
+============================================================
+
+Logging to: /kaggle/working/results/lodo_q2/encoder_h2/lodo_2023-06-06/seed3
+Epoch: 0 iter: 1, Loss: 1.05
+mIoU: 10.53%
+Epoch: 0, EMA Val mIoU: 0.53%
+Epoch: 0, Val mIoU: 0.53% | c0=0.00 c1=1.59 c2=0.00
+Saved best_val.pth (0.53%, source=ema)
+Epoch: 1, EMA Val mIoU: 14.84%
+Epoch: 1, Val mIoU: 19.32% | c0=38.49 c1=1.16 c2=18.30
+Saved best_val.pth (14.84%, source=ema)
+Epoch: 2 iter: 25, Loss: 0.92
+mIoU: 25.26%
+Epoch: 2, EMA Val mIoU: 40.01%
+Epoch: 2, Val mIoU: 42.48% | c0=93.08 c1=12.99 c2=21.38
+Saved best_val.pth (40.01%, source=ema)
+Epoch: 3, EMA Val mIoU: 47.97%
+Epoch: 3, Val mIoU: 52.39% | c0=96.47 c1=27.78 c2=32.91
+Saved best_val.pth (47.97%, source=ema)
+Epoch: 4 iter: 50, Loss: 0.60
+mIoU: 48.93%
+Epoch: 4, EMA Val mIoU: 56.24%
+Epoch: 4, Val mIoU: 59.48% | c0=97.98 c1=43.25 c2=37.21
+Saved best_val.pth (56.24%, source=ema)
+Epoch: 5, EMA Val mIoU: 63.23%
+Epoch: 5, Val mIoU: 58.24% | c0=97.56 c1=42.06 c2=35.11
+Saved best_val.pth (63.23%, source=ema)
+Epoch: 6, EMA Val mIoU: 66.36%
+Epoch: 6, Val mIoU: 66.45% | c0=98.39 c1=55.62 c2=45.34
+Saved best_val.pth (66.36%, source=ema)
+Epoch: 7 iter: 75, Loss: 0.38
+mIoU: 68.65%
+Epoch: 7, EMA Val mIoU: 70.02%
+Epoch: 7, Val mIoU: 70.17% | c0=98.64 c1=60.35 c2=51.53
+Saved best_val.pth (70.02%, source=ema)
+Epoch: 8, EMA Val mIoU: 72.28%
+Epoch: 8, Val mIoU: 72.94% | c0=98.67 c1=65.04 c2=55.10
+Saved best_val.pth (72.28%, source=ema)
+Epoch: 9 iter: 100, Loss: 0.30
+mIoU: 72.26%
+Epoch: 9, EMA Val mIoU: 73.09%
+Epoch: 9, Val mIoU: 74.66% | c0=98.78 c1=66.70 c2=58.51
+Saved best_val.pth (73.09%, source=ema)
+Epoch: 10, EMA Val mIoU: 75.10%
+Epoch: 10, Val mIoU: 76.62% | c0=98.88 c1=69.65 c2=61.34
+Saved best_val.pth (75.10%, source=ema)
+Epoch: 11, EMA Val mIoU: 76.16%
+Epoch: 11, Val mIoU: 76.57% | c0=98.90 c1=69.12 c2=61.67
+Saved best_val.pth (76.16%, source=ema)
+Epoch: 12 iter: 125, Loss: 0.24
+mIoU: 76.88%
+Epoch: 12, EMA Val mIoU: 76.41%
+Epoch: 12, Val mIoU: 75.95% | c0=98.83 c1=69.61 c2=59.42
+Saved best_val.pth (76.41%, source=ema)
+Epoch: 13, EMA Val mIoU: 76.90%
+Epoch: 13, Val mIoU: 76.29% | c0=98.74 c1=70.23 c2=59.90
+Saved best_val.pth (76.90%, source=ema)
+Epoch: 14 iter: 150, Loss: 0.21
+mIoU: 78.19%
+Epoch: 14, EMA Val mIoU: 77.37%
+Epoch: 14, Val mIoU: 75.34% | c0=98.83 c1=68.31 c2=58.88
+Saved best_val.pth (77.37%, source=ema)
+Epoch: 15, EMA Val mIoU: 77.87%
+Epoch: 15, Val mIoU: 78.25% | c0=98.99 c1=71.43 c2=64.33
+Saved best_val.pth (77.87%, source=ema)
+Epoch: 16, EMA Val mIoU: 78.30%
+Epoch: 16, Val mIoU: 77.04% | c0=98.82 c1=71.17 c2=61.13
+Saved best_val.pth (78.30%, source=ema)
+Epoch: 17 iter: 175, Loss: 0.19
+mIoU: 78.81%
+Epoch: 17, EMA Val mIoU: 78.39%
+Epoch: 17, Val mIoU: 78.96% | c0=99.00 c1=72.69 c2=65.19
+Saved best_val.pth (78.39%, source=ema)
+Epoch: 18, EMA Val mIoU: 78.89%
+Epoch: 18, Val mIoU: 79.39% | c0=99.00 c1=72.69 c2=66.49
+Saved best_val.pth (78.89%, source=ema)
+Epoch: 19 iter: 200, Loss: 0.17
+mIoU: 80.08%
+Epoch: 19, EMA Val mIoU: 79.29%
+Epoch: 19, Val mIoU: 79.27% | c0=98.99 c1=73.09 c2=65.74
+Saved best_val.pth (79.29%, source=ema)
+Epoch: 20, EMA Val mIoU: 79.46%
+Epoch: 20, Val mIoU: 79.42% | c0=98.99 c1=73.16 c2=66.11
+Saved best_val.pth (79.46%, source=ema)
+Epoch: 21, EMA Val mIoU: 79.71%
+Epoch: 21, Val mIoU: 79.65% | c0=99.04 c1=73.33 c2=66.58
+Saved best_val.pth (79.71%, source=ema)
+Epoch: 22 iter: 225, Loss: 0.15
+mIoU: 80.77%
+Epoch: 22, EMA Val mIoU: 79.81%
+Epoch: 22, Val mIoU: 78.16% | c0=99.02 c1=71.34 c2=64.11
+Saved best_val.pth (79.81%, source=ema)
+Epoch: 23, EMA Val mIoU: 79.93%
+Epoch: 23, Val mIoU: 80.15% | c0=99.04 c1=74.10 c2=67.32
+Saved best_val.pth (79.93%, source=ema)
+Epoch: 24 iter: 250, Loss: 0.14
+mIoU: 80.74%
+Epoch: 24, EMA Val mIoU: 80.09%
+Epoch: 24, Val mIoU: 79.40% | c0=99.06 c1=73.29 c2=65.86
+Saved best_val.pth (80.09%, source=ema)
+Epoch: 25, EMA Val mIoU: 80.09%
+Epoch: 25, Val mIoU: 79.36% | c0=99.03 c1=72.90 c2=66.15
+Epoch: 26, EMA Val mIoU: 80.14%
+Epoch: 26, Val mIoU: 80.32% | c0=99.07 c1=74.37 c2=67.50
+Saved best_val.pth (80.14%, source=ema)
+Epoch: 27 iter: 275, Loss: 0.13
+mIoU: 81.51%
+Epoch: 27, EMA Val mIoU: 80.30%
+Epoch: 27, Val mIoU: 80.25% | c0=99.08 c1=74.46 c2=67.21
+Saved best_val.pth (80.30%, source=ema)
+Epoch: 28, EMA Val mIoU: 80.35%
+Epoch: 28, Val mIoU: 79.33% | c0=99.04 c1=72.57 c2=66.39
+Saved best_val.pth (80.35%, source=ema)
+Epoch: 29 iter: 300, Loss: 0.13
+mIoU: 82.08%
+Epoch: 29, EMA Val mIoU: 80.42%
+Epoch: 29, Val mIoU: 80.21% | c0=99.07 c1=74.30 c2=67.25
+Saved best_val.pth (80.42%, source=ema)
+Epoch: 30, EMA Val mIoU: 80.49%
+Epoch: 30, Val mIoU: 80.67% | c0=99.08 c1=74.87 c2=68.05
+Saved best_val.pth (80.49%, source=ema)
+Epoch: 31, EMA Val mIoU: 80.66%
+Epoch: 31, Val mIoU: 81.04% | c0=99.11 c1=75.38 c2=68.61
+Saved best_val.pth (80.66%, source=ema)
+Epoch: 32 iter: 325, Loss: 0.12
+mIoU: 82.66%
+Epoch: 32, EMA Val mIoU: 80.78%
+Epoch: 32, Val mIoU: 79.84% | c0=99.01 c1=74.40 c2=66.12
+Saved best_val.pth (80.78%, source=ema)
+Epoch: 33, EMA Val mIoU: 80.81%
+Epoch: 33, Val mIoU: 80.36% | c0=99.09 c1=74.65 c2=67.34
+Saved best_val.pth (80.81%, source=ema)
+Epoch: 34 iter: 350, Loss: 0.11
+mIoU: 82.64%
+Epoch: 34, EMA Val mIoU: 80.95%
+Epoch: 34, Val mIoU: 81.01% | c0=99.10 c1=75.32 c2=68.62
+Saved best_val.pth (80.95%, source=ema)
+Epoch: 35, EMA Val mIoU: 80.94%
+Epoch: 35, Val mIoU: 80.27% | c0=99.09 c1=73.78 c2=67.94
+Epoch: 36, EMA Val mIoU: 80.97%
+Epoch: 36, Val mIoU: 80.89% | c0=99.12 c1=74.89 c2=68.65
+Saved best_val.pth (80.97%, source=ema)
+Epoch: 37 iter: 375, Loss: 0.11
+mIoU: 83.44%
+Epoch: 37, EMA Val mIoU: 81.02%
+Epoch: 37, Val mIoU: 80.58% | c0=99.10 c1=74.39 c2=68.25
+Saved best_val.pth (81.02%, source=ema)
+Epoch: 38, EMA Val mIoU: 81.13%
+Epoch: 38, Val mIoU: 80.87% | c0=99.05 c1=76.08 c2=67.47
+Saved best_val.pth (81.13%, source=ema)
+Epoch: 39 iter: 400, Loss: 0.11
+mIoU: 83.17%
+Epoch: 39, EMA Val mIoU: 81.19%
+Epoch: 39, Val mIoU: 80.68% | c0=99.11 c1=74.56 c2=68.37
+Saved best_val.pth (81.19%, source=ema)
+Epoch: 40, EMA Val mIoU: 81.24%
+Epoch: 40, Val mIoU: 81.03% | c0=99.12 c1=75.72 c2=68.26
+Saved best_val.pth (81.24%, source=ema)
+Epoch: 41, EMA Val mIoU: 81.28%
+Epoch: 41, Val mIoU: 80.66% | c0=99.11 c1=74.57 c2=68.29
+Saved best_val.pth (81.28%, source=ema)
+Epoch: 42 iter: 425, Loss: 0.10
+mIoU: 83.51%
+Epoch: 42, EMA Val mIoU: 81.31%
+Epoch: 42, Val mIoU: 81.46% | c0=99.12 c1=75.68 c2=69.60
+Saved best_val.pth (81.31%, source=ema)
+Epoch: 43, EMA Val mIoU: 81.37%
+Epoch: 43, Val mIoU: 80.99% | c0=99.12 c1=75.27 c2=68.58
+Saved best_val.pth (81.37%, source=ema)
+Epoch: 44 iter: 450, Loss: 0.10
+mIoU: 83.88%
+Epoch: 44, EMA Val mIoU: 81.42%
+Epoch: 44, Val mIoU: 81.40% | c0=99.10 c1=75.87 c2=69.25
+Saved best_val.pth (81.42%, source=ema)
+Epoch: 45, EMA Val mIoU: 81.46%
+Epoch: 45, Val mIoU: 81.32% | c0=99.14 c1=75.87 c2=68.95
+Saved best_val.pth (81.46%, source=ema)
+Epoch: 46, EMA Val mIoU: 81.54%
+Epoch: 46, Val mIoU: 81.09% | c0=99.13 c1=75.25 c2=68.89
+Saved best_val.pth (81.54%, source=ema)
+Epoch: 47 iter: 475, Loss: 0.09
+mIoU: 84.15%
+Epoch: 47, EMA Val mIoU: 81.57%
+Epoch: 47, Val mIoU: 81.80% | c0=99.12 c1=76.42 c2=69.87
+Saved best_val.pth (81.57%, source=ema)
+Epoch: 48, EMA Val mIoU: 81.66%
+Epoch: 48, Val mIoU: 81.56% | c0=99.14 c1=75.79 c2=69.75
+Saved best_val.pth (81.66%, source=ema)
+Epoch: 49 iter: 500, Loss: 0.09
+mIoU: 84.26%
+Epoch: 49, EMA Val mIoU: 81.67%
+Epoch: 49, Val mIoU: 81.26% | c0=99.12 c1=75.27 c2=69.40
+Saved best_val.pth (81.67%, source=ema)
+Epoch: 50, EMA Val mIoU: 81.65%
+Epoch: 50, Val mIoU: 81.39% | c0=99.15 c1=76.10 c2=68.92
+Epoch: 51, EMA Val mIoU: 81.68%
+Epoch: 51, Val mIoU: 81.56% | c0=99.14 c1=76.16 c2=69.39
+Saved best_val.pth (81.68%, source=ema)
+Epoch: 52 iter: 525, Loss: 0.09
+mIoU: 84.19%
+Epoch: 52, EMA Val mIoU: 81.71%
+Epoch: 52, Val mIoU: 81.67% | c0=99.14 c1=76.02 c2=69.84
+Saved best_val.pth (81.71%, source=ema)
+Epoch: 53, EMA Val mIoU: 81.74%
+Epoch: 53, Val mIoU: 81.64% | c0=99.14 c1=76.40 c2=69.37
+Saved best_val.pth (81.74%, source=ema)
+Epoch: 54 iter: 550, Loss: 0.09
+mIoU: 84.97%
+Epoch: 54, EMA Val mIoU: 81.74%
+Epoch: 54, Val mIoU: 81.74% | c0=99.15 c1=76.19 c2=69.87
+Saved best_val.pth (81.74%, source=ema)
+Epoch: 55, EMA Val mIoU: 81.75%
+Epoch: 55, Val mIoU: 81.79% | c0=99.14 c1=76.34 c2=69.89
+Saved best_val.pth (81.75%, source=ema)
+Epoch: 56, EMA Val mIoU: 81.78%
+Epoch: 56, Val mIoU: 81.87% | c0=99.12 c1=76.65 c2=69.85
+Saved best_val.pth (81.78%, source=ema)
+Epoch: 57 iter: 575, Loss: 0.08
+mIoU: 85.16%
+Epoch: 57, EMA Val mIoU: 81.81%
+Epoch: 57, Val mIoU: 81.25% | c0=99.14 c1=75.21 c2=69.40
+Saved best_val.pth (81.81%, source=ema)
+Epoch: 58, EMA Val mIoU: 81.84%
+Epoch: 58, Val mIoU: 81.90% | c0=99.15 c1=76.33 c2=70.21
+Saved best_val.pth (81.84%, source=ema)
+Epoch: 59 iter: 600, Loss: 0.09
+mIoU: 84.68%
+Epoch: 59, EMA Val mIoU: 81.88%
+Epoch: 59, Val mIoU: 81.75% | c0=99.15 c1=76.37 c2=69.72
+Saved best_val.pth (81.88%, source=ema)
+Epoch: 60, EMA Val mIoU: 81.88%
+Epoch: 60, Val mIoU: 81.59% | c0=99.16 c1=76.24 c2=69.37
+Saved best_val.pth (81.88%, source=ema)
+Epoch: 61, EMA Val mIoU: 81.90%
+Epoch: 61, Val mIoU: 81.77% | c0=99.15 c1=76.08 c2=70.09
+Saved best_val.pth (81.90%, source=ema)
+Epoch: 62 iter: 625, Loss: 0.09
+mIoU: 85.54%
+Epoch: 62, EMA Val mIoU: 81.90%
+Epoch: 62, Val mIoU: 81.80% | c0=99.16 c1=76.31 c2=69.93
+Saved best_val.pth (81.90%, source=ema)
+Epoch: 63, EMA Val mIoU: 81.91%
+Epoch: 63, Val mIoU: 81.94% | c0=99.15 c1=76.79 c2=69.87
+Saved best_val.pth (81.91%, source=ema)
+Epoch: 64 iter: 650, Loss: 0.08
+mIoU: 85.33%
+Epoch: 64, EMA Val mIoU: 81.89%
+Epoch: 64, Val mIoU: 81.33% | c0=99.14 c1=75.02 c2=69.83
+Epoch: 65, EMA Val mIoU: 81.89%
+Epoch: 65, Val mIoU: 82.00% | c0=99.15 c1=76.82 c2=70.02
+Epoch: 66, EMA Val mIoU: 81.90%
+Epoch: 66, Val mIoU: 81.64% | c0=99.15 c1=76.08 c2=69.67
+Epoch: 67 iter: 675, Loss: 0.08
+mIoU: 85.56%
+Epoch: 67, EMA Val mIoU: 81.90%
+Epoch: 67, Val mIoU: 82.14% | c0=99.16 c1=76.74 c2=70.52
+Epoch: 68, EMA Val mIoU: 81.91%
+Epoch: 68, Val mIoU: 81.74% | c0=99.15 c1=76.07 c2=70.00
+Saved best_val.pth (81.91%, source=ema)
+Epoch: 69 iter: 700, Loss: 0.08
+mIoU: 85.19%
+Epoch: 69, EMA Val mIoU: 81.90%
+Epoch: 69, Val mIoU: 81.71% | c0=99.15 c1=76.12 c2=69.85
+Epoch: 70, EMA Val mIoU: 81.90%
+Epoch: 70, Val mIoU: 82.10% | c0=99.16 c1=76.85 c2=70.28
+Epoch: 71, EMA Val mIoU: 81.92%
+Epoch: 71, Val mIoU: 81.82% | c0=99.16 c1=76.34 c2=69.96
+Saved best_val.pth (81.92%, source=ema)
+Epoch: 72 iter: 725, Loss: 0.08
+mIoU: 85.78%
+Epoch: 72, EMA Val mIoU: 81.89%
+Epoch: 72, Val mIoU: 81.61% | c0=99.16 c1=75.86 c2=69.81
+Epoch: 73, EMA Val mIoU: 81.88%
+Epoch: 73, Val mIoU: 82.05% | c0=99.15 c1=76.84 c2=70.15
+Epoch: 74 iter: 750, Loss: 0.08
+mIoU: 84.96%
+Epoch: 74, EMA Val mIoU: 81.90%
+Epoch: 74, Val mIoU: 81.90% | c0=99.16 c1=76.70 c2=69.84
+Epoch: 75, EMA Val mIoU: 81.90%
+Epoch: 75, Val mIoU: 81.80% | c0=99.15 c1=76.25 c2=69.99
+Epoch: 76, EMA Val mIoU: 81.89%
+Epoch: 76, Val mIoU: 81.75% | c0=99.16 c1=76.38 c2=69.70
+Epoch: 77 iter: 775, Loss: 0.08
+mIoU: 86.06%
+Epoch: 77, EMA Val mIoU: 81.89%
+Epoch: 77, Val mIoU: 81.90% | c0=99.16 c1=76.59 c2=69.95
+Epoch: 78, EMA Val mIoU: 81.90%
+Epoch: 78, Val mIoU: 81.86% | c0=99.16 c1=76.39 c2=70.04
+Epoch: 79 iter: 800, Loss: 0.08
+mIoU: 85.36%
+Epoch: 79, EMA Val mIoU: 81.93%
+Epoch: 79, Val mIoU: 82.00% | c0=99.16 c1=76.66 c2=70.17
+Saved best_val.pth (81.93%, source=ema)
+Epoch: 80, EMA Val mIoU: 81.93%
+Epoch: 80, Val mIoU: 81.88% | c0=99.16 c1=76.38 c2=70.09
+Saved best_val.pth (81.93%, source=ema)
+Epoch: 81, EMA Val mIoU: 81.93%
+Epoch: 81, Val mIoU: 81.97% | c0=99.16 c1=76.58 c2=70.18
+Saved best_val.pth (81.93%, source=ema)
+Epoch: 82 iter: 825, Loss: 0.08
+mIoU: 85.53%
+Epoch: 82, EMA Val mIoU: 81.95%
+Epoch: 82, Val mIoU: 81.95% | c0=99.17 c1=76.53 c2=70.15
+Saved best_val.pth (81.95%, source=ema)
+Epoch: 83, EMA Val mIoU: 81.97%
+Epoch: 83, Val mIoU: 81.92% | c0=99.17 c1=76.48 c2=70.10
+Saved best_val.pth (81.97%, source=ema)
+Epoch: 84 iter: 850, Loss: 0.08
+mIoU: 86.05%
+Epoch: 84, EMA Val mIoU: 81.97%
+Epoch: 84, Val mIoU: 81.95% | c0=99.17 c1=76.50 c2=70.18
+Epoch: 85, EMA Val mIoU: 81.98%
+Epoch: 85, Val mIoU: 82.07% | c0=99.16 c1=76.72 c2=70.33
+Saved best_val.pth (81.98%, source=ema)
+Epoch: 86, EMA Val mIoU: 82.00%
+Epoch: 86, Val mIoU: 82.06% | c0=99.16 c1=76.66 c2=70.35
+Saved best_val.pth (82.00%, source=ema)
+Epoch: 87 iter: 875, Loss: 0.08
+mIoU: 85.83%
+Epoch: 87, EMA Val mIoU: 82.00%
+Epoch: 87, Val mIoU: 81.97% | c0=99.17 c1=76.65 c2=70.08
+Epoch: 88, EMA Val mIoU: 81.99%
+Epoch: 88, Val mIoU: 81.84% | c0=99.16 c1=76.34 c2=70.03
+Epoch: 89 iter: 900, Loss: 0.08
+mIoU: 85.84%
+Epoch: 89, EMA Val mIoU: 81.98%
+Epoch: 89, Val mIoU: 81.89% | c0=99.16 c1=76.40 c2=70.10
+Epoch: 90, EMA Val mIoU: 81.98%
+Epoch: 90, Val mIoU: 82.03% | c0=99.16 c1=76.76 c2=70.17
+Epoch: 91, EMA Val mIoU: 81.99%
+Epoch: 91, Val mIoU: 82.06% | c0=99.16 c1=76.78 c2=70.22
+Epoch: 92 iter: 925, Loss: 0.08
+mIoU: 86.18%
+Epoch: 92, EMA Val mIoU: 81.99%
+Epoch: 92, Val mIoU: 82.01% | c0=99.16 c1=76.56 c2=70.30
+Epoch: 93, EMA Val mIoU: 82.00%
+Epoch: 93, Val mIoU: 81.96% | c0=99.16 c1=76.51 c2=70.20
+Saved best_val.pth (82.00%, source=ema)
+Epoch: 94 iter: 950, Loss: 0.08
+mIoU: 85.83%
+Epoch: 94, EMA Val mIoU: 82.00%
+Epoch: 94, Val mIoU: 82.00% | c0=99.16 c1=76.61 c2=70.23
+Epoch: 95, EMA Val mIoU: 82.00%
+Epoch: 95, Val mIoU: 82.03% | c0=99.16 c1=76.67 c2=70.24
+Epoch: 96, EMA Val mIoU: 82.00%
+Epoch: 96, Val mIoU: 82.04% | c0=99.17 c1=76.73 c2=70.24
+Epoch: 97 iter: 975, Loss: 0.08
+mIoU: 85.73%
+Epoch: 97, EMA Val mIoU: 82.00%
+Epoch: 97, Val mIoU: 81.98% | c0=99.16 c1=76.52 c2=70.26
+Epoch: 98, EMA Val mIoU: 82.00%
+Epoch: 98, Val mIoU: 81.99% | c0=99.16 c1=76.57 c2=70.24
+Epoch: 99 iter: 1000, Loss: 0.08
+mIoU: 86.25%
+Epoch: 99, EMA Val mIoU: 82.00%
+Epoch: 99, Val mIoU: 81.97% | c0=99.16 c1=76.51 c2=70.24
+{"run_name": "encoder_h2__lodo_2023-06-06__seed3", "best_val_miou": 81.99950408935547, "best_epoch": 93, "best_ckpt_source": "ema", "fold_id": "lodo_2023-06-06", "seed": 3, "best_val_sha256": "bb98b5ead37280ed97dcd7483431e80911a433f3adc271926886eb19307e475c", "final_val_miou": 81.97032165527344, "final_ema_val_miou": 81.9975814819336, "final_checkpoint": "final_ema.pth", "exp12": null, "final_lambdas": [], "split_hash": "0f196c859a8b3fe1"}

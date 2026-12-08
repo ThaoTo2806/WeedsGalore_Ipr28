@@ -1,0 +1,12 @@
+{
+  "arm": "no_llr",
+  "fold": "lodo_2023-06-06",
+  "seed": 3,
+  "epochs": 100,
+  "elapsed_minutes": 19.53,
+  "best_epoch": 85,
+  "best_val_miou_pct": 80.48806762695312,
+  "best_val_sha256": "3cfb7f9f2ff67e7c21f59ea7cf5977616d531219d77add8323e4ddd149b354fc",
+  "torch": "2.11.0+cu130",
+  "cuda_build": "13.0"
+}
