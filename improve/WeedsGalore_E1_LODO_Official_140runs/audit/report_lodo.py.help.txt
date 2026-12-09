@@ -1,0 +1,16 @@
+usage: report_lodo.py [-h] --eval_dir EVAL_DIR --arm ARM --vs VS
+                      [--tta {none,d4}] [--metrics METRICS] [--n_boot N_BOOT]
+                      [--pilot] [--rng_seed RNG_SEED] --out OUT
+
+options:
+  -h, --help           show this help message and exit
+  --eval_dir EVAL_DIR
+  --arm ARM
+  --vs VS
+  --tta {none,d4}
+  --metrics METRICS
+  --n_boot N_BOOT
+  --pilot              allow a grid smaller than 4 folds x 5 seeds (not for
+                       the paper table)
+  --rng_seed RNG_SEED
+  --out OUT

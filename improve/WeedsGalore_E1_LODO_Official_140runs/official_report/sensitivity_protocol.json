@@ -1,0 +1,11 @@
+{
+  "analysis": "Post-hoc sensitivity analysis",
+  "primary_metric": "Four-date macro mIoU",
+  "pooled_miou": "IoU from summed confusion matrices",
+  "pooled_small_recall": "Mean pixel recall over 3430 small instances",
+  "three_date_analysis": "Exclude 2023-06-15 from aggregation",
+  "small_instance_threshold_px": 45,
+  "bootstrap_iterations": 10000,
+  "bootstrap_unit": "Paired training seed",
+  "rng_seed": 42
+}

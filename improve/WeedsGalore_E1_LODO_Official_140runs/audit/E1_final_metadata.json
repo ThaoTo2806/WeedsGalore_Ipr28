@@ -1,0 +1,54 @@
+{
+  "experiment": "E1",
+  "experiment_name": "Low-level refinement source ablation",
+  "dataset": "WeedsGalore",
+  "protocol": "Leave-One-Date-Out",
+  "backbone": "SegFormer-B2",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs_per_run": 100,
+  "total_runs": 140,
+  "unique_images": 156,
+  "image_evaluations": 5460,
+  "ground_truth_instances": 10029,
+  "small_instances": 3430,
+  "small_weed_threshold_px": 45,
+  "checkpoint": "best_val.pth",
+  "checkpoint_source": "EMA",
+  "evaluation_precision": "FP32",
+  "tta": "none",
+  "primary_aggregation": "Equal-weight four-date macro",
+  "bootstrap_iterations": 10000,
+  "bootstrap_unit": "Paired training seed",
+  "validation_grouping": "image_id",
+  "backup_results_parts": [
+    12,
+    16,
+    17
+  ],
+  "github_results_runs": 119,
+  "backup_results_runs": 21,
+  "evaluation_source_commit": "07d03c4d56c6cf35bb0419ca3031d74c3241e8f1",
+  "checkpoint_storage": "Separate Kaggle input datasets",
+  "created_utc": "2026-12-09T14:25:54.145549+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "experiment": "E1",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "runs": 140,
+  "tta": "none",
+  "precision": "FP32",
+  "aggregation": "Equal-weight mean over four dates per seed",
+  "sd": "Sample SD across five seed-level macro averages",
+  "bootstrap": "Paired percentile bootstrap over seed-level differences",
+  "bootstrap_iterations": 10000,
+  "rng_seed": 42,
+  "small_weed_definition": "Ground-truth instance area <= 45 pixels",
+  "small_weed_metric": "Mean per-instance pixel recall",
+  "metric_units": "Percent",
+  "delta_units": "Percentage points",
+  "backup_parts": [
+    12,
+    16,
+    17
+  ],
+  "validation_grouping": "image_id"
+}
