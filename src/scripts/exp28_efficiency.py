@@ -22,9 +22,11 @@ def main():
  if device.type!='cuda':raise RuntimeError('Benchmark requires CUDA for comparable GPU latency')
  if a.run_config:
   sys.path.insert(0,str(SRC/'scripts'))
-  from eval_lodo import build_net
-  flags=json.loads(Path(a.run_config).read_text())['flags']
-  model=build_net(flags,device)
+  from eval_lodo import build_net, resolve_baseline_lock
+  run=json.loads(Path(a.run_config).read_text())
+  flags=run['flags']
+  lock=resolve_baseline_lock(run,Path(a.run_config).parent)[0] if flags.get('journal_baseline','none')!='none' else None
+  model=build_net(flags,device,lock)
   state=torch.load(a.ckpt,map_location='cpu',weights_only=False)
   model.load_state_dict({k:v for k,v in state.items() if not k.endswith(('total_ops','total_params'))},strict=True)
   model.eval()

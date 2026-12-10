@@ -12,6 +12,7 @@ from nets import (deeplabv3plus_resnet50, deeplabv3plus_resnet50_do,
                   deeplabv3plus_resnet50_attn, deeplabv3plus_resnet34_spectral,
                   SegFormer5Band, UNet, CCMCSegFormer)
 from nets.ccmc_sr import GT_MODES, aux_target
+from nets.deeplabv3plus.backbones.resnet import LOADED_PRETRAINED as RESNET_LOADED_PRETRAINED
 from nets.mcsd import MCSDSegFormer, occupancy_loss
 from nets.llr_subcell import (LLR_RESIDUAL_HEADS, LLR_SUBCELL_HEADS,
                                LLRResidualSubcellSegFormer, LLRSubcellSegFormer)
@@ -129,6 +130,10 @@ flags.DEFINE_boolean('use_attention', False, 'set True to insert a CBAM attentio
                      'defaults to False to avoid conflicting with spectral_guided regardless of branch order)')
 flags.DEFINE_boolean('pretrained_backbone', True, 'set True to use pretrained ResNet50 backbone')
 flags.DEFINE_string('ckpt_resnet', 'ckpts/resnet50-19c8e357.pth', 'ckpt path for pretrained backbone')
+flags.DEFINE_string('ckpt_resnet_sha256', '', 'expected full SHA-256 of --ckpt_resnet, checked before torch.load '
+                    '(empty = check the hash prefix in the torchvision file name, e.g. 19c8e357)')
+flags.DEFINE_string('baseline_weights', '', 'E3: pretrained weights file of a baseline whose lock entry has '
+                    '"weights_arg": "baseline_weights" (VM-UNet: VMamba-S checkpoint); SHA-256 checked vs the lock')
 flags.DEFINE_integer('batch_size', 2, 'batch size')
 flags.DEFINE_bool('exp17_safety_gate', False, 'Exp17 gated refinement, single model')
 flags.DEFINE_float('exp17_safety_weight', 0.10, 'Exp17 train-only safety regularizer')
@@ -380,6 +385,7 @@ def main(_):
                                 num_workers=FLAGS.num_workers, collate_fn=None, drop_last=False)
 
     # Network
+    baseline_info = None
     if FLAGS.head in SC_LLR_HEADS:
         if (FLAGS.ccmc or not FLAGS.segformer or not FLAGS.use_low_level_refine
             or FLAGS.llr_source != 'raw' or FLAGS.spectral_guide):
@@ -440,10 +446,17 @@ def main(_):
                             stages=[int(s) for s in FLAGS.ccmc_stages], eps=FLAGS.ccmc_eps,
                             lam_init=FLAGS.lam_init, learn_lambda=FLAGS.learn_lambda)
     elif FLAGS.journal_baseline != 'none':
-        from nets.journal_baselines import build_baseline, set_lock_path
+        from nets.journal_baselines import build_baseline, lock_entry, lock_record, set_lock_path
         set_lock_path(FLAGS.baseline_lock)
+        entry = lock_entry(FLAGS.journal_baseline)
+        weights_path = FLAGS[entry['weights_arg']].value if entry.get('weights_arg') else None
+        if entry.get('weights_arg') == 'ckpt_resnet' and FLAGS.ckpt_resnet_sha256 \
+                and FLAGS.ckpt_resnet_sha256 != entry['weights_sha256']:
+            raise SystemExit('--ckpt_resnet_sha256 differs from the weights_sha256 locked for this baseline')
         net = build_baseline(FLAGS.journal_baseline, in_channels=FLAGS.in_channels,
-                             num_classes=FLAGS.num_classes, pretrained=FLAGS.pretrained_backbone)
+                             num_classes=FLAGS.num_classes, pretrained=FLAGS.pretrained_backbone,
+                             weights_path=weights_path)
+        baseline_info = {'lock': lock_record(FLAGS.journal_baseline), 'init': net.e3_report}
     elif FLAGS.unet:
         net = UNet(in_channels=FLAGS.in_channels, num_classes=FLAGS.num_classes)
     elif FLAGS.segformer:
@@ -470,9 +483,14 @@ def main(_):
         net = deeplabv3plus_resnet50(num_classes=FLAGS.num_classes, pretrained_backbone=FLAGS.pretrained_backbone)  # (determinsitic) DeepLabv3+
 
     # Modify first layer
+    first_layer = None
     if FLAGS.in_channels == 5 and not FLAGS.spectral_guided and not FLAGS.segformer and not FLAGS.ccmc \
             and FLAGS.journal_baseline == 'none':
         net.backbone.conv1 = torch.nn.Conv2d(FLAGS.in_channels, net.backbone.conv1.out_channels, kernel_size=7, stride=2, padding=3, bias=False, device=device)
+        first_layer = ('backbone.conv1 (ImageNet 3-band, loaded from --ckpt_resnet) is REPLACED by a new '
+                       'nn.Conv2d(5, 64, 7, stride 2, padding 3, bias=False) with PyTorch default init '
+                       '(kaiming_uniform a=sqrt(5)); the pretrained RGB conv1 kernel is discarded, all other '
+                       'ResNet50 layers keep the ImageNet weights (original WeedsGalore DeepLabV3+ protocol)')
 
     if FLAGS.exp17_safety_gate and not FLAGS.exp16_point_refine:
         raise ValueError("Exp17 needs exp16_point_refine=True")
@@ -551,7 +569,11 @@ def main(_):
                   'uses_gt_prior': is_oracle, 'aux_loss': use_aux, 'exp12': exp12_info,
                   'fold_id': FLAGS.fold_id, 'split_dir': FLAGS.split_dir,
                   'norm_stats_sha256': hashlib.sha256(Path(FLAGS.norm_stats).read_bytes()).hexdigest()
-                  if FLAGS.norm_stats else None}
+                  if FLAGS.norm_stats else None,
+                  # files the ResNet loader really read (path + SHA-256 checked before torch.load)
+                  'pretrained_backbone_files': list(RESNET_LOADED_PRETRAINED),
+                  'first_layer_5band': first_layer,
+                  'journal_baseline': baseline_info}
     with open(f'{FLAGS.out_dir}/run_config.json', 'w') as f:
         json.dump(run_config, f, indent=2, default=str)
     history_path = f'{FLAGS.out_dir}/history.jsonl'

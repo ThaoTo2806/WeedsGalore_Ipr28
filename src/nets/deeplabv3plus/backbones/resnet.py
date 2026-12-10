@@ -1,5 +1,7 @@
 # The code in this file was originally taken from https://github.com/VainF/DeepLabV3Plus-Pytorch and is licensed under the MIT License.
 
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 try:  # for torchvision<0.4
@@ -28,8 +30,23 @@ model_urls = {
 }
 
 
-def load_state_dict_from_local(ckpt_resnet):
-  state_dict = torch.load(ckpt_resnet)
+# What _resnet() actually loaded, in call order: train.py copies it into run_config.json so the
+# file passed via --ckpt_resnet is provably the file the backbone was initialised from.
+LOADED_PRETRAINED = []
+
+
+def _flag(name, default=''):
+  return FLAGS[name].value if FLAGS.is_parsed() and name in FLAGS else default
+
+
+def load_state_dict_from_local(ckpt_resnet, arch='resnet50'):
+  """SHA-256 is checked BEFORE torch.load: against --ckpt_resnet_sha256 when given, otherwise
+  against the hash prefix of the official torchvision file name for `arch` (e.g. 19c8e357)."""
+  from ...pretrained_io import load_verified_state_dict
+  state_dict, record = load_verified_state_dict(
+      ckpt_resnet, expected_sha256=_flag('ckpt_resnet_sha256') or None,
+      url_name=model_urls[arch].rsplit('/', 1)[-1])
+  LOADED_PRETRAINED.append({'arch': arch, 'source': 'local', 'url_equivalent': model_urls[arch], **record})
   return state_dict
 
 
@@ -238,14 +255,18 @@ class ResNet(nn.Module):
 def _resnet(arch, block, layers, pretrained, progress, **kwargs):
   model = ResNet(block, layers, **kwargs)
   if pretrained:
-    #state_dict = load_state_dict_from_url(model_urls[arch], progress=progress)
-    # FLAGS.ckpt_resnet points at a local checkpoint for one specific arch (resnet50 by
-    # default). Only use it when it actually matches this arch; otherwise download the
-    # correct torchvision-pretrained weights for this arch (e.g. resnet34).
-    if arch in FLAGS.ckpt_resnet:
-      state_dict = load_state_dict_from_local(FLAGS.ckpt_resnet)
+    # --ckpt_resnet is THE resnet50 checkpoint: resnet50 always loads that file (missing file or
+    # wrong hash -> error, never a silent download). Other archs (e.g. resnet34 of the spectral
+    # variant) use a local file only if its name says so, else the hash-checked torchvision URL.
+    ckpt = _flag('ckpt_resnet')
+    if arch == 'resnet50' or (ckpt and arch + '-' in Path(ckpt).name):
+      if not ckpt:
+        raise ValueError(f'{arch}: pretrained=True needs --ckpt_resnet')
+      state_dict = load_state_dict_from_local(ckpt, arch)
     else:
-      state_dict = load_state_dict_from_url(model_urls[arch], progress=progress)
+      state_dict = load_state_dict_from_url(model_urls[arch], progress=progress, check_hash=True)
+      LOADED_PRETRAINED.append({'arch': arch, 'source': 'url', 'path': model_urls[arch], 'sha256': None,
+                                'sha256_prefix_checked': True})
     model.load_state_dict(state_dict)
   return model
 

@@ -25,7 +25,8 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
 ROOT = SRC.parent
-NON_FLAG_KEYS = {'needs_ckpt_resnet'}
+NON_FLAG_KEYS = {'needs_ckpt_resnet', 'needs_baseline_weights'}
+SHA256_RE = re.compile(r'^[0-9a-f]{64}$')
 
 
 def defined_flags():
@@ -63,7 +64,15 @@ def build_flags(cfg, base, arm, fold, seed, a, defined):
   if cfg['arms'][arm].get('needs_ckpt_resnet'):
     if not a.ckpt_resnet:
       raise SystemExit(f'{arm}: --ckpt_resnet required (SHA256 provenance)')
+    sha = str(cfg.get('ckpt_resnet', {}).get('sha256', ''))
+    if not SHA256_RE.match(sha):
+      raise SystemExit(f'{arm}: config "ckpt_resnet.sha256" must be the full 64-hex SHA-256, got {sha!r}')
     flags['ckpt_resnet'] = a.ckpt_resnet
+    flags['ckpt_resnet_sha256'] = sha
+  if cfg['arms'][arm].get('needs_baseline_weights'):
+    if not a.baseline_weights:
+      raise SystemExit(f'{arm}: --baseline_weights required (pretrained file locked in "baselines")')
+    flags['baseline_weights'] = a.baseline_weights
   unknown = [k for k in flags if k not in defined]
   if unknown:
     raise SystemExit(f'flags not defined in train.py: {unknown}')
@@ -155,6 +164,7 @@ def main():
   ap.add_argument('--splits_root', default='')
   ap.add_argument('--runs_root', default='')
   ap.add_argument('--ckpt_resnet', default='')
+  ap.add_argument('--baseline_weights', default='', help='E3 mamba: VMamba-S checkpoint locked in "baselines.mamba"')
   ap.add_argument('--arms', default='')
   ap.add_argument('--folds', default='')
   ap.add_argument('--seeds', default='')

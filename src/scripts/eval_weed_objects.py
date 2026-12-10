@@ -60,6 +60,8 @@ def main():
   ap.add_argument('--out_dir', required=True)
   ap.add_argument('--splits_root', default='')
   ap.add_argument('--runs_root', default='')
+  ap.add_argument('--baseline_lock', default='', help='E3 baselines: packaged <batch>/config/lodo_q2.json '
+                  '(default: searched upwards from the run dir)')
   ap.add_argument('--min_area', type=int, default=0, help='0 = no filtering (primary); 10 = sensitivity')
   ap.add_argument('--tta', default='none', choices=['none', 'd4'])
   ap.add_argument('--ignore_index', type=int, default=-1)
@@ -78,7 +80,10 @@ def main():
   run, manifest, ck_sha = E.audit(cfg, a.arm, a.fold, a.seed, run_dir, splits_root)
   fl = run['flags']
   device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-  net = E.build_net(fl, device)
+  lock_path = None
+  if fl.get('journal_baseline', 'none') != 'none':
+    lock_path, _ = E.resolve_baseline_lock(run, run_dir, a.baseline_lock)
+  net = E.build_net(fl, device, lock_path)
   state = torch.load(run_dir / E.CKPT, map_location='cpu', weights_only=False)
   net.load_state_dict({k: v for k, v in state.items() if not k.endswith(('total_ops', 'total_params'))}, strict=True)
   norm = json.loads(Path(fl['norm_stats']).read_text()) if fl.get('input_norm') == 'zscore' else None

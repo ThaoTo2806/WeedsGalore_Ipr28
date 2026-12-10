@@ -6,7 +6,10 @@ official-instance recall; no connected-component fallback) from llr_extension_ev
       --fold lodo_2023-05-25 --seed 0 --dataset_path <root> --out_dir <new dir> [--tta none,d4]
 
 Checks BEFORE loading weights: run_config.json (fold_id, seed, arm flags, split hash against the
-fold manifest, norm_stats hash), best_val.pth SHA256 against run_summary.json. The held-out date is
+fold manifest, norm_stats hash), best_val.pth SHA256 against run_summary.json. E3 baselines are
+rebuilt from the config/lodo_q2.json packaged with the batch (resolve_baseline_lock: its
+baselines[kind] must equal the entry recorded in run_config.json), then best_val.pth is loaded with
+strict=True. The held-out date is
 evaluated once per run; its images must not appear in the fold's train/val lists. Existing outputs are
 never overwritten and results/llr_revision is never written.
 Outputs: <out_dir>/<arm>/<fold>/seed<S>_<tta>_{per_image,instances}.csv + _summary.json
@@ -38,6 +41,32 @@ if _missing:
 from ccmc_metrics import load_instance_map
 
 CKPT = 'best_val.pth'
+NON_FLAG_KEYS = {'needs_ckpt_resnet', 'needs_baseline_weights'}
+PACKAGED_CONFIG = Path('config') / 'lodo_q2.json'
+
+
+def resolve_baseline_lock(run, run_dir, explicit=''):
+  """Config that builds an E3 baseline in a NEW session: --baseline_lock if given, else the
+  config/lodo_q2.json packaged with the batch (searched upwards from the run dir), else the
+  training-time path if it still exists. Its baselines[kind] entry must equal the entry recorded
+  in run_config.json at training time."""
+  kind = run['flags']['journal_baseline']
+  candidates = [Path(explicit)] if explicit else [p / PACKAGED_CONFIG for p in list(run_dir.resolve().parents)[:6]]
+  if not explicit and run['flags'].get('baseline_lock'):
+    candidates.append(Path(run['flags']['baseline_lock']))
+  recorded = ((run.get('journal_baseline') or {}).get('lock') or {}).get('entry')
+  for cand in candidates:
+    if not cand.is_file():
+      continue
+    entry = json.loads(cand.read_text()).get('baselines', {}).get(kind)
+    if recorded is not None and entry != recorded:
+      raise SystemExit(f'{cand}: baselines.{kind} differs from the entry recorded in run_config.json '
+                       '(not the config this checkpoint was trained with)')
+    if recorded is None:
+      print(f'WARNING: run_config.json has no recorded lock entry; using {cand} unverified', flush=True)
+    return cand, entry
+  raise SystemExit(f'no config for baseline {kind!r}: looked for {[str(c) for c in candidates]}; '
+                   'pass --baseline_lock <batch>/config/lodo_q2.json')
 
 
 def lines(path):
@@ -56,7 +85,7 @@ def audit(cfg, arm, fold, seed, run_dir, splits_root):
   fl = run['flags']
   errs = []
   for k, v in cfg['arms'][arm].items():
-    if k != 'needs_ckpt_resnet' and fl.get(k) != v:
+    if k not in NON_FLAG_KEYS and fl.get(k) != v:
       errs.append(f'flags.{k}={fl.get(k)!r}, expected {v!r}')
   if fl.get('seed') != seed:
     errs.append(f'seed {fl.get("seed")} != {seed}')
@@ -89,11 +118,12 @@ def audit(cfg, arm, fold, seed, run_dir, splits_root):
   return run, manifest, ck_sha
 
 
-def build_net(fl, device):
+def build_net(fl, device, baseline_lock=None):
   if fl.get('journal_baseline', 'none') != 'none':
     from nets.journal_baselines import build_baseline, set_lock_path
-    set_lock_path(fl.get('baseline_lock'))
-    net = build_baseline(fl['journal_baseline'], in_channels=5, num_classes=3, pretrained=False)
+    set_lock_path(str(baseline_lock))
+    net = build_baseline(fl['journal_baseline'], in_channels=fl.get('in_channels', 5),
+                         num_classes=fl.get('num_classes', 3), pretrained=False)
   elif fl.get('segformer'):
     from ccmc_common import build_model
     net = build_model(Namespace(**fl))
@@ -118,8 +148,12 @@ def run_eval(a):
   run_dir = Path(a.runs_root or cfg['runs_root']) / a.arm / a.fold / f'seed{a.seed}'
   run, manifest, ck_sha = audit(cfg, a.arm, a.fold, a.seed, run_dir, splits_root)
   fl = run['flags']
+  lock_path = None
+  if fl.get('journal_baseline', 'none') != 'none':
+    lock_path, _ = resolve_baseline_lock(run, run_dir, a.baseline_lock)
+    print(f'baseline lock: {lock_path}', flush=True)
   device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-  net = build_net(fl, device)
+  net = build_net(fl, device, lock_path)
   state = torch.load(run_dir / CKPT, map_location='cpu', weights_only=False)
   state = {k: v for k, v in state.items() if not k.endswith(('total_ops', 'total_params'))}
   net.load_state_dict(state, strict=True)
@@ -174,6 +208,8 @@ def run_eval(a):
                'train_git_commit': run.get('env', {}).get('git_commit'), 'eval_source_commit': commit,
                'tta_aggregation': 'mean_logits' if tta == 'd4' else 'none', 'precision': 'fp32',
                'role': 'primary' if tta == 'none' else 'secondary', 'split': a.split,
+               'baseline_lock': None if lock_path is None else {'path': str(lock_path),
+                                                                'sha256': core.sha256(lock_path)},
                'run_summary_val_keys': {k: v for k, v in json.loads((run_dir / 'run_summary.json').read_text()).items()
                                         if 'val' in k.lower() or 'miou' in k.lower()}}
     df.to_csv(outs[0], index=False)
@@ -194,6 +230,9 @@ def main():
   e.add_argument('--out_dir', required=True)
   e.add_argument('--splits_root', default='')
   e.add_argument('--runs_root', default='')
+  e.add_argument('--baseline_lock', default='',
+                 help='E3 baselines: config/lodo_q2.json packaged with the batch (default: searched upwards '
+                      'from the run dir, then the training-time path)')
   e.add_argument('--tta', default='none,d4')
   e.add_argument('--ignore_index', type=int, default=-1)
   e.add_argument('--split', default='test', choices=['test', 'val'],
