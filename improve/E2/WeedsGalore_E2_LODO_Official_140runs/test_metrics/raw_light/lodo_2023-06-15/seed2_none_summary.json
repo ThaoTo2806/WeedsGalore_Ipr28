@@ -1,0 +1,37 @@
+{
+  "arm": "raw_light",
+  "fold": "lodo_2023-06-15",
+  "seed": 2,
+  "tta": "none",
+  "n_images": 12,
+  "params": 24605952,
+  "checkpoint": "best_val.pth",
+  "ckpt_sha256": "750838b9af58237ddbf80c221dfeae1fd76bcaa716f309d86cae4ee7309da3fd",
+  "metrics": {
+    "miou": 0.6793333662345004,
+    "iou_bg": 0.8467173134956839,
+    "iou_crop": 0.5831866648249557,
+    "iou_weed": 0.6080961203828618,
+    "bf1_crop": 0.6809582969966816,
+    "bf1_weed": 0.7348602002595054,
+    "bf1_fg": 0.7079092486280936
+  },
+  "split_manifest_sha256": {
+    "train": "a590eb025f5920ce94620208dd661e93a6698d74a499ada1f6d84ddfcdbfc6f3",
+    "val": "ac9203541c27ecd97bd8980fadc5621db4262cffc30f9e42511e88a6f0e50e19",
+    "test": "3003e6b7923814f7d6018af05ffe24ab2d82b0fe09920013c7a84266165c5066"
+  },
+  "group_source": "image_id",
+  "train_git_commit": "01ad7f9",
+  "eval_source_commit": "5647db79a815839b3fd70627af465b623a3da106",
+  "tta_aggregation": "none",
+  "precision": "fp32",
+  "role": "primary",
+  "split": "test",
+  "run_summary_val_keys": {
+    "best_val_miou": 83.65540313720703,
+    "best_val_sha256": "750838b9af58237ddbf80c221dfeae1fd76bcaa716f309d86cae4ee7309da3fd",
+    "final_val_miou": 83.63903045654297,
+    "final_ema_val_miou": 83.65170288085938
+  }
+}

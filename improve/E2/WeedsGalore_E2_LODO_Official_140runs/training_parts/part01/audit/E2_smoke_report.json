@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "backbone": "b2",
+  "pretrained": false,
+  "precision": "fp32",
+  "size": 600,
+  "batch_size": 2,
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "raw_msi_reference_params": 24607827,
+  "raw_msi_branch_params": 2256,
+  "light_branch_reduction_pct": 83.11170212765957,
+  "results": {
+    "raw_msi_h4": {
+      "arm": "raw_msi_h4",
+      "status": "PASS",
+      "params": 24607827,
+      "branch_params": 2256,
+      "branch_input_channels": 5,
+      "branch_output_shape": [
+        2,
+        48,
+        150,
+        150
+      ],
+      "loss": 1.1278307437896729,
+      "gradient_abs_sum": 0.10008382855448872,
+      "reload_max_diff": 0.0,
+      "smoke_peak_memory_mib": 2626.52685546875,
+      "elapsed_seconds": 8.442872470999987
+    },
+    "raw_ndvi": {
+      "arm": "raw_ndvi",
+      "status": "PASS",
+      "params": 24608259,
+      "branch_params": 2688,
+      "branch_input_channels": 6,
+      "branch_output_shape": [
+        2,
+        48,
+        300,
+        300
+      ],
+      "loss": 1.1314882040023804,
+      "gradient_abs_sum": 0.2322648074477911,
+      "reload_max_diff": 0.0,
+      "smoke_peak_memory_mib": 3247.85302734375,
+      "elapsed_seconds": 1.161776443000008
+    },
+    "raw_ndre": {
+      "arm": "raw_ndre",
+      "status": "PASS",
+      "params": 24608259,
+      "branch_params": 2688,
+      "branch_input_channels": 6,
+      "branch_output_shape": [
+        2,
+        48,
+        300,
+        300
+      ],
+      "loss": 1.1302341222763062,
+      "gradient_abs_sum": 0.1960472478531301,
+      "reload_max_diff": 0.0,
+      "smoke_peak_memory_mib": 3247.85302734375,
+      "elapsed_seconds": 1.1587806950000186
+    },
+    "raw_ndvi_ndre": {
+      "arm": "raw_ndvi_ndre",
+      "status": "PASS",
+      "params": 24608691,
+      "branch_params": 3120,
+      "branch_input_channels": 7,
+      "branch_output_shape": [
+        2,
+        48,
+        300,
+        300
+      ],
+      "loss": 1.1465874910354614,
+      "gradient_abs_sum": 0.2770407791249454,
+      "reload_max_diff": 0.0,
+      "smoke_peak_memory_mib": 3254.8955078125,
+      "elapsed_seconds": 1.1997859770000332
+    },
+    "raw_pad_both": {
+      "arm": "raw_pad_both",
+      "status": "PASS",
+      "params": 24608691,
+      "branch_params": 3120,
+      "branch_input_channels": 7,
+      "branch_output_shape": [
+        2,
+        48,
+        300,
+        300
+      ],
+      "loss": 1.1342467069625854,
+      "gradient_abs_sum": 0.2396880465094,
+      "reload_max_diff": 0.0,
+      "smoke_peak_memory_mib": 3254.8955078125,
+      "elapsed_seconds": 1.1922664600000417
+    },
+    "raw_light": {
+      "arm": "raw_light",
+      "status": "PASS",
+      "params": 24605952,
+      "branch_params": 381,
+      "branch_input_channels": 5,
+      "branch_output_shape": [
+        2,
+        48,
+        300,
+        300
+      ],
+      "loss": 1.1883070468902588,
+      "gradient_abs_sum": 0.05703509412705898,
+      "reload_max_diff": 0.0,
+      "smoke_peak_memory_mib": 3232.91259765625,
+      "elapsed_seconds": 1.1612921659999529
+    }
+  }
+}
