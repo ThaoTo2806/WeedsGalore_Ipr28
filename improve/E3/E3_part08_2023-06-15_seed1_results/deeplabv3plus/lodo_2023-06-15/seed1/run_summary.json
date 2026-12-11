@@ -1,0 +1,15 @@
+{
+  "run_name": "deeplabv3plus__lodo_2023-06-15__seed1",
+  "best_val_miou": 80.82636260986328,
+  "best_epoch": 94,
+  "best_ckpt_source": "ema",
+  "fold_id": "lodo_2023-06-15",
+  "seed": 1,
+  "best_val_sha256": "0e9e453be0823d2cb9c811f66734aa125ccb4b6e67b799d0e7f13fe2f14559f6",
+  "final_val_miou": 80.79032135009766,
+  "final_ema_val_miou": 80.82190704345703,
+  "final_checkpoint": "final_ema.pth",
+  "exp12": null,
+  "final_lambdas": [],
+  "split_hash": "800f4d41f9be1898"
+}
