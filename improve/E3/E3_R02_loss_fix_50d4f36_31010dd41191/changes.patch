@@ -1,0 +1,31 @@
+diff --git a/src/scripts/e3_baseline_preflight.py b/src/scripts/e3_baseline_preflight.py
+index c90fb6e..7ce1ac2 100644
+--- a/src/scripts/e3_baseline_preflight.py
++++ b/src/scripts/e3_baseline_preflight.py
+@@ -102,8 +102,12 @@ def check_kind(kind, entry, a, device):
+   t0 = time.time()
+   x = torch.rand(a.batch_size, 5, 600, 600, device=device)
+   target = torch.randint(0, 3, (a.batch_size, 600, 600), device=device)
++  # E3 weighted CE: match the official training dtype boundary.
+   with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == 'cuda'):
+-    loss = torch.nn.functional.cross_entropy(net(x), target)
++    logits = net(x)
++  ce_weights = torch.tensor([0.9, 1.0, 1.3], device=device, dtype=torch.float32)
++  loss = torch.nn.functional.cross_entropy(
++    logits.float(), target.long(), weight=ce_weights, ignore_index=-1)
+   scaler.scale(loss).backward()
+   scaler.step(opt)
+   scaler.update()
+diff --git a/src/train.py b/src/train.py
+index b64247d..eed0b39 100644
+--- a/src/train.py
++++ b/src/train.py
+@@ -650,7 +650,7 @@ def main(_):
+             optimizer.zero_grad()
+             with torch.autocast(device_type='cuda', dtype=torch.float16, enabled=FLAGS.amp):
+                 out, extras = forward_train(features, labels, binary_labels)
+-            ce_loss = criterion(out, labels.long())
++            ce_loss = criterion(out.float(), labels.long())
+             if FLAGS.use_dice_loss:
+                 dice_loss = soft_dice_loss(out, labels, num_classes=FLAGS.num_classes,
+                                            ignore_index=FLAGS.ignore_index, class_weights=class_weights)
