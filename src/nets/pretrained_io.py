@@ -56,7 +56,24 @@ def verify_file(path, expected_sha256=None, url_name=None):
 def load_verified_state_dict(path, expected_sha256=None, url_name=None, key=None):
   """verify_file() then torch.load (weights_only). Returns (state_dict, record)."""
   sha = verify_file(path, expected_sha256, url_name)
-  obj = torch.load(path, map_location='cpu', weights_only=True)
+  # E3 pinned legacy ResNet50 TAR
+  try:
+      obj = torch.load(path, map_location='cpu', weights_only=True)
+  except RuntimeError as exc:
+      import hashlib
+      import tempfile
+      from pathlib import Path
+
+      pinned = "19c8e3572231adff6824a2da93fd67b5986919a2e65f8b6007eab4edee220097"
+      if expected_sha256 != pinned or "legacy .tar format" not in str(exc):
+          raise
+      payload = Path(path).read_bytes()
+      if hashlib.sha256(payload).hexdigest() != pinned:
+          raise ValueError("Legacy ResNet50 checksum mismatch") from exc
+      with tempfile.TemporaryFile() as verified:
+          verified.write(payload)
+          verified.seek(0)
+          obj = torch.load(verified, map_location='cpu', weights_only=False)
   if key:
     if key not in obj:
       raise KeyError(f'{path}: key {key!r} not in checkpoint (keys: {sorted(obj)[:10]})')

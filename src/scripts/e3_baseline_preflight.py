@@ -32,7 +32,7 @@ import torch  # noqa: E402
 from nets import journal_baselines as jb  # noqa: E402
 from nets.pretrained_io import verify_file  # noqa: E402
 
-KINDS = ('unet', 'upernet', 'mamba', 'remote')
+KINDS = ('deeplabv3plus', 'unet', 'upernet', 'mamba', 'remote')
 
 
 def env_info():
@@ -75,7 +75,111 @@ def scan_parity(device):
   return {'ok': ok, 'max_rel_err_out': err_y, 'max_rel_err_grad': err_g}
 
 
+def check_deeplab_e3(entry, a, device):
+    import time
+    import torch
+    from absl import flags
+    from nets import deeplabv3plus_resnet50
+    from nets import journal_baselines as jb
+    from nets.deeplabv3plus.backbones.resnet import LOADED_PRETRAINED
+    from eval_lodo import build_net
+
+    jb.set_lock_path(str(a.config))
+    assert jb.lock_entry("deeplabv3plus") == entry, "DeepLab registry mismatch"
+    digest = entry["weights_sha256"]
+
+    registry = flags.FLAGS
+    for name, value in (
+        ("ckpt_resnet", str(a.ckpt_resnet)),
+        ("ckpt_resnet_sha256", digest),
+    ):
+        if name not in registry:
+            flags.DEFINE_string(name, value, "E3 preflight backbone weight argument")
+    if not registry.is_parsed():
+        registry(["e3_preflight"])
+    registry.ckpt_resnet = str(a.ckpt_resnet)
+    registry.ckpt_resnet_sha256 = digest
+
+    before = len(LOADED_PRETRAINED)
+    net = deeplabv3plus_resnet50(num_classes=3, pretrained_backbone=True)
+    provenance = list(LOADED_PRETRAINED[before:])
+    assert any(digest in str(item) for item in provenance), "DeepLab weight hash missing"
+
+    old = net.backbone.conv1
+    assert (old.in_channels, old.out_channels) == (3, 64)
+    net.backbone.conv1 = torch.nn.Conv2d(
+        5, 64, kernel_size=7, stride=2, padding=3, bias=False
+    )
+    net = net.to(device)
+    probe = torch.randn(1, 5, 600, 600, device=device)
+    net.eval()
+    with torch.no_grad():
+        y = net(probe)
+        assert tuple(y.shape) == (1, 3, 600, 600)
+        assert torch.isfinite(y).all()
+    del y
+
+    net.train()
+    opt = torch.optim.Adam(net.parameters(), lr=3e-4)
+    scaler = torch.amp.GradScaler("cuda", init_scale=128)
+    x = torch.randn(a.batch_size, 5, 600, 600, device=device)
+    target = torch.randint(0, 3, (a.batch_size, 600, 600), device=device)
+    target[:, 0, 0] = -1
+    class_weights = torch.tensor([0.9, 1.0, 1.3], device=device, dtype=torch.float32)
+    previous = net.backbone.conv1.weight.detach().clone()
+
+    torch.cuda.synchronize(device)
+    torch.cuda.reset_peak_memory_stats(device)
+    start = time.monotonic()
+    with torch.autocast("cuda", dtype=torch.float16):
+        logits = net(x)
+    assert tuple(logits.shape) == (a.batch_size, 3, 600, 600)
+    loss = torch.nn.functional.cross_entropy(
+        logits.float(), target, weight=class_weights, ignore_index=-1
+    )
+    assert torch.isfinite(loss), "Non-finite DeepLab weighted CE"
+    scaler.scale(loss).backward()
+    scaler.step(opt)
+    scaler.update()
+    torch.cuda.synchronize(device)
+    seconds = time.monotonic() - start
+    peak = torch.cuda.max_memory_allocated(device) / 2**30
+    assert not torch.equal(previous, net.backbone.conv1.weight), "Optimizer update skipped"
+    del opt, logits, loss, previous, x, target
+
+    net.eval()
+    with torch.no_grad():
+        original = net(probe).cpu()
+    assert torch.isfinite(original).all()
+    state = {k: v.detach().cpu() for k, v in net.state_dict().items()}
+    params = sum(p.numel() for p in net.parameters())
+    del net
+    torch.cuda.empty_cache()
+
+    rebuilt = build_net(
+        {"journal_baseline": "none", "segformer": False,
+         "in_channels": 5, "num_classes": 3},
+        device, str(a.config)
+    )
+    rebuilt.load_state_dict(state, strict=True)
+    rebuilt.eval()
+    with torch.no_grad():
+        replay = rebuilt(probe).cpu()
+    torch.testing.assert_close(replay, original, rtol=1e-4, atol=1e-5)
+    return {
+        "kind": "deeplabv3plus", "ok": True, "lock_errors": [],
+        "pretrained_backbone_files": provenance, "params": params,
+        "eval_logits_shape": list(replay.shape), "eval_finite": True,
+        "train_loss_finite": True, "optimizer_update_verified": True,
+        "train_step_peak_mem_gib": round(peak, 2),
+        "train_step_s": round(seconds, 2), "eval_rebuild_strict_load": True,
+        "reload_max_abs_diff": float((replay - original).abs().max()),
+    }
+
+
 def check_kind(kind, entry, a, device):
+  if kind == "deeplabv3plus":
+      return check_deeplab_e3(entry, a, device)
   rep = {'kind': kind}
   rep['lock_errors'] = jb.lock_errors(kind, entry)
   if rep['lock_errors']:
