@@ -650,7 +650,7 @@ def main(_):
             optimizer.zero_grad()
             with torch.autocast(device_type='cuda', dtype=torch.float16, enabled=FLAGS.amp):
                 out, extras = forward_train(features, labels, binary_labels)
-            ce_loss = criterion(out, labels.long())
+            ce_loss = criterion(out.float(), labels.long())
             if FLAGS.use_dice_loss:
                 dice_loss = soft_dice_loss(out, labels, num_classes=FLAGS.num_classes,
                                            ignore_index=FLAGS.ignore_index, class_weights=class_weights)

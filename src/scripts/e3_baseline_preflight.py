@@ -102,8 +102,12 @@ def check_kind(kind, entry, a, device):
   t0 = time.time()
   x = torch.rand(a.batch_size, 5, 600, 600, device=device)
   target = torch.randint(0, 3, (a.batch_size, 600, 600), device=device)
+  # E3 weighted CE: match the official training dtype boundary.
   with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == 'cuda'):
-    loss = torch.nn.functional.cross_entropy(net(x), target)
+    logits = net(x)
+  ce_weights = torch.tensor([0.9, 1.0, 1.3], device=device, dtype=torch.float32)
+  loss = torch.nn.functional.cross_entropy(
+    logits.float(), target.long(), weight=ce_weights, ignore_index=-1)
   scaler.scale(loss).backward()
   scaler.step(opt)
   scaler.update()
