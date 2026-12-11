@@ -1,0 +1,19 @@
+diff --git a/src/train.py b/src/train.py
+index eed0b39..18a1fb7 100644
+--- a/src/train.py
++++ b/src/train.py
+@@ -481,6 +481,14 @@ def main(_):
+                                               use_spectral_indices=FLAGS.use_spectral_indices)  # ResNet34 RGB + NIR/RE(+NDVI/NDRE) Spectral Gate + Lite-ASPP
+     else:
+         net = deeplabv3plus_resnet50(num_classes=FLAGS.num_classes, pretrained_backbone=FLAGS.pretrained_backbone)  # (determinsitic) DeepLabv3+
++        # E3: record the deterministic DeepLab baseline lock
++        if FLAGS.baseline_lock and FLAGS.ckpt_resnet_sha256:
++            from nets.journal_baselines import lock_record, set_lock_path
++            set_lock_path(FLAGS.baseline_lock)
++            deeplab_lock = lock_record('deeplabv3plus')
++            if deeplab_lock['entry']['weights_sha256'] != FLAGS.ckpt_resnet_sha256:
++                raise ValueError('DeepLab pretrained SHA-256 differs from its baseline lock')
++            baseline_info = {'lock': deeplab_lock}
+ 
+     # Modify first layer
+     first_layer = None
