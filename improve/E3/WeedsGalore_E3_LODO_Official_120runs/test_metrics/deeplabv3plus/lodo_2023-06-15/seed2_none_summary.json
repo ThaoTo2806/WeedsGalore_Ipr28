@@ -1,0 +1,38 @@
+{
+  "arm": "deeplabv3plus",
+  "fold": "lodo_2023-06-15",
+  "seed": 2,
+  "tta": "none",
+  "n_images": 12,
+  "params": 39763491,
+  "checkpoint": "best_val.pth",
+  "ckpt_sha256": "62ee36b5644ca4e29eff1c04a09fb9528dc8f56ef2773e5a456ba4039e09c94e",
+  "metrics": {
+    "miou": 0.6369124189329053,
+    "iou_bg": 0.8283674722403211,
+    "iou_crop": 0.4878117273048393,
+    "iou_weed": 0.5945580572535554,
+    "bf1_crop": 0.5993865842801224,
+    "bf1_weed": 0.6884219665513391,
+    "bf1_fg": 0.6439042754157307
+  },
+  "split_manifest_sha256": {
+    "train": "a590eb025f5920ce94620208dd661e93a6698d74a499ada1f6d84ddfcdbfc6f3",
+    "val": "ac9203541c27ecd97bd8980fadc5621db4262cffc30f9e42511e88a6f0e50e19",
+    "test": "3003e6b7923814f7d6018af05ffe24ab2d82b0fe09920013c7a84266165c5066"
+  },
+  "group_source": "image_id",
+  "train_git_commit": "288a1ab",
+  "eval_source_commit": "35d8baedee4fa0c13752186a66987814e1999da5",
+  "tta_aggregation": "none",
+  "precision": "fp32",
+  "role": "primary",
+  "split": "test",
+  "baseline_lock": null,
+  "run_summary_val_keys": {
+    "best_val_miou": 80.91930389404297,
+    "best_val_sha256": "62ee36b5644ca4e29eff1c04a09fb9528dc8f56ef2773e5a456ba4039e09c94e",
+    "final_val_miou": 80.51350402832031,
+    "final_ema_val_miou": 80.6166000366211
+  }
+}

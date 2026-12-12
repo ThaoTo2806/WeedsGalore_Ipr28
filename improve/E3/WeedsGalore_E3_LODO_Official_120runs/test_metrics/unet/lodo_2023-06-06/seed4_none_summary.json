@@ -1,0 +1,41 @@
+{
+  "arm": "unet",
+  "fold": "lodo_2023-06-06",
+  "seed": 4,
+  "tta": "none",
+  "n_images": 48,
+  "params": 1927651,
+  "checkpoint": "best_val.pth",
+  "ckpt_sha256": "9fa310d73345b1e1545b508a2891ee9be3627bde5ed691762a695c2c5c3df6b7",
+  "metrics": {
+    "miou": 0.819156560327088,
+    "iou_bg": 0.9761124646076389,
+    "iou_crop": 0.7571462114797607,
+    "iou_weed": 0.7242110048938641,
+    "bf1_crop": 0.9069582958593546,
+    "bf1_weed": 0.9001722734652667,
+    "bf1_fg": 0.9035652846623107
+  },
+  "split_manifest_sha256": {
+    "train": "5809a92bfea7aaf2c7f741b27336265819e7d4c17e04827cb586c63ffa690b52",
+    "val": "8b3da0ba439ae64d19a07ef5eef00d8003f6f1544466c8775b5f05d0a4f78a7c",
+    "test": "800de5062a6ef23b7c41f9bd4b0543bf022ada24d93a316aaa6124b68ebcb3dc"
+  },
+  "group_source": "image_id",
+  "train_git_commit": "d10f4d8",
+  "eval_source_commit": "35d8baedee4fa0c13752186a66987814e1999da5",
+  "tta_aggregation": "none",
+  "precision": "fp32",
+  "role": "primary",
+  "split": "test",
+  "baseline_lock": {
+    "path": "/kaggle/working/WeedsGalore_Ipr28/improve/E3/E3_part19_2023-06-06_seed4_results/config/lodo_q2.json",
+    "sha256": "bd408701af1ef36f3a4456fe5377de355a74788a3683987c2a1ae41fb09a759d"
+  },
+  "run_summary_val_keys": {
+    "best_val_miou": 76.62713623046875,
+    "best_val_sha256": "9fa310d73345b1e1545b508a2891ee9be3627bde5ed691762a695c2c5c3df6b7",
+    "final_val_miou": 76.34481048583984,
+    "final_ema_val_miou": 76.4607162475586
+  }
+}
