@@ -1,0 +1,39 @@
+{
+  "fold": "lodo_2023-05-25",
+  "raw_test_image_id": "2023-05-25_0109",
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "NIR",
+    "RE"
+  ],
+  "pixel_divisor": 65535,
+  "dataset_source_sha256": "8f3ba78233d749669347baa8ebbd5d42a90c12919d6f502ba9503faccd0e7aeb",
+  "zscore_and_eval_checks": {
+    "train": {
+      "max_abs_zscore_error": 0.0
+    },
+    "val": {
+      "max_abs_zscore_error": 0.0,
+      "spectral_aug_inactive": true
+    },
+    "test": {
+      "max_abs_zscore_error": 0.0,
+      "spectral_aug_inactive": true
+    }
+  },
+  "training_geometry_augmentation": true,
+  "training_spectral_checks": {
+    "False": {
+      "changed_probes": 8,
+      "total_probes": 8,
+      "max_abs_delta": 1.1026604175567627
+    },
+    "True": {
+      "changed_probes": 8,
+      "total_probes": 8,
+      "max_abs_delta": 10.13558292388916
+    }
+  }
+}
