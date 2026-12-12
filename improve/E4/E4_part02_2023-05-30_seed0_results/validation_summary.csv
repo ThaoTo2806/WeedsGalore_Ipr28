@@ -1,0 +1,7 @@
+part,arm,fold,seed,epochs,input_norm,spectral_aug,best_epoch,best_val_miou_pct,best_ckpt_source,best_val_sha256
+2,raw_msi_zscore,lodo_2023-05-30,0,100,zscore,False,62,84.73896789550781,ema,6d664fa911fb447c33d0426b08d5871ca0d7a82c43749597ed773164fa2b6a71
+2,raw_msi_specaug,lodo_2023-05-30,0,100,none,True,80,84.97384643554688,ema,48957cd726805066d00425714cfcc8b317467a775b4f1163dafbca48d6d390f8
+2,raw_msi_zscore_specaug,lodo_2023-05-30,0,100,zscore,True,92,84.86262512207031,ema,480451bf3c798207ded532211c57ec006b707ea94e1ca67a2e8b5b2a9ea58d15
+2,no_llr_zscore,lodo_2023-05-30,0,100,zscore,False,99,82.74897766113281,ema,9440e979a812640e04c19317cc44335ecf146cf90cb5ffb09d7853780f7fb312
+2,no_llr_specaug,lodo_2023-05-30,0,100,none,True,99,82.78163146972656,ema,0f054fb4b3f7168c4d9edf914a2cf9137e2943bb41747917768a3918ad2ef5a3
+2,no_llr_zscore_specaug,lodo_2023-05-30,0,100,zscore,True,92,82.5477294921875,ema,22874f27c12c2f152e117366a68df24419a873bfa3d4d7dcca462fc42f31ac8e
