@@ -1,0 +1,10 @@
+{
+  "source_manifest_sha256": "71f6489486ebdbaa182efe9d15db2a1023bc615b92462bac20369152fc1a156d",
+  "scoring_policy_sha256": "aeabcddd6877486c200c8d39d25e4d7e29a9b501a5026381e89d0d903d54ad16",
+  "target_input": "R,G,B,NIR,RE; uint8 PNG / 255; input_norm=none",
+  "spatial_input": "native tile; no resize before forward",
+  "precision": "float32; autocast disabled; TF32 disabled",
+  "none": "one forward; three-class logit argmax",
+  "D4": "rot90(k=0..3), each with/without horizontal flip after rotation; invert flip then rotation; arithmetic mean of eight aligned logits; argmax",
+  "output_alignment": "if needed, resize logits to transformed input H,W using bilinear interpolation with align_corners=False"
+}

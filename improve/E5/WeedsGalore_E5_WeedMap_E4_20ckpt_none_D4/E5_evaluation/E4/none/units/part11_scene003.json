@@ -1,0 +1,4301 @@
+{
+  "identity": {
+    "part": 11,
+    "arm": "raw_msi_zscore_specaug",
+    "source_fold": "lodo_2023-06-06",
+    "seed": 2,
+    "scene": "003",
+    "tta": "none",
+    "checkpoint_sha256": "370bf214b0df78e7957a9e79c510a940641fac440836ad561ad8463595fcece3",
+    "norm_sha256": "462e0e74954cd3c8d6c6885933d3f83ffa3ae91a870baa84aebebee6d1f15ae1",
+    "settings_sha256": "c4c1a36a6f6afa72f87e82d8ef94702d5c4a52a6bbd050d7263e98a10e353a71",
+    "manifest_sha256": "3ff9925fee24db355c7232ec0a87234dbf8339eb9a6f95ef1bfb0d2781e0a01e",
+    "archive_sha256": "dacb80545c98a39fa6dfac0662882d8b508add7db6bbb7e3ad5e46c5235ef928"
+  },
+  "frames": [
+    {
+      "frame": "0000",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0001",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0002",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0003",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0004",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0005",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0006",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0007",
+      "primary": [
+        62082,
+        2524,
+        1346,
+        156
+      ],
+      "label_sensitivity": [
+        62082,
+        2524,
+        1346,
+        156
+      ],
+      "published_mask_diagnostic": [
+        110718,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0008",
+      "primary": [
+        139968,
+        20164,
+        22553,
+        968
+      ],
+      "label_sensitivity": [
+        138900,
+        20164,
+        21485,
+        968
+      ],
+      "published_mask_diagnostic": [
+        32832,
+        0,
+        41,
+        0
+      ]
+    },
+    {
+      "frame": "0009",
+      "primary": [
+        76550,
+        6023,
+        6286,
+        1872
+      ],
+      "label_sensitivity": [
+        76550,
+        6023,
+        6286,
+        1872
+      ],
+      "published_mask_diagnostic": [
+        96250,
+        0,
+        11,
+        0
+      ]
+    },
+    {
+      "frame": "0010",
+      "primary": [
+        124,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        124,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172676,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0011",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0012",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0013",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0014",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0015",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0016",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0017",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0018",
+      "primary": [
+        83185,
+        0,
+        3,
+        0
+      ],
+      "label_sensitivity": [
+        83185,
+        0,
+        3,
+        0
+      ],
+      "published_mask_diagnostic": [
+        89615,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0019",
+      "primary": [
+        172513,
+        2902,
+        21753,
+        24
+      ],
+      "label_sensitivity": [
+        163552,
+        2902,
+        12877,
+        24
+      ],
+      "published_mask_diagnostic": [
+        287,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0020",
+      "primary": [
+        172800,
+        3411,
+        16959,
+        1670
+      ],
+      "label_sensitivity": [
+        160804,
+        3411,
+        5667,
+        1670
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0021",
+      "primary": [
+        172800,
+        12960,
+        5268,
+        3740
+      ],
+      "label_sensitivity": [
+        172275,
+        12960,
+        4765,
+        3740
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0022",
+      "primary": [
+        73603,
+        7620,
+        4641,
+        592
+      ],
+      "label_sensitivity": [
+        73603,
+        7620,
+        4641,
+        592
+      ],
+      "published_mask_diagnostic": [
+        99197,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "frame": "0023",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0024",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0025",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0026",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0027",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0028",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0029",
+      "primary": [
+        33611,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        33611,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        139189,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0030",
+      "primary": [
+        170167,
+        907,
+        9409,
+        5
+      ],
+      "label_sensitivity": [
+        165907,
+        907,
+        5159,
+        5
+      ],
+      "published_mask_diagnostic": [
+        2633,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0031",
+      "primary": [
+        172800,
+        500,
+        28101,
+        238
+      ],
+      "label_sensitivity": [
+        156197,
+        500,
+        11952,
+        238
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0032",
+      "primary": [
+        172797,
+        1044,
+        21811,
+        79
+      ],
+      "label_sensitivity": [
+        159523,
+        1044,
+        8933,
+        79
+      ],
+      "published_mask_diagnostic": [
+        3,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "frame": "0033",
+      "primary": [
+        172800,
+        8863,
+        4483,
+        3504
+      ],
+      "label_sensitivity": [
+        169794,
+        8863,
+        2045,
+        3504
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0034",
+      "primary": [
+        165212,
+        10521,
+        858,
+        8667
+      ],
+      "label_sensitivity": [
+        165212,
+        10521,
+        858,
+        8667
+      ],
+      "published_mask_diagnostic": [
+        7588,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0035",
+      "primary": [
+        10500,
+        0,
+        970,
+        0
+      ],
+      "label_sensitivity": [
+        10500,
+        0,
+        970,
+        0
+      ],
+      "published_mask_diagnostic": [
+        162300,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0036",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0037",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0038",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0039",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0040",
+      "primary": [
+        7740,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        7740,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        165060,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0041",
+      "primary": [
+        141815,
+        0,
+        1970,
+        0
+      ],
+      "label_sensitivity": [
+        140599,
+        0,
+        774,
+        0
+      ],
+      "published_mask_diagnostic": [
+        30985,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0042",
+      "primary": [
+        172800,
+        972,
+        29689,
+        9
+      ],
+      "label_sensitivity": [
+        158664,
+        972,
+        15943,
+        9
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0043",
+      "primary": [
+        172800,
+        48,
+        28194,
+        36
+      ],
+      "label_sensitivity": [
+        157963,
+        48,
+        13760,
+        36
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0044",
+      "primary": [
+        172800,
+        124,
+        21719,
+        279
+      ],
+      "label_sensitivity": [
+        160646,
+        124,
+        9759,
+        279
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0045",
+      "primary": [
+        172800,
+        3275,
+        8302,
+        395
+      ],
+      "label_sensitivity": [
+        169062,
+        3275,
+        5207,
+        395
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0046",
+      "primary": [
+        172800,
+        6563,
+        846,
+        12668
+      ],
+      "label_sensitivity": [
+        172800,
+        6563,
+        846,
+        12668
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0047",
+      "primary": [
+        54303,
+        6485,
+        4773,
+        938
+      ],
+      "label_sensitivity": [
+        54303,
+        6485,
+        4773,
+        938
+      ],
+      "published_mask_diagnostic": [
+        118497,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "frame": "0048",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0049",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0050",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0051",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0052",
+      "primary": [
+        96983,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        96983,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        75817,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0053",
+      "primary": [
+        172800,
+        257,
+        22970,
+        0
+      ],
+      "label_sensitivity": [
+        160524,
+        257,
+        10726,
+        0
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0054",
+      "primary": [
+        172800,
+        355,
+        33266,
+        17
+      ],
+      "label_sensitivity": [
+        153132,
+        355,
+        14241,
+        17
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0055",
+      "primary": [
+        172800,
+        143,
+        28166,
+        84
+      ],
+      "label_sensitivity": [
+        157700,
+        143,
+        13228,
+        84
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0056",
+      "primary": [
+        172800,
+        201,
+        22139,
+        6
+      ],
+      "label_sensitivity": [
+        161322,
+        201,
+        10823,
+        6
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0057",
+      "primary": [
+        172800,
+        662,
+        10938,
+        75
+      ],
+      "label_sensitivity": [
+        169413,
+        662,
+        7614,
+        75
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0058",
+      "primary": [
+        130308,
+        15654,
+        1297,
+        7431
+      ],
+      "label_sensitivity": [
+        130308,
+        15654,
+        1297,
+        7431
+      ],
+      "published_mask_diagnostic": [
+        42492,
+        0,
+        0,
+        68
+      ]
+    },
+    {
+      "frame": "0059",
+      "primary": [
+        4828,
+        1387,
+        211,
+        539
+      ],
+      "label_sensitivity": [
+        4828,
+        1387,
+        211,
+        539
+      ],
+      "published_mask_diagnostic": [
+        167972,
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "frame": "0060",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0061",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0062",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0063",
+      "primary": [
+        29971,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        29971,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        142829,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0064",
+      "primary": [
+        170736,
+        197,
+        8862,
+        3
+      ],
+      "label_sensitivity": [
+        164342,
+        197,
+        2680,
+        3
+      ],
+      "published_mask_diagnostic": [
+        2064,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0065",
+      "primary": [
+        172800,
+        337,
+        25991,
+        60
+      ],
+      "label_sensitivity": [
+        156765,
+        337,
+        10318,
+        60
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0066",
+      "primary": [
+        172800,
+        52,
+        27638,
+        9
+      ],
+      "label_sensitivity": [
+        160692,
+        52,
+        15722,
+        9
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0067",
+      "primary": [
+        172800,
+        285,
+        23326,
+        15
+      ],
+      "label_sensitivity": [
+        160186,
+        285,
+        10945,
+        15
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0068",
+      "primary": [
+        172800,
+        0,
+        27533,
+        0
+      ],
+      "label_sensitivity": [
+        162366,
+        0,
+        17253,
+        0
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0069",
+      "primary": [
+        150055,
+        3252,
+        5111,
+        167
+      ],
+      "label_sensitivity": [
+        148372,
+        3252,
+        3683,
+        167
+      ],
+      "published_mask_diagnostic": [
+        22745,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "frame": "0070",
+      "primary": [
+        7892,
+        307,
+        1354,
+        0
+      ],
+      "label_sensitivity": [
+        7654,
+        307,
+        1122,
+        0
+      ],
+      "published_mask_diagnostic": [
+        164908,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0071",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0072",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0073",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0074",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0075",
+      "primary": [
+        6099,
+        0,
+        381,
+        0
+      ],
+      "label_sensitivity": [
+        6099,
+        0,
+        381,
+        0
+      ],
+      "published_mask_diagnostic": [
+        166701,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "frame": "0076",
+      "primary": [
+        162175,
+        832,
+        26448,
+        183
+      ],
+      "label_sensitivity": [
+        144364,
+        832,
+        8822,
+        183
+      ],
+      "published_mask_diagnostic": [
+        10625,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "frame": "0077",
+      "primary": [
+        172800,
+        333,
+        24997,
+        18
+      ],
+      "label_sensitivity": [
+        161574,
+        333,
+        14075,
+        18
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0078",
+      "primary": [
+        172800,
+        311,
+        26055,
+        9
+      ],
+      "label_sensitivity": [
+        161674,
+        311,
+        15238,
+        9
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0079",
+      "primary": [
+        172800,
+        221,
+        20198,
+        11
+      ],
+      "label_sensitivity": [
+        164986,
+        221,
+        12397,
+        11
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0080",
+      "primary": [
+        172465,
+        2719,
+        13185,
+        35
+      ],
+      "label_sensitivity": [
+        170964,
+        2719,
+        11684,
+        35
+      ],
+      "published_mask_diagnostic": [
+        335,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0081",
+      "primary": [
+        52818,
+        224,
+        6860,
+        156
+      ],
+      "label_sensitivity": [
+        50907,
+        224,
+        5129,
+        156
+      ],
+      "published_mask_diagnostic": [
+        119982,
+        0,
+        21,
+        0
+      ]
+    },
+    {
+      "frame": "0082",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0083",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0084",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0085",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0086",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0087",
+      "primary": [
+        80953,
+        47,
+        17828,
+        12
+      ],
+      "label_sensitivity": [
+        70904,
+        47,
+        8388,
+        12
+      ],
+      "published_mask_diagnostic": [
+        91847,
+        0,
+        21,
+        0
+      ]
+    },
+    {
+      "frame": "0088",
+      "primary": [
+        172800,
+        196,
+        24767,
+        58
+      ],
+      "label_sensitivity": [
+        161775,
+        196,
+        14037,
+        58
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0089",
+      "primary": [
+        172800,
+        334,
+        26114,
+        109
+      ],
+      "label_sensitivity": [
+        161658,
+        334,
+        15167,
+        109
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0090",
+      "primary": [
+        172800,
+        25,
+        24000,
+        20
+      ],
+      "label_sensitivity": [
+        159387,
+        25,
+        10727,
+        20
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0091",
+      "primary": [
+        172800,
+        1843,
+        27528,
+        10
+      ],
+      "label_sensitivity": [
+        168368,
+        1843,
+        23099,
+        10
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0092",
+      "primary": [
+        114669,
+        1198,
+        12727,
+        47
+      ],
+      "label_sensitivity": [
+        112410,
+        1198,
+        10494,
+        47
+      ],
+      "published_mask_diagnostic": [
+        58131,
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "frame": "0093",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0094",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0095",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0096",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0097",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0098",
+      "primary": [
+        45952,
+        0,
+        14008,
+        0
+      ],
+      "label_sensitivity": [
+        39894,
+        0,
+        8053,
+        0
+      ],
+      "published_mask_diagnostic": [
+        126848,
+        0,
+        27,
+        0
+      ]
+    },
+    {
+      "frame": "0099",
+      "primary": [
+        170996,
+        416,
+        32319,
+        62
+      ],
+      "label_sensitivity": [
+        153739,
+        416,
+        15918,
+        62
+      ],
+      "published_mask_diagnostic": [
+        1804,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0100",
+      "primary": [
+        172800,
+        388,
+        25836,
+        14
+      ],
+      "label_sensitivity": [
+        159561,
+        388,
+        12867,
+        14
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0101",
+      "primary": [
+        172800,
+        277,
+        24190,
+        101
+      ],
+      "label_sensitivity": [
+        157785,
+        277,
+        9705,
+        101
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0102",
+      "primary": [
+        172800,
+        876,
+        24910,
+        64
+      ],
+      "label_sensitivity": [
+        164253,
+        876,
+        16405,
+        64
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0103",
+      "primary": [
+        156377,
+        5052,
+        8170,
+        5871
+      ],
+      "label_sensitivity": [
+        153446,
+        5052,
+        5459,
+        5871
+      ],
+      "published_mask_diagnostic": [
+        16423,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0104",
+      "primary": [
+        14603,
+        236,
+        6604,
+        133
+      ],
+      "label_sensitivity": [
+        13739,
+        236,
+        5783,
+        133
+      ],
+      "published_mask_diagnostic": [
+        158197,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0105",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0106",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0107",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0108",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0109",
+      "primary": [
+        13538,
+        130,
+        4885,
+        86
+      ],
+      "label_sensitivity": [
+        12372,
+        130,
+        3722,
+        86
+      ],
+      "published_mask_diagnostic": [
+        159262,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "frame": "0110",
+      "primary": [
+        158101,
+        6177,
+        35770,
+        366
+      ],
+      "label_sensitivity": [
+        141917,
+        6177,
+        19681,
+        366
+      ],
+      "published_mask_diagnostic": [
+        14699,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0111",
+      "primary": [
+        172800,
+        79,
+        29426,
+        0
+      ],
+      "label_sensitivity": [
+        158666,
+        79,
+        15686,
+        0
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0112",
+      "primary": [
+        172800,
+        673,
+        30748,
+        41
+      ],
+      "label_sensitivity": [
+        156814,
+        673,
+        15084,
+        41
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0113",
+      "primary": [
+        172800,
+        475,
+        27953,
+        66
+      ],
+      "label_sensitivity": [
+        159486,
+        475,
+        14765,
+        66
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0114",
+      "primary": [
+        166892,
+        2698,
+        11877,
+        79
+      ],
+      "label_sensitivity": [
+        164365,
+        2698,
+        9350,
+        79
+      ],
+      "published_mask_diagnostic": [
+        5908,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0115",
+      "primary": [
+        39458,
+        605,
+        6462,
+        157
+      ],
+      "label_sensitivity": [
+        38318,
+        605,
+        5694,
+        157
+      ],
+      "published_mask_diagnostic": [
+        133342,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "frame": "0116",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0117",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0118",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0119",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0120",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0121",
+      "primary": [
+        109782,
+        645,
+        30738,
+        0
+      ],
+      "label_sensitivity": [
+        96670,
+        645,
+        17970,
+        0
+      ],
+      "published_mask_diagnostic": [
+        63018,
+        0,
+        43,
+        0
+      ]
+    },
+    {
+      "frame": "0122",
+      "primary": [
+        172800,
+        859,
+        40205,
+        99
+      ],
+      "label_sensitivity": [
+        146415,
+        859,
+        14586,
+        99
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0123",
+      "primary": [
+        172800,
+        2297,
+        33223,
+        125
+      ],
+      "label_sensitivity": [
+        157927,
+        2297,
+        18769,
+        125
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0124",
+      "primary": [
+        172800,
+        352,
+        30213,
+        0
+      ],
+      "label_sensitivity": [
+        158466,
+        352,
+        16301,
+        0
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0125",
+      "primary": [
+        172799,
+        2251,
+        26087,
+        24
+      ],
+      "label_sensitivity": [
+        165617,
+        2251,
+        19238,
+        24
+      ],
+      "published_mask_diagnostic": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0126",
+      "primary": [
+        67859,
+        2173,
+        4623,
+        240
+      ],
+      "label_sensitivity": [
+        67859,
+        2173,
+        4623,
+        240
+      ],
+      "published_mask_diagnostic": [
+        104941,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0127",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0128",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0129",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0130",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0131",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0132",
+      "primary": [
+        37677,
+        366,
+        14849,
+        0
+      ],
+      "label_sensitivity": [
+        32982,
+        366,
+        10156,
+        0
+      ],
+      "published_mask_diagnostic": [
+        135123,
+        0,
+        46,
+        0
+      ]
+    },
+    {
+      "frame": "0133",
+      "primary": [
+        169938,
+        849,
+        34635,
+        322
+      ],
+      "label_sensitivity": [
+        152460,
+        849,
+        17362,
+        322
+      ],
+      "published_mask_diagnostic": [
+        2862,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "frame": "0134",
+      "primary": [
+        172800,
+        1984,
+        37607,
+        138
+      ],
+      "label_sensitivity": [
+        157659,
+        1984,
+        22695,
+        138
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0135",
+      "primary": [
+        172800,
+        917,
+        30276,
+        130
+      ],
+      "label_sensitivity": [
+        156978,
+        917,
+        14564,
+        130
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0136",
+      "primary": [
+        172800,
+        1417,
+        31024,
+        82
+      ],
+      "label_sensitivity": [
+        162389,
+        1417,
+        20833,
+        82
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0137",
+      "primary": [
+        139121,
+        6569,
+        20226,
+        0
+      ],
+      "label_sensitivity": [
+        139121,
+        6569,
+        20226,
+        0
+      ],
+      "published_mask_diagnostic": [
+        33679,
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "frame": "0138",
+      "primary": [
+        2207,
+        0,
+        968,
+        0
+      ],
+      "label_sensitivity": [
+        2207,
+        0,
+        968,
+        0
+      ],
+      "published_mask_diagnostic": [
+        170593,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "frame": "0139",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0140",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0141",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0142",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0143",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0144",
+      "primary": [
+        123566,
+        1496,
+        9695,
+        21
+      ],
+      "label_sensitivity": [
+        119362,
+        1496,
+        5562,
+        21
+      ],
+      "published_mask_diagnostic": [
+        49234,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0145",
+      "primary": [
+        172800,
+        1287,
+        22733,
+        217
+      ],
+      "label_sensitivity": [
+        161400,
+        1287,
+        11957,
+        217
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0146",
+      "primary": [
+        172800,
+        2688,
+        25181,
+        500
+      ],
+      "label_sensitivity": [
+        159430,
+        2688,
+        12470,
+        500
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0147",
+      "primary": [
+        172800,
+        846,
+        26868,
+        18
+      ],
+      "label_sensitivity": [
+        160761,
+        846,
+        15011,
+        18
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0148",
+      "primary": [
+        162181,
+        9770,
+        35095,
+        59
+      ],
+      "label_sensitivity": [
+        160413,
+        9770,
+        33327,
+        59
+      ],
+      "published_mask_diagnostic": [
+        10619,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "frame": "0149",
+      "primary": [
+        25890,
+        6291,
+        11183,
+        1
+      ],
+      "label_sensitivity": [
+        25890,
+        6291,
+        11183,
+        1
+      ],
+      "published_mask_diagnostic": [
+        146910,
+        0,
+        74,
+        0
+      ]
+    },
+    {
+      "frame": "0150",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0151",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0152",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0153",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0154",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0155",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0156",
+      "primary": [
+        155212,
+        5622,
+        478,
+        2336
+      ],
+      "label_sensitivity": [
+        155212,
+        5622,
+        478,
+        2336
+      ],
+      "published_mask_diagnostic": [
+        17588,
+        1,
+        0,
+        7
+      ]
+    },
+    {
+      "frame": "0157",
+      "primary": [
+        172800,
+        1656,
+        7445,
+        269
+      ],
+      "label_sensitivity": [
+        169439,
+        1656,
+        4169,
+        269
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0158",
+      "primary": [
+        172800,
+        1106,
+        21780,
+        79
+      ],
+      "label_sensitivity": [
+        163629,
+        1106,
+        12802,
+        79
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0159",
+      "primary": [
+        172800,
+        6774,
+        25654,
+        121
+      ],
+      "label_sensitivity": [
+        165741,
+        6774,
+        18643,
+        121
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0160",
+      "primary": [
+        67436,
+        11791,
+        15099,
+        106
+      ],
+      "label_sensitivity": [
+        67436,
+        11791,
+        15099,
+        106
+      ],
+      "published_mask_diagnostic": [
+        105364,
+        0,
+        148,
+        0
+      ]
+    },
+    {
+      "frame": "0161",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0162",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0163",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0164",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0165",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0166",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0167",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0168",
+      "primary": [
+        143368,
+        3121,
+        150,
+        2905
+      ],
+      "label_sensitivity": [
+        143368,
+        3121,
+        150,
+        2905
+      ],
+      "published_mask_diagnostic": [
+        29432,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0169",
+      "primary": [
+        172800,
+        3848,
+        358,
+        4382
+      ],
+      "label_sensitivity": [
+        172800,
+        3848,
+        358,
+        4382
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0170",
+      "primary": [
+        172800,
+        5771,
+        6309,
+        3627
+      ],
+      "label_sensitivity": [
+        165638,
+        5771,
+        724,
+        3627
+      ],
+      "published_mask_diagnostic": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0171",
+      "primary": [
+        117967,
+        10859,
+        5142,
+        787
+      ],
+      "label_sensitivity": [
+        117967,
+        10859,
+        5142,
+        787
+      ],
+      "published_mask_diagnostic": [
+        54833,
+        3,
+        1,
+        12
+      ]
+    },
+    {
+      "frame": "0172",
+      "primary": [
+        220,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        220,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172580,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0173",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0174",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0175",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0176",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0177",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0178",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0179",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0180",
+      "primary": [
+        27554,
+        0,
+        441,
+        0
+      ],
+      "label_sensitivity": [
+        27554,
+        0,
+        441,
+        0
+      ],
+      "published_mask_diagnostic": [
+        145246,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0181",
+      "primary": [
+        164091,
+        12863,
+        40,
+        12267
+      ],
+      "label_sensitivity": [
+        164091,
+        12863,
+        40,
+        12267
+      ],
+      "published_mask_diagnostic": [
+        8709,
+        14,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0182",
+      "primary": [
+        151158,
+        6863,
+        317,
+        4246
+      ],
+      "label_sensitivity": [
+        151158,
+        6863,
+        317,
+        4246
+      ],
+      "published_mask_diagnostic": [
+        21642,
+        0,
+        0,
+        20
+      ]
+    },
+    {
+      "frame": "0183",
+      "primary": [
+        12133,
+        1050,
+        1780,
+        3
+      ],
+      "label_sensitivity": [
+        12133,
+        1050,
+        1780,
+        3
+      ],
+      "published_mask_diagnostic": [
+        160667,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "frame": "0184",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0185",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0186",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0187",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0188",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0189",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0190",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0191",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0192",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0193",
+      "primary": [
+        49628,
+        0,
+        383,
+        0
+      ],
+      "label_sensitivity": [
+        49628,
+        0,
+        383,
+        0
+      ],
+      "published_mask_diagnostic": [
+        123172,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0194",
+      "primary": [
+        26613,
+        0,
+        512,
+        0
+      ],
+      "label_sensitivity": [
+        26613,
+        0,
+        512,
+        0
+      ],
+      "published_mask_diagnostic": [
+        146187,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0195",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0196",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0197",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0198",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0199",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0200",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0201",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0202",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": "0203",
+      "primary": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "label_sensitivity": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "published_mask_diagnostic": [
+        172800,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

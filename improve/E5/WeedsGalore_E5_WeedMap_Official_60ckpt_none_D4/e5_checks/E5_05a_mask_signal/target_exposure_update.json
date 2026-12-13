@@ -1,0 +1,18 @@
+{
+  "dataset": "WeedMap RedEdge",
+  "visual_evidence_reviewed": {
+    "scene": "003",
+    "frames": [
+      "0058",
+      "0007"
+    ]
+  },
+  "materials": [
+    "RGB",
+    "binary mask",
+    "color GT",
+    "iMap"
+  ],
+  "purpose": "Resolve mask polarity and ground-truth encoding before scoring.",
+  "model_predictions_used_in_this_audit": false
+}

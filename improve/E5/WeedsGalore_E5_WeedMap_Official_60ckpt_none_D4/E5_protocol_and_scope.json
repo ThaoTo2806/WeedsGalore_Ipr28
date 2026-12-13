@@ -1,0 +1,38 @@
+{
+  "experiment": "E5 WeedMap zero-shot",
+  "source_arms": {
+    "E1": "raw_msi",
+    "E2": "raw_light",
+    "E4": "raw_msi_zscore_specaug"
+  },
+  "source_checkpoints": 60,
+  "source_manifest_sha256": {
+    "E1": "71f6489486ebdbaa182efe9d15db2a1023bc615b92462bac20369152fc1a156d",
+    "E2": "7fd1a04e057d5601d0b787ecd0f2e1b63d86473023706518bfc6013d31046f26",
+    "E4": "3ff9925fee24db355c7232ec0a87234dbf8339eb9a6f95ef1bfb0d2781e0a01e"
+  },
+  "selection_sha256": "d5089a3638bf12fc73cf2b00d442629efa6ac8850de4b6d807018b242d859900",
+  "scoring_policy_sha256": "aeabcddd6877486c200c8d39d25e4d7e29a9b501a5026381e89d0d903d54ad16",
+  "tta_reported_separately": [
+    "none",
+    "D4"
+  ],
+  "primary_target": "RedEdge 003 (published test scene)",
+  "supplementary_targets": [
+    "RedEdge 000",
+    "RedEdge 001",
+    "RedEdge 002",
+    "RedEdge 004"
+  ],
+  "camera_scope": "Five-band RedEdge; Sequoia excluded from model inference.",
+  "prior_target_exposure": "WeedMap had been examined in earlier project work. Target images and labels were audited for E5. E5 used frozen source checkpoints.",
+  "aggregation": "Sum frame TP/FP/FN within each checkpoint and scene. Average the four source-fold IoUs per seed, then report the mean and SD over five seeds.",
+  "scoring": {
+    "primary": "mask=0; color GT red is weed, green and black are non-weed.",
+    "label_sensitivity": "mask=0; restrict to iMap codes 0/1/2, weed=2.",
+    "published_mask_diagnostic": "mask=255; all five RedEdge bands are zero here."
+  },
+  "checkpoint_scene_tta_units": 600,
+  "frame_evaluations": 116400,
+  "distinct_rededge_frames": 970
+}

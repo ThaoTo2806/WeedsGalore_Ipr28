@@ -1,0 +1,3085 @@
+{
+  "experiment": "E5",
+  "step": "E5.01",
+  "revision": "4a9488ed735a33a457bbb67b86a3389a789e01c1",
+  "tracked_changes": "",
+  "config_sha256": "bd408701af1ef36f3a4456fe5377de355a74788a3683987c2a1ae41fb09a759d",
+  "experiments_E5": {
+    "kind": "script",
+    "script": "src/scripts/exp28_weedmap.py",
+    "purpose": "WeedMap zero-shot; scene id, 5-band, bit depth, valid mask, 10000-code checks before scoring"
+  },
+  "related_config": {},
+  "source_references": [
+    {
+      "file": "configs/llr_extension_maize2024_protocol.json",
+      "references": [
+        {
+          "line": 13,
+          "text": "\"zero-shot: no fine-tuning, no threshold tuning on this data\""
+        }
+      ]
+    },
+    {
+      "file": "configs/lodo_q2.json",
+      "references": [
+        {
+          "line": 52,
+          "text": "\"E5\": {\"kind\": \"script\", \"script\": \"src/scripts/exp28_weedmap.py\", \"purpose\": \"WeedMap zero-shot; scene id, 5-band, bit depth, valid mask, 10000-code checks before scoring\"},"
+        },
+        {
+          "line": 53,
+          "text": "\"E6\": {\"kind\": \"manual\", \"purpose\": \"domain-shift histograms / t-SNE / few-shot: not implemented yet (needs the E5 data audit first)\"},"
+        }
+      ]
+    },
+    {
+      "file": "doc/05_mcsd.md",
+      "references": [
+        {
+          "line": 37,
+          "text": "## Cell E5.0 — Biến dùng chung"
+        },
+        {
+          "line": 75,
+          "text": "## Cell E5.1 — Train (theo thứ tự ưu tiên)"
+        },
+        {
+          "line": 88,
+          "text": "## Cell E5.2 — Đánh giá validation (mô hình mới + tham chiếu)"
+        },
+        {
+          "line": 103,
+          "text": "## Cell E5.3 — Gate và so sánh"
+        },
+        {
+          "line": 124,
+          "text": "## Cell E5.4 — Profile (600×600, cùng quy ước)"
+        },
+        {
+          "line": 131,
+          "text": "## Cell E5.5 — Kiểm tra bảo toàn khối lượng trên val (sai số hàng của Sinkhorn, MCSD s0)"
+        },
+        {
+          "line": 168,
+          "text": "## Cell E5.6 — Gom và đóng gói"
+        }
+      ]
+    },
+    {
+      "file": "doc/07_mechanism_audit.md",
+      "references": [
+        {
+          "line": 522,
+          "text": "Kiểm tra WeedMap trước; chỉ chọn nếu metadata xác nhận phổ, nhãn và độ phân giải phù hợp. Nếu không, chọn dataset đa phổ khác có thông tin tương đương cho R/G/B/NIR/RE hoặc ghi rõ band mismatch và giới hạn chuyển giao. Chốt dataset trước khi truy cập test labels."
+        }
+      ]
+    },
+    {
+      "file": "doc/08_external_validation.md",
+      "references": [
+        {
+          "line": 3,
+          "text": "> **Status (2026-11-05): NOT READY TO OPEN TEST.** K8.0/K8.0b/K8.0c/K8.1 outputs are saved in `doc/exp123.ipynb`; no WeedMap inference/model predictions or WeedsGalore test evaluation have been run. Official iMap codes are sourced. Across 204 aligned iMaps, code 1 is absent globally, but valid-area "
+        },
+        {
+          "line": 10,
+          "text": "| WeedMap five-band data, labels, metadata, and test identity | Inventory has 204 tiles per band; archive SHA-256 `f3a5…e7f5d`. Official PDF defines iMap codes. Saved audit aligns all 204 iMaps/masks and finds no code 1; counts under both mask values are retained. | **EXPORTED iMAP HAS NO CROP CODE."
+        },
+        {
+          "line": 11,
+          "text": "| Second-dataset experiment type                              | The three existing WeedsGalore-trained checkpoints are evaluated without target training or adaptation                                                                                                   | **DECIDED: external-domain, zero-"
+        },
+        {
+          "line": 19,
+          "text": "Method development and selection belong to the existing WeedsGalore train/validation experiments. Exp08's second dataset is only a frozen transfer check of L0, OccCond-g, and MCSD-g. Based on Exp07 validation, OccCond-g is the primary candidate for the stated small-weed recall/coverage objective; MC"
+        },
+        {
+          "line": 23,
+          "text": "Freeze **OccCond-g as the primary method candidate** because it had the stronger validation evidence for the stated small-weed objective: versus L0, Small-Weed Recall +10.55 [6.39; 14.84] pp and coverage +7.55 [2.97; 12.47] pp, with mIoU +0.88 [0.42; 1.54] pp. Keep **MCSD-g as the constrained-decodi"
+        },
+        {
+          "line": 25,
+          "text": "Chỉ dùng **WeedMap RedEdge-M dataset 003** chính thức như một candidate second-dataset external evaluation. WeedMap bao phủ các cánh đồng sugar-beet ở Switzerland/Germany, khác với maize fields của WeedsGalore. Không thay bằng Sequoia set 005 vì không khớp five-channel input contract. Trang ETHZ ASL"
+        },
+        {
+          "line": 27,
+          "text": "**Official annotation semantics (verified from ETH Zurich Research Collection release document, p. 2):** `GroundTruth_iMap` code `0=Background`, `1=Crop`, `2=Weed`, `10000=Non-class`. Treat `10000` as ignore and exclude it from the confusion matrix; do not infer semantics from the RGB render color. "
+        },
+        {
+          "line": 31,
+          "text": "The saved K8.0c compared one predeclared image per domain (`WeedMap frame0020` and `WeedsGalore 2023-05-25_0109`). WeedsGalore files were 16-bit grayscale PNGs (`uint16`); WeedMap tile PNGs were 8-bit grayscale (`uint8`). Both became float32 through `plt.imread`, but sample distributions differed (N"
+        },
+        {
+          "line": 33,
+          "text": "The class/mask audit is preserved in `doc/exp123.ipynb`; K8.0/K8.0b/K8.0c outputs are under `doc/exp08_results/results/exp08/`. The downloaded `weedmap_003_preflight.json` remains an old `PENDING` snapshot; do not treat it as the reviewed decision artifact. K8.0 now writes a separate inventory. Data"
+        },
+        {
+          "line": 35,
+          "text": "**External-domain claim boundary:** this tests frozen models on WeedMap 003 without adaptation. It supports transfer evidence only for the inspected WeedMap test collection, not generalization to all crops/sites. If radiometric alignment requires fitting statistics on WeedMap, or if set 003 is not a"
+        },
+        {
+          "line": 43,
+          "text": "| Sa et al., “WeedMap: A Large-Scale Semantic Weed Mapping Framework Using Aerial Multispectral Imaging and Deep Neural Network for Precision Farming,” Remote Sensing 10(9), 1423 (2018), [DOI](https://doi.org/10.3390/rs10091423) | Direct application/dataset prior art: multispectral background/crop/w"
+        },
+        {
+          "line": 47,
+          "text": "| Kim, Oh, Ye, “OTSeg: Multi-prompt Sinkhorn Attention for Zero-Shot Semantic Segmentation,” ECCV 2024, [arXiv:2403.14183](https://arxiv.org/abs/2403.14183)                                                                         | Sinkhorn/OT already appears in semantic segmentation                 "
+        },
+        {
+          "line": 53,
+          "text": "Searches actually screened: `\"subpixel mapping\" deep learning remote sensing fractional abundance`; `\"Deep Subpixel Mapping\" semantic information modulated network urban land use`; `\"fractional class occupancy\" segmentation subpixel decoding`; `Sinkhorn semantic segmentation optimal transport decode"
+        },
+        {
+          "line": 55,
+          "text": "## Locked WeedMap protocol"
+        },
+        {
+          "line": 63,
+          "text": "5. Do not compute WeedMap normalization quantiles, class weights, or thresholds from its test images/labels. Use only a fixed documented transform compatible with the source model. If the source and WeedMap radiometry cannot be aligned without target-fitted statistics, stop: the external test is not"
+        },
+        {
+          "line": 68,
+          "text": "- Checkpoints: five fixed seeds (0–4) per method, selected by WeedsGalore validation only. Freeze SHA-256 for all 15 `best_val.pth` files before reading WeedMap predictions."
+        },
+        {
+          "line": 69,
+          "text": "- No WeedMap training/fine-tuning/BN adaptation, pseudo-labeling, calibration, or checkpoint selection."
+        },
+        {
+          "line": 70,
+          "text": "- All three methods use identical WeedMap tiles, channel mapping, radiometric transform, and output dimensions."
+        },
+        {
+          "line": 77,
+          "text": "Before opening WeedsGalore test, freeze a JSON manifest with repository commit, split hash and explicit split IDs/hash, source `run_config.json` hashes, checkpoint SHA-256 values for L0/OccCond-g/MCSD-g seeds 0–4, WeedMap archive/data identity and preflight decision, fixed input transform, class map"
+        },
+        {
+          "line": 79,
+          "text": "The Kaggle test cell below creates a `test_started` marker **before** its first WeedsGalore test evaluation. If a run fails or the kernel is interrupted after the marker is written, do not rerun it as though nothing happened; preserve logs and record the deviation. It evaluates only the locked 15 ch"
+        },
+        {
+          "line": 85,
+          "text": "### Cell K8.0 — WeedMap RedEdge-M 003 inventory (no inference)"
+        },
+        {
+          "line": 98,
+          "text": "WM_CANDIDATES = ['/kaggle/working/weedmap-2018'] + glob.glob("
+        },
+        {
+          "line": 99,
+          "text": "'/kaggle/input/**/weedmap-2018', recursive=True)"
+        },
+        {
+          "line": 101,
+          "text": "assert WM_ROOT, f'WeedMap root not found: {WM_CANDIDATES}'"
+        },
+        {
+          "line": 153,
+          "text": "'source_page': 'https://projects.asl.ethz.ch/datasets/weedmap-2018/',"
+        },
+        {
+          "line": 175,
+          "text": "'source': 'ETH Zurich Research Collection WeedMap release PDF, page 2',"
+        },
+        {
+          "line": 192,
+          "text": "inventory_path = f'{OUT}/weedmap_003_inventory.json'"
+        },
+        {
+          "line": 200,
+          "text": "K8.0 chỉ tạo lại `results/exp08/weedmap_003_inventory.json`; nó không ghi vào `weedmap_003_preflight.json`. Sau review, tạo/cập nhật riêng file preflight từ inventory và gắn evidence/hash cho `dataset_identity`, test-split citation, `verified_class_support`, `verified_mask_validity`, `verified_input"
+        },
+        {
+          "line": 202,
+          "text": "### Cell K8.0b — Read WeedMap annotation documentation/source only (no label pixels)"
+        },
+        {
+          "line": 214,
+          "text": "root_candidates = [pathlib.Path('/kaggle/working/weedmap-2018')]"
+        }
+      ]
+    },
+    {
+      "file": "doc/08_external_validation_WG_ONLY_RUNBOOK.md",
+      "references": [
+        {
+          "line": 5,
+          "text": "Runbook này là đường chạy chính cho session Kaggle mới. Không dùng các cell cũ trộn WeedMap với WeedsGalore."
+        },
+        {
+          "line": 7,
+          "text": "- WeedMap: `NOT_AUTHORIZED`."
+        },
+        {
+          "line": 8,
+          "text": "- Không chạy WeedMap inference hoặc WeedMap evaluator end-to-end."
+        },
+        {
+          "line": 9,
+          "text": "- Giữ nguyên toàn bộ WeedMap audit artifact cũ, không ghi đè."
+        },
+        {
+          "line": 19,
+          "text": "3. Chạy **Cell B: WeedMap amendment**."
+        },
+        {
+          "line": 32,
+          "text": "- WeedMap mask validity: `PENDING`."
+        },
+        {
+          "line": 33,
+          "text": "- WeedMap radiometric compatibility: `PENDING`."
+        },
+        {
+          "line": 34,
+          "text": "- WeedMap evaluator end-to-end: chưa được chấp thuận."
+        },
+        {
+          "line": 128,
+          "text": "## Cell B — WeedMap protocol amendment"
+        },
+        {
+          "line": 130,
+          "text": "Cell này công khai thay đổi protocol. Không ghi đè các audit WeedMap cũ."
+        },
+        {
+          "line": 141,
+          "text": "amendment_path = OUT / 'weedmap_scope_amendment_not_authorized.json'"
+        },
+        {
+          "line": 147,
+          "text": "'weedmap_status': 'NOT_AUTHORIZED',"
+        },
+        {
+          "line": 148,
+          "text": "'scope': 'WeedsGalore-only one-time test; WeedMap excluded from current evaluation',"
+        },
+        {
+          "line": 152,
+          "text": "'WeedMap evaluator end-to-end acceptance is not approved.',"
+        },
+        {
+          "line": 155,
+          "text": "'results/exp08/weedmap_mask_signal_contingency.json',"
+        },
+        {
+          "line": 156,
+          "text": "'results/exp08/weedmap_radiometry_provenance_gap.json',"
+        },
+        {
+          "line": 167,
+          "text": "'authorization': 'WEEDSGALORE_ONLY; WEEDMAP_NOT_AUTHORIZED',"
+        },
+        {
+          "line": 171,
+          "text": "print('WeedMap status: NOT_AUTHORIZED')"
+        },
+        {
+          "line": 172,
+          "text": "print('No test images/labels or WeedMap data opened.')"
+        },
+        {
+          "line": 189,
+          "text": "amendment_path = OUT / 'weedmap_scope_amendment_not_authorized.json'"
+        },
+        {
+          "line": 192,
+          "text": "assert amendment['weedmap_status'] == 'NOT_AUTHORIZED'"
+        },
+        {
+          "line": 287,
+          "text": "'protocol_amendment': {'path': str(amendment_path), 'sha256': sha256_file(amendment_path), 'weedmap_status': 'NOT_AUTHORIZED'},"
+        },
+        {
+          "line": 298,
+          "text": "'weedmap_protocol': {'status': 'NOT_AUTHORIZED', 'excluded_from_current_test': True, 'reason': 'mask validity, radiometric compatibility, and evaluator acceptance unresolved'},"
+        },
+        {
+          "line": 426,
+          "text": "assert manifest['protocol_amendment']['weedmap_status'] == 'NOT_AUTHORIZED'"
+        },
+        {
+          "line": 600,
+          "text": "'weedmap_status': 'NOT_AUTHORIZED',"
+        },
+        {
+          "line": 616,
+          "text": "- WeedMap inference hoặc WeedMap evaluator end-to-end."
+        },
+        {
+          "line": 617,
+          "text": "- Fit normalization/transform từ WeedMap test tiles."
+        },
+        {
+          "line": 619,
+          "text": "- Cell K8.2/K8.3 cũ yêu cầu WeedMap `GO` hoặc evaluator acceptance `PASS`."
+        },
+        {
+          "line": 626,
+          "text": "results/exp08/weedmap_scope_amendment_not_authorized.json"
+        },
+        {
+          "line": 641,
+          "text": "- [ ] Đã viết kết luận Exp08, nêu rõ WeedMap `NOT_AUTHORIZED` và các giới hạn nghiên cứu."
+        }
+      ]
+    },
+    {
+      "file": "doc/PAPER_DRAFT_EXP28.md",
+      "references": [
+        {
+          "line": 10,
+          "text": "Multispectral UAV segmentation of crops and weeds remains challenging at foreground boundaries. A strong single-checkpoint SegFormer with five spectral bands, a raw low-level refinement pathway and dihedral test-time augmentation attained 86.25% mIoU averaged over five development seeds on the explo"
+        },
+        {
+          "line": 14,
+          "text": "- Motivation: precision weed mapping and multispectral sources of vegetation-boundary ambiguity."
+        },
+        {
+          "line": 22,
+          "text": "2. WeedMap (Sa et al., Remote Sensing 2018) and spectral band studies."
+        },
+        {
+          "line": 57,
+          "text": "### 4.2 WeedMap external study"
+        },
+        {
+          "line": 60,
+          "text": "- Explicit custom whole-scene partition 000,001 train; 002 validation; 003 held-out test. This differs from official WeedMap published test; no cross-paper rank claim."
+        },
+        {
+          "line": 61,
+          "text": "- Report (1) unadapted zero-shot WeedsGalore base, (2) WeedMap fine-tuned control, (3) SBCL, (4) CSBRL, (5) random gate, with paired metrics. All use same band order and resizing. Sensor calibration remains a threat to validity."
+        },
+        {
+          "line": 62,
+          "text": "- Do **not** present a WeedMap adaptation result as pure zero-shot transfer."
+        },
+        {
+          "line": 71,
+          "text": "- Provide examples from external WeedMap held-out scene, with identically formatted panels if the experiment succeeds."
+        },
+        {
+          "line": 99,
+          "text": "### 5.3 WeedMap external (PENDING)"
+        },
+        {
+          "line": 101,
+          "text": "INSERT results from `weedmap_val_report.json` and `weedmap_test_report.json` after source download, train and fixed test evaluation. Do not invent values."
+        },
+        {
+          "line": 113,
+          "text": "- WeedMap uses a distinct crop and sensor; fixed dtype scaling is not validated radiometric harmonization."
+        }
+      ]
+    },
+    {
+      "file": "doc/Q2_AUDIT_REVIEW_20261105.md",
+      "references": [
+        {
+          "line": 7,
+          "text": "Reviewed the Kaggle output run `20261105T161337Z`, copied under `doc/q2_audit_20261105T161337Z/results/q2_audit/20261105T161337Z/`. The copied output includes A0–A4 artifacts and the initial `q2_contribution_gate.json`. This review does not authorize or request test access, an Exp08 rerun, WeedMap e"
+        },
+        {
+          "line": 19,
+          "text": "| Test / WeedMap             | Blocked / not authorized                                                                  | Keep unchanged.                                                                                                                                                                  "
+        },
+        {
+          "line": 389,
+          "text": "'WeedMap': 'NOT_AUTHORIZED',"
+        }
+      ]
+    },
+    {
+      "file": "doc/README.md",
+      "references": [
+        {
+          "line": 34,
+          "text": "| 08  | [08_external_validation.md](08_external_validation.md) | WeedMap 003 + test lock | Inventory, class audit, 14 synthetic tests; audit commit fe3daf1 trên Kaggle | K8.2/K8.3: NO-GO cho tới khi mask/radiometry/evaluator được chấp thuận | IN PROGRESS — kiểm toán đã chạy; chưa mở test |"
+        }
+      ]
+    },
+    {
+      "file": "doc/README_EXP28_Q2.md",
+      "references": [
+        {
+          "line": 10,
+          "text": "- Critical: external WeedMap is a different crop/camera. Its custom field split is **not the original published WeedMap leaderboard split**. It is an *external-domain adaptation* study if fine-tuning on WeedMap train, not zero-shot or domain generalization. Report zero-shot pretrained `base` separat"
+        },
+        {
+          "line": 15,
+          "text": "- [WeedMap original multispectral RGB/NIR/RE dataset](https://projects.asl.ethz.ch/datasets/weedmap-2018/)."
+        },
+        {
+          "line": 16,
+          "text": "- [WeedMap channel and label conventions](https://www.research-collection.ethz.ch/server/api/core/bitstreams/3ae97814-1570-4760-95b8-a9a3eac21975/content): `Tiles/RedEdge/<scene>/tile/{R,G,B,NIR,RE}`, indexed GT 0/1/2, ignore 10000."
+        },
+        {
+          "line": 17,
+          "text": "- [WeedMap 2018 paper](https://www.mdpi.com/2072-4292/10/9/1423)."
+        },
+        {
+          "line": 27,
+          "text": "src/scripts/exp28_weedmap.py"
+        },
+        {
+          "line": 80,
+          "text": "## E. Second dataset: WeedMap (RedEdge only; **not** Sequoia)"
+        },
+        {
+          "line": 82,
+          "text": "Download the official WeedMap dataset from ETHZ **yourself** and attach as Kaggle Dataset. Required structure (see official documentation):"
+        },
+        {
+          "line": 85,
+          "text": "WEEDMAP_ROOT/"
+        },
+        {
+          "line": 92,
+          "text": "**IMPORTANT:** `exp28_weedmap.py` uses a **prespecified custom group split** (`000,001` train / `002` val / `003` test) and 256×256 resized tiles. Verify bands and indexed labels during `preflight`. This is not directly comparable to Sa et al.'s reported original test metric, nor a demonstration of "
+        },
+        {
+          "line": 95,
+          "text": "WEEDMAP='/kaggle/input/weedmap-release/2018-weedMap-dataset-release' # CHANGE to actual mounted root"
+        },
+        {
+          "line": 97,
+          "text": "EXT=P/'results/exp28/WEEDMAP_REDEDGE/seed0'"
+        },
+        {
+          "line": 98,
+          "text": "common=[sys.executable,'src/scripts/exp28_weedmap.py',f'--weedmap_root={WEEDMAP}',"
+        },
+        {
+          "line": 110,
+          "text": "**Normalization limitation:** WeedMap uint8/uint16 is scaled using the dtype dynamic range; do not assume this equals WeedsGalore's radiometric calibration. Confirm input histograms/band alignment before making cross-domain claims."
+        },
+        {
+          "line": 115,
+          "text": "- **Matched ablation:** CSBRL versus control, SBCL, random, RGB-only gate and NIR/RE-only gate. Stage-aware branch is not meaningful on WeedMap unless real acquisition stages exist and are validated."
+        },
+        {
+          "line": 117,
+          "text": "- **Independent evidence:** WeedMap scene-held-out score and example figures, without presenting as the official SOTA protocol."
+        }
+      ]
+    },
+    {
+      "file": "doc/README_Q2_CONTRIBUTION_EXPERIMENT_PLAN.md",
+      "references": [
+        {
+          "line": 3,
+          "text": "> **Quy tắc phạm vi:** Giữ nguyên kết quả/artefact Exp00–07 và protocol Exp08 hiện có. `K8.3-WG-only` đã `ABORTED_AFTER_MARKER_BEFORE_COMPLETED_EVALUATION`, `rerun_authorized=false`. Không xóa/đổi marker `test_started.json`, không chạy lại Cell D hay chạy test một lần nữa; bất kỳ release mới nào cần"
+        },
+        {
+          "line": 42,
+          "text": "| E08 | **ABORTED/PARTIAL**                      | WeedMap NOT_AUTHORIZED; WG-only K8.3 marker đã tạo, 0 logs/outputs đánh giá; không có test result của model mới                                             | `results/exp08/test_started.json`, abort audit, closeout, manifest |"
+        },
+        {
+          "line": 77,
+          "text": "- **WeedMap:** unresolved mask polarity, radiometry, evaluator; `NOT_AUTHORIZED`."
+        },
+        {
+          "line": 123,
+          "text": "| Q2-X  | **DEFER**          | **KHÔNG FULL TRAIN**                        | WeedMap NOT_AUTHORIZED; Carrot-Weed RGB metadata feasibility only                                                                                                                                                              "
+        }
+      ]
+    },
+    {
+      "file": "doc/README_Q2_KAGGLE_EVIDENCE_CELLS.md",
+      "references": [
+        {
+          "line": 3,
+          "text": "> Mục tiêu: trong phiên Kaggle ngày cuối, tạo evidence có thể truy vết cho paper từ code và validation artifacts đã có. **Không chạy test, không chạy lại K8.3/Cell D, không đọc hay đổi `results/exp08/test_started.json`, không chạy WeedMap, không train model mới.** K8.3 đã `ABORTED_AFTER_MARKER_BEFOR"
+        },
+        {
+          "line": 25,
+          "text": "3. Kiểm tra dependencies: `torch`, `numpy`, `transformers`, `absl-py`; `matplotlib` chỉ cần cho plot A4. Dùng phần cài package S3 trong setup runbook nếu thiếu, nhưng không cài lại/đổi PyTorch của Kaggle nếu đã hoạt động. Không cần GPU, WeedMap hay raw WeedsGalore dataset cho A0–A4."
+        },
+        {
+          "line": 811,
+          "text": "'WeedMap': 'NOT_AUTHORIZED',"
+        }
+      ]
+    },
+    {
+      "file": "doc/README_Q2_PAPER_UPDATE_GUIDE.md",
+      "references": [
+        {
+          "line": 44,
+          "text": "| [08_external_validation.md](08_external_validation.md) và [08_external_validation_WG_ONLY_RUNBOOK.md](08_external_validation_WG_ONLY_RUNBOOK.md)                                                                          | Preflight WeedMap và khóa protocol test.                                      "
+        },
+        {
+          "line": 84,
+          "text": "| Phương pháp mới tổng quát hóa sang miền khác hoặc là đầu tiên/SOTA | Chưa có bằng chứng: WeedMap bị chặn, K8.3 aborted, full-text novelty review chưa hoàn tất.                                                                                     | Không claim external validation, generalization, fir"
+        }
+      ]
+    },
+    {
+      "file": "doc/REVIEW_REPORT.md",
+      "references": [
+        {
+          "line": 26,
+          "text": "| 08 Dataset thứ hai + khóa test                    | **PARTIAL / ABORTED** — K8.2 WG-only đã khóa; K8.3 attempt mở marker nhưng dừng trước evaluator; WeedMap `NOT_AUTHORIZED` | [08_external_validation_WG_ONLY_RUNBOOK.md](08_external_validation_WG_ONLY_RUNBOOK.md)      |"
+        },
+        {
+          "line": 473,
+          "text": "| Dataset thứ hai (đề xuất WeedMap, RedEdge 5 băng, cùng bộ băng R,G,B,NIR,RE) | Exp08, cần viết loader |"
+        },
+        {
+          "line": 536,
+          "text": "- Song song rà soát novelty có ghi log, ưu tiên fractional class occupancy, sub-pixel mapping, constrained decoding và optimal transport/Sinkhorn. Chuẩn bị Exp08 cho WeedMap hoặc dataset đa phổ tương đương bằng giao thức được định trước; xác nhận số băng, GSD, nhãn, split và định nghĩa small-object "
+        },
+        {
+          "line": 585,
+          "text": "## 10. Exp08 — WeedMap external-domain preflight (05/11/2026)"
+        },
+        {
+          "line": 587,
+          "text": "**Quyết định: NO-GO mở inference/test.** K8.0 inventory, K8.0b archive-text audit, K8.0c encoding inspection và K8.1 compute profiling đã có output trong `doc/exp123.ipynb`; không có WeedMap prediction và không mở WeedsGalore test. Các artifact tải về được lưu tại [doc/exp08_results/results/exp08](e"
+        },
+        {
+          "line": 592,
+          "text": "- Tài liệu phát hành ETH Zurich, trang 2, định nghĩa `GroundTruth_iMap`: `0=Background`, `1=Crop`, `2=Weed`, `10000=Non-class`; `10000` phải bị ignore và không vào confusion matrix. Nguồn: [ETH Zurich WeedMap release PDF](https://www.research-collection.ethz.ch/server/api/core/bitstreams/3ae97814-15"
+        },
+        {
+          "line": 595,
+          "text": "- Một cell K8.0d đã được thêm để lưu class counts toàn index và cả hai mask hypotheses vào `weedmap_003_class_support_integrity.json`; cell chưa chạy trong phiên này."
+        },
+        {
+          "line": 599,
+          "text": "K8.0c đã kiểm tra một ảnh mẫu được định trước mỗi miền: WeedsGalore `2023-05-25_0109` và WeedMap `frame0020`. Đây là quantile mô tả một ảnh, không phải thống kê hiệu chỉnh."
+        },
+        {
+          "line": 601,
+          "text": "| Band | WeedsGalore PNG / median / P99 | WeedMap 003 PNG / median / P99 |"
+        },
+        {
+          "line": 609,
+          "text": "Trong mã WeedsGalore, loader dùng `plt.imread` rồi stack các band; train không có phép chia `/255`, standardize hay normalization thêm. Cả hai loại PNG được `plt.imread` chuyển về float32 trong miền gần `[0,1]`, nhưng điều đó không chứng minh chúng biểu diễn cùng đại lượng vật lý. Crossref abstract "
+        },
+        {
+          "line": 624,
+          "text": "Đã thêm [src/weedmap_evaluation.py](../src/weedmap_evaluation.py) và [tests/test_weedmap_evaluation.py](../tests/test_weedmap_evaluation.py) làm metric core thuần: `10000` luôn ignore, valid mask phải được truyền tường minh, và khi không có GT Crop thì không trả mIoU/Crop IoU ba lớp. Đây **chưa phải"
+        },
+        {
+          "line": 633,
+          "text": "## 10. Exp08 — External-domain preflight cho WeedMap 003 (05/11/2026)"
+        },
+        {
+          "line": 635,
+          "text": "**Quyết định: NO-GO mở test/inference.** Đã chạy K8.0 inventory, K8.0b archive-text audit, K8.0c input-encoding inspection và K8.1 compute profiling. Không chạy WeedMap inference, không mở WeedsGalore test, không chạy K8.2/K8.3. Artifacts đã tải nằm tại [doc/exp08_results/results/exp08](exp08_result"
+        },
+        {
+          "line": 640,
+          "text": "- Tài liệu phát hành ETH Zurich, trang 2, định nghĩa indexed map: `0=Background`, `1=Crop`, `2=Weed`, `10000=Non-class`. Vì vậy map `10000` sang ignore, không dùng màu trong `GroundTruth_color` để suy ra nhãn. Nguồn: [ETH Zurich WeedMap release PDF](https://www.research-collection.ethz.ch/server/api"
+        },
+        {
+          "line": 647,
+          "text": "K8.0c dùng một mẫu cố định, không đọc nhãn và không fit transform: WeedsGalore `2023-05-25_0109` và WeedMap `frame0020`. Cả hai được `plt.imread` chuyển thành `float32`, nhưng WeedsGalore PNG là 16-bit (`I;16`/`uint16`) còn WeedMap tile là 8-bit grayscale (`L`/`uint8`). Bảng median/P99 dưới đây chỉ "
+        },
+        {
+          "line": 649,
+          "text": "| Band | WeedsGalore median / P99 | WeedMap 003 median / P99 |"
+        },
+        {
+          "line": 657,
+          "text": "Source loader WeedsGalore chỉ `plt.imread` rồi stack năm band, không chia `/255`, standardize hay per-band normalize trong loader/train. Bài WeedMap nói các channel trên orthomosaic được aligned/calibrated radiometrically; nguồn truy cập được chưa chỉ rõ phép biến đổi từ reflectance/orthomosaic sang"
+        },
+        {
+          "line": 672,
+          "text": "Added [src/weedmap_evaluation.py](../src/weedmap_evaluation.py) and [tests/test_weedmap_evaluation.py](../tests/test_weedmap_evaluation.py) as a pure metric core: code `10000` is ignored, mask polarity must be supplied explicitly, and three-class metrics are omitted when Crop GT support is zero. Thi"
+        },
+        {
+          "line": 677,
+          "text": "2. Run K8.0d to persist full-index counts under both mask hypotheses as `weedmap_003_class_support_integrity.json`; do not select a model or thresholds from these counts. Use the existing notebook count only as preliminary saved evidence until the artifact is captured."
+        },
+        {
+          "line": 678,
+          "text": "3. Configure a test environment with `numpy` and `pytest`, run only `tests/test_weedmap_evaluation.py`, and extend synthetic coverage for mask polarity, no-Crop metric branch, invalid codes, and confusion aggregation. Then implement a separate WeedMap loader/evaluator with fixed band order and an ex"
+        },
+        {
+          "line": 679,
+          "text": "4. Create `weedmap_evaluator_acceptance.json` only from real passing test logs plus SHA-256 for evaluator, test report, mask-policy evidence, radiometry evidence, and frozen statistical protocol. K8.2 remains fail-closed until these artifacts and all 15 checkpoints/configs are present."
+        },
+        {
+          "line": 693,
+          "text": "| WeedMap scope                | **NOT_AUTHORIZED** | Mask polarity, radiometric compatibility and end-to-end evaluator acceptance unresolved                                       |"
+        },
+        {
+          "line": 711,
+          "text": "results/exp08/weedmap_scope_amendment_not_authorized.json"
+        },
+        {
+          "line": 717,
+          "text": "The WeedMap evidence remains preflight-only. It must not be presented as external-domain model validation."
+        },
+        {
+          "line": 724,
+          "text": "- WeedMap external validation was transparently excluded under a declared amendment."
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_preflight_synthetic_backup/results/exp08/weedmap_003_class_support_integrity.json",
+      "references": [
+        {
+          "line": 3,
+          "text": "\"tile_archive\": \"/kaggle/working/weedmap-2018/Tiles/RedEdge/003.zip\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_preflight_synthetic_backup/results/exp08/weedmap_003_inventory.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"source_page\": \"https://projects.asl.ethz.ch/datasets/weedmap-2018/\","
+        },
+        {
+          "line": 5,
+          "text": "\"dataset_root\": \"/kaggle/working/weedmap-2018\","
+        },
+        {
+          "line": 6,
+          "text": "\"dataset_index_root\": \"/kaggle/working/weedmap-2018/Tiles/RedEdge/003\","
+        },
+        {
+          "line": 10,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0166.png\","
+        },
+        {
+          "line": 11,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0038.png\","
+        },
+        {
+          "line": 12,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0040.png\","
+        },
+        {
+          "line": 13,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0008.png\","
+        },
+        {
+          "line": 14,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0070.png\","
+        },
+        {
+          "line": 15,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0003.png\","
+        },
+        {
+          "line": 16,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0201.png\","
+        },
+        {
+          "line": 17,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0187.png\","
+        },
+        {
+          "line": 18,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0005.png\","
+        },
+        {
+          "line": 19,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0062.png\","
+        },
+        {
+          "line": 20,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0163.png\","
+        },
+        {
+          "line": 21,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0048.png\","
+        },
+        {
+          "line": 22,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0069.png\","
+        },
+        {
+          "line": 23,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0057.png\","
+        },
+        {
+          "line": 24,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0055.png\","
+        },
+        {
+          "line": 25,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0016.png\","
+        },
+        {
+          "line": 26,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0079.png\","
+        },
+        {
+          "line": 27,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0145.png\","
+        },
+        {
+          "line": 28,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0192.png\","
+        },
+        {
+          "line": 29,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0068.png\","
+        },
+        {
+          "line": 30,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0155.png\","
+        },
+        {
+          "line": 31,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0184.png\","
+        },
+        {
+          "line": 32,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0092.png\","
+        },
+        {
+          "line": 33,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0030.png\","
+        },
+        {
+          "line": 34,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0149.png\","
+        },
+        {
+          "line": 35,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0161.png\","
+        },
+        {
+          "line": 36,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0193.png\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_preflight_synthetic_backup/results/exp08/weedmap_synthetic_core_test_report.json",
+      "references": [
+        {
+          "line": 3,
+          "text": "\"authorization\": \"NOT_AUTHORIZED_FOR_WEEDMAP_INFERENCE_OR_K8_2_K8_3\","
+        },
+        {
+          "line": 12,
+          "text": "\"tests/test_weedmap_evaluation.py\""
+        },
+        {
+          "line": 15,
+          "text": "\"source_file\": \"src/weedmap_evaluation.py\","
+        },
+        {
+          "line": 17,
+          "text": "\"test_file\": \"tests/test_weedmap_evaluation.py\","
+        },
+        {
+          "line": 19,
+          "text": "\"log_file\": \"results/exp08/logs/weedmap_synthetic_core_tests.log\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/checkpoint_provenance_verified.json",
+      "references": [
+        {
+          "line": 129,
+          "text": "\"WeedMap mask validity\","
+        },
+        {
+          "line": 130,
+          "text": "\"WeedMap radiometry\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/checkpoint_source_presence_audit.json",
+      "references": [
+        {
+          "line": 156,
+          "text": "\"src\\\\weedmap_evaluation.py\": {"
+        },
+        {
+          "line": 161,
+          "text": "\"tests\\\\test_weedmap_evaluation.py\": {"
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/checkpoint_structure_audit.json",
+      "references": [
+        {
+          "line": 1226,
+          "text": "\"WeedMap mask provenance\","
+        },
+        {
+          "line": 1227,
+          "text": "\"WeedMap radiometric compatibility\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/k8_3_wg_only_closeout.json",
+      "references": [
+        {
+          "line": 13,
+          "text": "\"weedmap_status\": \"NOT_AUTHORIZED\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/test_lock_manifest.json",
+      "references": [
+        {
+          "line": 18,
+          "text": "\"path\": \"/kaggle/working/WeedsGalore_Ipr28/results/exp08/weedmap_scope_amendment_not_authorized.json\","
+        },
+        {
+          "line": 20,
+          "text": "\"weedmap_status\": \"NOT_AUTHORIZED\""
+        },
+        {
+          "line": 219,
+          "text": "\"weedmap_protocol\": {"
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/weedmap_003_inventory.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"source_page\": \"https://projects.asl.ethz.ch/datasets/weedmap-2018/\","
+        },
+        {
+          "line": 5,
+          "text": "\"dataset_root\": \"/kaggle/working/weedmap-2018\","
+        },
+        {
+          "line": 6,
+          "text": "\"dataset_index_root\": \"/kaggle/working/weedmap-2018/Tiles/RedEdge/003\","
+        },
+        {
+          "line": 10,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0045.png\","
+        },
+        {
+          "line": 11,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0164.png\","
+        },
+        {
+          "line": 12,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0073.png\","
+        },
+        {
+          "line": 13,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0034.png\","
+        },
+        {
+          "line": 14,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0166.png\","
+        },
+        {
+          "line": 15,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0163.png\","
+        },
+        {
+          "line": 16,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0126.png\","
+        },
+        {
+          "line": 17,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0023.png\","
+        },
+        {
+          "line": 18,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0048.png\","
+        },
+        {
+          "line": 19,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0042.png\","
+        },
+        {
+          "line": 20,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0123.png\","
+        },
+        {
+          "line": 21,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0091.png\","
+        },
+        {
+          "line": 22,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0061.png\","
+        },
+        {
+          "line": 23,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0055.png\","
+        },
+        {
+          "line": 24,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0178.png\","
+        },
+        {
+          "line": 25,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0161.png\","
+        },
+        {
+          "line": 26,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0104.png\","
+        },
+        {
+          "line": 27,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0068.png\","
+        },
+        {
+          "line": 28,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0134.png\","
+        },
+        {
+          "line": 29,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0081.png\","
+        },
+        {
+          "line": 30,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0155.png\","
+        },
+        {
+          "line": 31,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0100.png\","
+        },
+        {
+          "line": 32,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0175.png\","
+        },
+        {
+          "line": 33,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0085.png\","
+        },
+        {
+          "line": 34,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0014.png\","
+        },
+        {
+          "line": 35,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0054.png\","
+        },
+        {
+          "line": 36,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003/003/tile/R/frame0058.png\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/weedmap_003_preflight.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"source_page\": \"https://projects.asl.ethz.ch/datasets/weedmap-2018/\","
+        },
+        {
+          "line": 4,
+          "text": "\"dataset_root\": \"/kaggle/working/weedmap-2018\","
+        },
+        {
+          "line": 8,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/003.zip\","
+        },
+        {
+          "line": 9,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0036_GroundTruth_color.png\","
+        },
+        {
+          "line": 10,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0032_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 11,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0030.png\","
+        },
+        {
+          "line": 12,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0034.png\","
+        },
+        {
+          "line": 13,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0035_GroundTruth_color.png\","
+        },
+        {
+          "line": 14,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0032_GroundTruth_color.png\","
+        },
+        {
+          "line": 15,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0038.png\","
+        },
+        {
+          "line": 16,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0038_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 17,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0033.png\","
+        },
+        {
+          "line": 18,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0030_GroundTruth_color.png\","
+        },
+        {
+          "line": 19,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0037.png\","
+        },
+        {
+          "line": 20,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0003_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 21,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0038_GroundTruth_color.png\","
+        },
+        {
+          "line": 22,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0037_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 23,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0035_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 24,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0031_GroundTruth_color.png\","
+        },
+        {
+          "line": 25,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0036_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 26,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0039_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 27,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0039.png\","
+        },
+        {
+          "line": 28,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0033_GroundTruth_color.png\","
+        },
+        {
+          "line": 29,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0034_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 30,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0030_GroundTruth_iMap.png\","
+        },
+        {
+          "line": 31,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0039_GroundTruth_color.png\","
+        },
+        {
+          "line": 32,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0035.png\","
+        },
+        {
+          "line": 33,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0031.png\","
+        },
+        {
+          "line": 34,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0003_GroundTruth_color.png\","
+        },
+        {
+          "line": 35,
+          "text": "\"/kaggle/working/weedmap-2018/Tiles/RedEdge/000/groundtruth/000_frame0032.png\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/weedmap_mask_signal_contingency.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/weedmap_radiometry_provenance_gap.json",
+      "references": [
+        {
+          "line": 13,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\R\\\\frame0000.png\""
+        },
+        {
+          "line": 24,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\G\\\\frame0000.png\""
+        },
+        {
+          "line": 35,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\B\\\\frame0000.png\""
+        },
+        {
+          "line": 46,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\NIR\\\\frame0000.png\""
+        },
+        {
+          "line": 57,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\RE\\\\frame0000.png\""
+        },
+        {
+          "line": 68,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\R\\\\frame0020.png\""
+        },
+        {
+          "line": 79,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\G\\\\frame0020.png\""
+        },
+        {
+          "line": 90,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\B\\\\frame0020.png\""
+        },
+        {
+          "line": 101,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\NIR\\\\frame0020.png\""
+        },
+        {
+          "line": 112,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\RE\\\\frame0020.png\""
+        },
+        {
+          "line": 123,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\R\\\\frame0033.png\""
+        },
+        {
+          "line": 134,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\G\\\\frame0033.png\""
+        },
+        {
+          "line": 145,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\B\\\\frame0033.png\""
+        },
+        {
+          "line": 156,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\NIR\\\\frame0033.png\""
+        },
+        {
+          "line": 167,
+          "text": "\"file\": \"D:\\\\HOCTAP\\\\abc\\\\WeedsGalore_baseline\\\\WeedsGalore_Ipr28\\\\weedmap_tiles_full\\\\Tiles\\\\RedEdge\\\\003\\\\003\\\\tile\\\\RE\\\\frame0033.png\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp08_results/results/exp08/weedmap_scope_amendment_not_authorized.json",
+      "references": [
+        {
+          "line": 4,
+          "text": "\"weedmap_status\": \"NOT_AUTHORIZED\","
+        },
+        {
+          "line": 5,
+          "text": "\"scope\": \"WeedsGalore-only one-time test; WeedMap excluded from current evaluation\","
+        },
+        {
+          "line": 9,
+          "text": "\"WeedMap evaluator end-to-end acceptance is not approved.\""
+        },
+        {
+          "line": 12,
+          "text": "\"results/exp08/weedmap_mask_signal_contingency.json\","
+        },
+        {
+          "line": 13,
+          "text": "\"results/exp08/weedmap_radiometry_provenance_gap.json\","
+        },
+        {
+          "line": 34,
+          "text": "\"authorization\": \"WEEDSGALORE_ONLY; WEEDMAP_NOT_AUTHORIZED\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/PAPER_EVIDENCE/PAPER_RESULTS_DRAFT.md",
+      "references": [
+        {
+          "line": 4,
+          "text": "**External dataset:** WeedMap RedEdge evaluation must be run separately."
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_COLOR_GT_AUDIT/color_index_audit.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_MASK_AUDIT/mask_class_audit.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE/seed0/control/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE/seed0/control/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/FINAL_EXTERNAL_TEST_REPORT/test_final_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 291,
+          "text": "\"Custom WeedMap scene split, not official SOTA protocol.\","
+        },
+        {
+          "line": 292,
+          "text": "\"Source-pretrained domain adaptation, not zero-shot.\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/FROZEN_PROTOCOL_BEFORE_TEST.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"experiment\": \"EXP28 WEEDMAP REDEDGE FIXED V1\","
+        },
+        {
+          "line": 60,
+          "text": "\"protocol_note\": \"Custom scene split, source-pretrained domain adaptation. All trained arms evaluated without test-based selection. Not official WeedMap SOTA.\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/THREE_SEED_SUMMARY/weedmap_paired_bootstrap_val.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 131,
+          "text": "\"Custom scene split and dataset-specific label decoding; not official WeedMap benchmark protocol.\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/THREE_SEED_SUMMARY/weedmap_three_seed_summary.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 266,
+          "text": "\"note\": \"Exploratory validation evidence. Do not claim official WeedMap SOTA or statistical significance from 3 seeds.\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/control/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/control/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/csbrl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/csbrl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/experiment_manifest.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"experiment\": \"Exp28 WeedMap RedEdge Fixed V1\","
+        },
+        {
+          "line": 5,
+          "text": "\"dataset_root\": \"/kaggle/working/weedmap_exp28_ready\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/random/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/random/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/sbcl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/sbcl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/weedmap_test_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/weedmap_test_started.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/weedmap_val_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed0/weedmap_val_started.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/control/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/control/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/csbrl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/csbrl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/experiment_manifest.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"experiment\": \"Exp28 WeedMap RedEdge Fixed V1\","
+        },
+        {
+          "line": 5,
+          "text": "\"dataset_root\": \"/kaggle/working/weedmap_exp28_ready\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/random/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/random/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/sbcl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/sbcl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/weedmap_test_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/weedmap_test_started.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/weedmap_val_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed1/weedmap_val_started.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/control/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/control/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/csbrl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/csbrl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/experiment_manifest.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"experiment\": \"Exp28 WeedMap RedEdge Fixed V1\","
+        },
+        {
+          "line": 5,
+          "text": "\"dataset_root\": \"/kaggle/working/weedmap_exp28_ready\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/random/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/random/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/sbcl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/sbcl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/weedmap_test_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/weedmap_test_started.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/weedmap_val_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_FIXED_V1/seed2/weedmap_val_started.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/control/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/control/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/csbrl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/csbrl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/random/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/random/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/sbcl/config.json",
+      "references": [
+        {
+          "line": 20,
+          "text": "\"domain\": \"WeedMap RedEdge, custom scene split, domain adaptation\""
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/sbcl/history.json",
+      "references": []
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/weedmap_val_report.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/exp28/WEEDMAP_REDEDGE_SMOKE_1EPOCH/seed0/weedmap_val_started.json",
+      "references": []
+    },
+    {
+      "file": "doc/q2_audit_20261105T161337Z/results/q2_audit/20261105T161337Z/q2_contribution_gate.json",
+      "references": [
+        {
+          "line": 16,
+          "text": "\"WeedMap\": \"NOT_AUTHORIZED\","
+        }
+      ]
+    },
+    {
+      "file": "doc/q2_audit_20261105T161337Z_reviewed/doc/q2_audit_20261105T161337Z/results/q2_audit/20261105T161337Z/q2_contribution_gate.json",
+      "references": [
+        {
+          "line": 16,
+          "text": "\"WeedMap\": \"NOT_AUTHORIZED\","
+        }
+      ]
+    },
+    {
+      "file": "doc/q2_audit_20261105T161337Z_reviewed/doc/q2_audit_20261105T161337Z/results/q2_audit/20261105T161337Z/q2_contribution_gate_reviewed.json",
+      "references": [
+        {
+          "line": 18,
+          "text": "\"WeedMap\": \"NOT_AUTHORIZED\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/LLR_PAPER_EVIDENCE/ARCHIVE_MANIFEST.json",
+      "references": [
+        {
+          "line": 7505,
+          "text": "\"path\": \"source/src/scripts/exp28_weedmap.py\","
+        },
+        {
+          "line": 7590,
+          "text": "\"path\": \"source/src/weedmap_evaluation.py\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/README_LLR_CELL01_34.md",
+      "references": [
+        {
+          "line": 123,
+          "text": "Mục tiêu: đánh giá zero-shot ngoài miền, không fine-tune, không chọn checkpoint/hyperparameter dựa trên test mới. Dùng 20 checkpoint hiện tại; có thể thêm 5 DeepLabV3+ đã hoàn tất nếu freeze trước inference. Không bắt buộc chạy lại tập này sau khi RGB-only hoàn tất; nếu muốn so sánh cả RGB-only thì "
+        },
+        {
+          "line": 133,
+          "text": "| `src/scripts/evaluate_maize2024.py` | Tạo mới: strict load, zero-shot, pooled metrics, per-region records |"
+        },
+        {
+          "line": 186,
+          "text": "| 27 | Zero-shot inference 20 checkpoint (thêm DeepLab nếu đăng ký trước) | 10–20 phút có điều kiện |"
+        },
+        {
+          "line": 208,
+          "text": "Cập nhật `FJCAI2027_WeedsGalore.docx` trên bản sao: Abstract, contribution, Related Work, method, Fig1, protocol, tables, BF1, size analysis, Fig2, efficiency, conclusion và references. Tách published benchmark khỏi own retrained baseline. Giữ giới hạn exploratory của test cũ dù external thành công;"
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/ARCHIVE_MANIFEST.json",
+      "references": [
+        {
+          "line": 118,
+          "text": "\"earlier_audit/groundtruth_reconciliation/src__weedmap_evaluation.py\": {"
+        },
+        {
+          "line": 126,
+          "text": "\"earlier_audit/groundtruth_reconciliation/weedmap_protocol_DRAFT.json\": {"
+        },
+        {
+          "line": 138,
+          "text": "\"earlier_audit/nested_archive_audit/exp28_weedmap.py\": {"
+        },
+        {
+          "line": 150,
+          "text": "\"earlier_audit/nested_archive_audit/test_weedmap_evaluation.py\": {"
+        },
+        {
+          "line": 158,
+          "text": "\"earlier_audit/nested_archive_audit/weedmap_evaluation.py\": {"
+        },
+        {
+          "line": 202,
+          "text": "\"final_statistics/paper_weedmap_all_methods.csv\": {"
+        },
+        {
+          "line": 206,
+          "text": "\"final_statistics/paper_weedmap_bootstrap_ci.csv\": {"
+        },
+        {
+          "line": 210,
+          "text": "\"final_statistics/paper_weedmap_d4.csv\": {"
+        },
+        {
+          "line": 214,
+          "text": "\"final_statistics/paper_weedmap_discussion_draft.txt\": {"
+        },
+        {
+          "line": 218,
+          "text": "\"final_statistics/paper_weedmap_none.csv\": {"
+        },
+        {
+          "line": 222,
+          "text": "\"final_statistics/weedmap_all250_per_scene_percent.csv\": {"
+        },
+        {
+          "line": 226,
+          "text": "\"final_statistics/weedmap_all50_per_seed_percent.csv\": {"
+        },
+        {
+          "line": 230,
+          "text": "\"final_statistics/weedmap_bootstrap_replicates.npz\": {"
+        },
+        {
+          "line": 234,
+          "text": "\"final_statistics/weedmap_final_mean_sd_numeric.csv\": {"
+        },
+        {
+          "line": 238,
+          "text": "\"final_statistics/weedmap_leave_one_scene_out.csv\": {"
+        },
+        {
+          "line": 242,
+          "text": "\"final_statistics/weedmap_miou.pdf\": {"
+        },
+        {
+          "line": 246,
+          "text": "\"final_statistics/weedmap_miou.png\": {"
+        },
+        {
+          "line": 250,
+          "text": "\"final_statistics/weedmap_paired_bootstrap_96.csv\": {"
+        },
+        {
+          "line": 254,
+          "text": "\"final_statistics/weedmap_paired_delta_per_seed.csv\": {"
+        },
+        {
+          "line": 258,
+          "text": "\"final_statistics/weedmap_paired_delta_summary.csv\": {"
+        },
+        {
+          "line": 262,
+          "text": "\"final_statistics/weedmap_protocol_and_limitations.json\": {"
+        },
+        {
+          "line": 266,
+          "text": "\"final_statistics/weedmap_scene_mean_sd.csv\": {"
+        },
+        {
+          "line": 270,
+          "text": "\"final_statistics/weedmap_scene_paired_deltas.csv\": {"
+        },
+        {
+          "line": 274,
+          "text": "\"final_statistics/weedmap_weed_iou.pdf\": {"
+        },
+        {
+          "line": 278,
+          "text": "\"final_statistics/weedmap_weed_iou.png\": {"
+        },
+        {
+          "line": 282,
+          "text": "\"final_statistics/weedmap_weed_recall.pdf\": {"
+        },
+        {
+          "line": 286,
+          "text": "\"final_statistics/weedmap_weed_recall.png\": {"
+        },
+        {
+          "line": 366,
+          "text": "\"frozen_protocol/weedmap_frozen_loader.py\": {"
+        },
+        {
+          "line": 370,
+          "text": "\"full_zero_shot_inference/EVIDENCE_MANIFEST.json\": {"
+        },
+        {
+          "line": 374,
+          "text": "\"full_zero_shot_inference/all250_scene_metrics.json\": {"
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/PACKAGE_CONTENTS.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"package_type\": \"WeedMap final evidence\","
+        },
+        {
+          "line": 32,
+          "text": "\"groundtruth_reconciliation/src__weedmap_evaluation.py\","
+        },
+        {
+          "line": 34,
+          "text": "\"groundtruth_reconciliation/weedmap_protocol_DRAFT.json\","
+        },
+        {
+          "line": 37,
+          "text": "\"nested_archive_audit/exp28_weedmap.py\","
+        },
+        {
+          "line": 40,
+          "text": "\"nested_archive_audit/test_weedmap_evaluation.py\","
+        },
+        {
+          "line": 42,
+          "text": "\"nested_archive_audit/weedmap_evaluation.py\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/band_decode_errors.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/cell36a_summary.json",
+      "references": [
+        {
+          "line": 3,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 4,
+          "text": "\"archive\": \"/kaggle/working/maize2024_download/weedmap_tiles_full.zip\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/checkpoint_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/documentation_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/frame_audit.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/cell36c_fix_report.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/cell36c_report.json",
+      "references": [
+        {
+          "line": 19,
+          "text": "\"text_path\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/groundtruth_reconciliation/eth_readme.txt\""
+        },
+        {
+          "line": 23,
+          "text": "\"url\": \"https://projects.asl.ethz.ch/datasets/weedmap-2018/\","
+        },
+        {
+          "line": 26,
+          "text": "\"final_url\": \"https://projects.asl.ethz.ch/datasets/weedmap-2018/\","
+        },
+        {
+          "line": 30,
+          "text": "\"text_path\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/groundtruth_reconciliation/eth_dataset.txt\""
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/cell36c_resumed_source.py",
+      "references": [
+        {
+          "line": 398,
+          "text": "f\"WeedMap RedEdge — Scene {scene}\","
+        },
+        {
+          "line": 443,
+          "text": "\"weedmap_evaluation\" in rel"
+        },
+        {
+          "line": 510,
+          "text": "\"protocol_version\": \"weedmap_zero_shot_v1_draft\","
+        },
+        {
+          "line": 514,
+          "text": "\"target_dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 517,
+          "text": "\"exploratory_zero_shot_cross_dataset\""
+        },
+        {
+          "line": 602,
+          "text": "OUT / \"weedmap_protocol_DRAFT.json\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/color_conversion_validation.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/documentation_retrieval.json",
+      "references": [
+        {
+          "line": 10,
+          "text": "\"text_path\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/groundtruth_reconciliation/eth_readme.txt\""
+        },
+        {
+          "line": 14,
+          "text": "\"url\": \"https://projects.asl.ethz.ch/datasets/weedmap-2018/\","
+        },
+        {
+          "line": 17,
+          "text": "\"final_url\": \"https://projects.asl.ethz.ch/datasets/weedmap-2018/\","
+        },
+        {
+          "line": 21,
+          "text": "\"text_path\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/groundtruth_reconciliation/eth_dataset.txt\""
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/frame_reconciliation.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/mask_polarity_evidence.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/png_color_mode_audit.json",
+      "references": [
+        {
+          "line": 17,
+          "text": "\"path\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/pixel_audit/canonical_data/000/groundtruth/000_frame0000_GroundTruth_color.png\","
+        },
+        {
+          "line": 26,
+          "text": "\"path\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/pixel_audit/canonical_data/000/groundtruth/000_frame0008_GroundTruth_color.png\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/scene_reconciliation.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/source_preprocessing_inventory.json",
+      "references": [
+        {
+          "line": 19,
+          "text": "\"path\": \"src/weedmap_evaluation.py\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/src__datasets__weedsgalore__weedsgalore.py",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/src__nets__segformer.py",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/src__scripts__llr_extension_eval.py",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/src__scripts__llr_extension_eval_new.py",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/src__weedmap_evaluation.py",
+      "references": [
+        {
+          "line": 1,
+          "text": "\"\"\"Fail-closed WeedMap RedEdge-M evaluation primitives (no model inference)."
+        },
+        {
+          "line": 96,
+          "text": "raise ValueError(f'Unexpected WeedMap iMap codes: {np.unique(index_map).tolist()}')"
+        },
+        {
+          "line": 120,
+          "text": "raise ValueError(f'Unexpected WeedMap iMap codes: {np.unique(labels[~known_codes]).tolist()}')"
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/visual_selection.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/groundtruth_reconciliation/weedmap_protocol_DRAFT.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"protocol_version\": \"weedmap_zero_shot_v1_draft\","
+        },
+        {
+          "line": 5,
+          "text": "\"target_dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 6,
+          "text": "\"evaluation_type\": \"exploratory_zero_shot_cross_dataset\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/nested_archive_audit/cell36a_fix_report.json",
+      "references": [
+        {
+          "line": 3,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/nested_archive_audit/exp28_weedmap.py",
+      "references": [
+        {
+          "line": 1,
+          "text": "\"\"\"WeedMap RedEdge (5 bands) independent-scene external protocol."
+        },
+        {
+          "line": 5,
+          "text": "ADAPTATION (retrained on WeedMap 000/001); it is not zero-shot transfer."
+        },
+        {
+          "line": 8,
+          "text": "claim it reproduces WeedMap's official published split or published SOTA."
+        },
+        {
+          "line": 53,
+          "text": "class WeedMapRedEdge(Dataset):"
+        },
+        {
+          "line": 61,
+          "text": "if not base.is_dir():raise FileNotFoundError(f'WeedMap missing RedEdge scene: {base}')"
+        },
+        {
+          "line": 131,
+          "text": "p.add_argument('--weedmap_root',required=True,help='Directory containing Tiles/RedEdge/...')"
+        },
+        {
+          "line": 149,
+          "text": "return WeedMapRedEdge(a.weedmap_root,SCENE_SPLITS[split],resize=(a.resize,a.resize),augment=augment,"
+        },
+        {
+          "line": 197,
+          "text": "print(f'WEEDMAP {a.arm} epoch {epoch+1}/{a.epochs}: loss={history[-1][\"train_loss\"]:.5f}',flush=True)"
+        },
+        {
+          "line": 201,
+          "text": "'max_train':a.max_train,'domain':'WeedMap RedEdge, custom scene split, domain adaptation'},indent=2))"
+        },
+        {
+          "line": 203,
+          "text": "print('WEEDMAP FIT PASS',saved)"
+        },
+        {
+          "line": 216,
+          "text": "out=Path(a.out_dir);target=out/f'weedmap_{split}_report.json'"
+        },
+        {
+          "line": 219,
+          "text": "if split=='test' and not (out/'weedmap_val_report.json').exists():"
+        },
+        {
+          "line": 234,
+          "text": "marker=out/f'weedmap_{split}_started.json'"
+        },
+        {
+          "line": 244,
+          "text": "if (i+1)%20==0 or i+1==len(ds):print(f'WEEDMAP {split.upper()} {i+1}/{len(ds)}',flush=True)"
+        },
+        {
+          "line": 245,
+          "text": "result={'dataset':'WeedMap RedEdge','split':split,'custom_scenes':SCENE_SPLITS[split],"
+        },
+        {
+          "line": 250,
+          "text": "with (out/f'perimg_weedmap_{split}_{k}.csv').open('w',newline='') as f:"
+        },
+        {
+          "line": 254,
+          "text": "print(json.dumps(result,indent=2));print('WEEDMAP EVAL PASS')"
+        },
+        {
+          "line": 265,
+          "text": "print('WEEDMAP PREFLIGHT PASS: validate channel order, scene separation and radiometry before fitting')"
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/nested_archive_audit/nested_archive_reports.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/nested_archive_audit/test_weedmap_evaluation.py",
+      "references": [
+        {
+          "line": 9,
+          "text": "from weedmap_evaluation import (IGNORE_TARGET, confusion_matrix, metrics_from_confusion,"
+        },
+        {
+          "line": 71,
+          "text": "with pytest.raises(ValueError, match='Unexpected WeedMap iMap codes'):"
+        },
+        {
+          "line": 93,
+          "text": "from weedmap_evaluation import (BANDS, discover_frames, load_tile,"
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/nested_archive_audit/unknown_paths.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/nested_archive_audit/weedmap_evaluation.py",
+      "references": [
+        {
+          "line": 1,
+          "text": "\"\"\"Fail-closed WeedMap RedEdge-M evaluation primitives (no model inference)."
+        },
+        {
+          "line": 96,
+          "text": "raise ValueError(f'Unexpected WeedMap iMap codes: {np.unique(index_map).tolist()}')"
+        },
+        {
+          "line": 120,
+          "text": "raise ValueError(f'Unexpected WeedMap iMap codes: {np.unique(labels[~known_codes]).tolist()}')"
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/pixel_audit/canonical_data_sha256.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/pixel_audit/cell36b_report.json",
+      "references": [
+        {
+          "line": 3,
+          "text": "\"dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 4,
+          "text": "\"canonical_data\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/pixel_audit/canonical_data\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/pixel_audit/frame_pixel_statistics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/pixel_audit/pixel_errors.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/pixel_audit/scene_pixel_statistics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/pixel_audit/verified_checkpoints.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/scene_audit.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/source_candidates.json",
+      "references": [
+        {
+          "line": 4,
+          "text": "\"/kaggle/working/WeedsGalore_Ipr28/src/scripts/exp28_weedmap.py\","
+        },
+        {
+          "line": 5,
+          "text": "\"/kaggle/working/WeedsGalore_Ipr28/src/weedmap_evaluation.py\","
+        },
+        {
+          "line": 7,
+          "text": "\"/kaggle/working/WeedsGalore_Ipr28/tests/test_weedmap_evaluation.py\""
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/earlier_audit/unclassified_images.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/final_statistics/cell38_final_report.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/final_statistics/weedmap_protocol_and_limitations.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"evaluation_type\": \"exploratory zero-shot cross-dataset evaluation\","
+        },
+        {
+          "line": 4,
+          "text": "\"target_dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/EVIDENCE_MANIFEST.json",
+      "references": [
+        {
+          "line": 74,
+          "text": "\"weedmap_frozen_loader.py\": {"
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/FROZEN_PROTOCOL.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"protocol_version\": \"weedmap_zero_shot_v1\","
+        },
+        {
+          "line": 6,
+          "text": "\"target_dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 9,
+          "text": "\"evaluation_type\": \"exploratory_zero_shot_cross_dataset\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/all_frames_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/cell36d_fix_report.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/cell36d_report.json",
+      "references": [
+        {
+          "line": 25,
+          "text": "\"protocol_path\": \"/kaggle/working/weedmap_audit_20261204_130241_506203/frozen_protocol/FROZEN_PROTOCOL.json\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/cell36d_resumed_source.py",
+      "references": [
+        {
+          "line": 279,
+          "text": "# for every possible release of WeedMap."
+        },
+        {
+          "line": 415,
+          "text": "loader_path = OUT / \"weedmap_frozen_loader.py\""
+        },
+        {
+          "line": 423,
+          "text": "\"weedmap_frozen_loader\","
+        },
+        {
+          "line": 992,
+          "text": "\"protocol_version\": \"weedmap_zero_shot_v1\","
+        },
+        {
+          "line": 1001,
+          "text": "\"target_dataset\": \"WeedMap RedEdge\","
+        },
+        {
+          "line": 1007,
+          "text": "\"exploratory_zero_shot_cross_dataset\""
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/checkpoint_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/config_schema_audit.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/config_schema_errors.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/d4_geometry_validation.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/effective_frames_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/empty_frames_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/metric_validation.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/scene_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/source_path_resolution.json",
+      "references": [
+        {
+          "line": 15,
+          "text": "\"path\": \"/kaggle/working/WeedsGalore_Ipr28/src/weedmap_evaluation.py\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/source_provenance.json",
+      "references": [
+        {
+          "line": 18,
+          "text": "\"path\": \"/kaggle/working/WeedsGalore_Ipr28/src/weedmap_evaluation.py\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/frozen_protocol/weedmap_frozen_loader.py",
+      "references": [
+        {
+          "line": 166,
+          "text": "# for every possible release of WeedMap."
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/EVIDENCE_MANIFEST.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/all250_scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/all25_run_inventory.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/all50_global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/cell37b_report.json",
+      "references": [
+        {
+          "line": 3,
+          "text": "\"status\": \"FULL_ZERO_SHOT_PASS\","
+        },
+        {
+          "line": 5,
+          "text": "\"evaluation_type\": \"exploratory_zero_shot_cross_dataset\","
+        },
+        {
+          "line": 7,
+          "text": "\"target_dataset\": \"WeedMap RedEdge\","
+        }
+      ]
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/current_schedule.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed0/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed0/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed0/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed1/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed1/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed1/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed2/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed2/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed2/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed3/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed3/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed3/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed4/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed4/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_ENCODER_H2/seed4/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed0/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed0/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed0/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed1/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed1/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed1/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed2/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed2/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed2/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed3/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed3/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed3/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed4/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed4/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_F1_LLR/seed4/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed0/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed0/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed0/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed1/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed1/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed1/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed2/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed2/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed2/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed3/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed3/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed3/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed4/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed4/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_NO_LLR/seed4/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed0/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed0/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed0/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed1/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed1/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed1/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed2/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed2/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed2/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed3/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed3/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed3/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed4/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed4/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_LLR/seed4/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed0/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed0/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed0/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed1/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed1/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed1/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed2/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed2/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed2/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed3/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed3/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed3/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed4/DONE.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed4/global_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/runs/B2_RAW_RGB/seed4/scene_metrics.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/full_zero_shot_inference/worker_errors.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/gpu_smoke_test/EVIDENCE_MANIFEST.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/gpu_smoke_test/cell37a_report.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/gpu_smoke_test/smoke_all25.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043/gpu_smoke_test/smoke_progress.json",
+      "references": []
+    },
+    {
+      "file": "doc/result_rv/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043_BACKUP_REPORT.json",
+      "references": [
+        {
+          "line": 2,
+          "text": "\"status\": \"WEEDMAP_FINAL_EVIDENCE_PASS\","
+        },
+        {
+          "line": 3,
+          "text": "\"zip_path\": \"/kaggle/working/WEEDMAP_FINAL_EVIDENCE_20261204_141604_850043.zip\","
+        }
+      ]
+    },
+    {
+      "file": "paper/README.md",
+      "references": [
+        {
+          "line": 88,
+          "text": "| 6 | WeedMap fine-tune B2 không LLR | Khớp seed đối chứng cũ | Chỉ nếu giữ kết quả chuyển miền |"
+        },
+        {
+          "line": 155,
+          "text": "Không train thêm ASG gating, CSBRL, calibration hoặc PhenoBench. WeedMap chỉ giữ nếu xác minh mapping/ignore, lý do bỏ scene 004, và có đối chứng fine-tune không LLR; test một scene là hạn chế. Nếu bỏ claim riêng NIR/RE thì không bắt buộc raw RGB. MaskFormer tùy tài nguyên."
+        }
+      ]
+    },
+    {
+      "file": "paper/README_CCMC_SR_v2_3_oracle_leakage_reviewed.md",
+      "references": [
+        {
+          "line": 200,
+          "text": "| Dữ liệu phụ | Một tập đa phổ khác (ví dụ WeedMap); PhenoBench (RGB) làm đối chứng |"
+        }
+      ]
+    },
+    {
+      "file": "src/scripts/evaluate_maize2024.py",
+      "references": [
+        {
+          "line": 1,
+          "text": "\"\"\"Guard for the independent (Maize2024 candidate) zero-shot test."
+        }
+      ]
+    },
+    {
+      "file": "src/scripts/exp28_external_bootstrap.py",
+      "references": [
+        {
+          "line": 1,
+          "text": "\"\"\"One-seed paired image bootstrap on WeedMap external custom scene split CSVs.\"\"\""
+        },
+        {
+          "line": 21,
+          "text": "files=sorted(out.glob(f'perimg_weedmap_{a.split}_*.csv'))"
+        },
+        {
+          "line": 23,
+          "text": "data={f.stem.split(f'perimg_weedmap_{a.split}_')[1]:load(f) for f in files}"
+        },
+        {
+          "line": 27,
+          "text": "rep={'dataset':'WeedMap RedEdge','split':a.split,'bootstrap_images':n,'draws':a.draws,'arms':{}}"
+        },
+        {
+          "line": 41,
+          "text": "dest=out/f'weedmap_bootstrap_{a.split}.json';dest.write_text(json.dumps(rep,indent=2))"
+        }
+      ]
+    },
+    {
+      "file": "src/scripts/exp28_paper_report.py",
+      "references": [
+        {
+          "line": 91,
+          "text": "'**External dataset:** WeedMap RedEdge evaluation must be run separately.','']"
+        }
+      ]
+    },
+    {
+      "file": "src/scripts/exp28_weedmap.py",
+      "references": [
+        {
+          "line": 1,
+          "text": "\"\"\"WeedMap RedEdge (5 bands) independent-scene external protocol."
+        },
+        {
+          "line": 5,
+          "text": "ADAPTATION (retrained on WeedMap 000/001); it is not zero-shot transfer."
+        },
+        {
+          "line": 8,
+          "text": "claim it reproduces WeedMap's official published split or published SOTA."
+        },
+        {
+          "line": 53,
+          "text": "class WeedMapRedEdge(Dataset):"
+        },
+        {
+          "line": 61,
+          "text": "if not base.is_dir():raise FileNotFoundError(f'WeedMap missing RedEdge scene: {base}')"
+        },
+        {
+          "line": 131,
+          "text": "p.add_argument('--weedmap_root',required=True,help='Directory containing Tiles/RedEdge/...')"
+        },
+        {
+          "line": 149,
+          "text": "return WeedMapRedEdge(a.weedmap_root,SCENE_SPLITS[split],resize=(a.resize,a.resize),augment=augment,"
+        },
+        {
+          "line": 197,
+          "text": "print(f'WEEDMAP {a.arm} epoch {epoch+1}/{a.epochs}: loss={history[-1][\"train_loss\"]:.5f}',flush=True)"
+        },
+        {
+          "line": 201,
+          "text": "'max_train':a.max_train,'domain':'WeedMap RedEdge, custom scene split, domain adaptation'},indent=2))"
+        },
+        {
+          "line": 203,
+          "text": "print('WEEDMAP FIT PASS',saved)"
+        },
+        {
+          "line": 216,
+          "text": "out=Path(a.out_dir);target=out/f'weedmap_{split}_report.json'"
+        },
+        {
+          "line": 219,
+          "text": "if split=='test' and not (out/'weedmap_val_report.json').exists():"
+        },
+        {
+          "line": 234,
+          "text": "marker=out/f'weedmap_{split}_started.json'"
+        },
+        {
+          "line": 244,
+          "text": "if (i+1)%20==0 or i+1==len(ds):print(f'WEEDMAP {split.upper()} {i+1}/{len(ds)}',flush=True)"
+        },
+        {
+          "line": 245,
+          "text": "result={'dataset':'WeedMap RedEdge','split':split,'custom_scenes':SCENE_SPLITS[split],"
+        },
+        {
+          "line": 250,
+          "text": "with (out/f'perimg_weedmap_{split}_{k}.csv').open('w',newline='') as f:"
+        },
+        {
+          "line": 254,
+          "text": "print(json.dumps(result,indent=2));print('WEEDMAP EVAL PASS')"
+        },
+        {
+          "line": 265,
+          "text": "print('WEEDMAP PREFLIGHT PASS: validate channel order, scene separation and radiometry before fitting')"
+        }
+      ]
+    },
+    {
+      "file": "src/scripts/run_lodo.py",
+      "references": [
+        {
+          "line": 10,
+          "text": "E5/E7/E8 -> run_script    (prints the configured script; pass its own args after --)"
+        }
+      ]
+    },
+    {
+      "file": "src/weedmap_evaluation.py",
+      "references": [
+        {
+          "line": 1,
+          "text": "\"\"\"Fail-closed WeedMap RedEdge-M evaluation primitives (no model inference)."
+        },
+        {
+          "line": 47,
+          "text": "`scene_id` must match the folder actually evaluated (the plan evaluates each WeedMap scene"
+        },
+        {
+          "line": 103,
+          "text": "raise ValueError(f'Unexpected WeedMap iMap codes: {np.unique(index_map).tolist()}')"
+        },
+        {
+          "line": 127,
+          "text": "raise ValueError(f'Unexpected WeedMap iMap codes: {np.unique(labels[~known_codes]).tolist()}')"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_exp28_evidence.py",
+      "references": [
+        {
+          "line": 25,
+          "text": "def test_weedmap_frame_parser():"
+        },
+        {
+          "line": 27,
+          "text": "try:import exp28_weedmap as w"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_weedmap_evaluation.py",
+      "references": [
+        {
+          "line": 9,
+          "text": "from weedmap_evaluation import (IGNORE_TARGET, confusion_matrix, metrics_from_confusion,"
+        },
+        {
+          "line": 71,
+          "text": "with pytest.raises(ValueError, match='Unexpected WeedMap iMap codes'):"
+        },
+        {
+          "line": 93,
+          "text": "from weedmap_evaluation import (BANDS, discover_frames, load_tile,"
+        }
+      ]
+    }
+  ],
+  "weedmap": {
+    "source_url": "https://drive.google.com/file/d/1tGelF2tv9u0hfkibTsIYD_NJRB2XGKjR/view?usp=drive_link",
+    "drive_id": "1tGelF2tv9u0hfkibTsIYD_NJRB2XGKjR",
+    "path": "/kaggle/working/E5_inputs/WeedMap_google_drive.zip",
+    "origin": "downloaded from supplied Google Drive ID",
+    "format": "zip",
+    "bytes": 2294199316,
+    "sha256": "dacb80545c98a39fa6dfac0662882d8b508add7db6bbb7e3ad5e46c5235ef928",
+    "member_count": 2664,
+    "extensions": {
+      ".zip": 10,
+      ".png": 2652,
+      "(none)": 2
+    },
+    "document_candidates": [],
+    "zip_candidates": [],
+    "issue": null
+  },
+  "checkpoint_candidates": {
+    "E1": [],
+    "E2": [],
+    "E4": [
+      "/kaggle/input/datasets/hongha1606/e4-part01-2023-05-25-seed0-checkpoints/no_llr_specaug/lodo_2023-05-25/seed0/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part01-2023-05-25-seed0-checkpoints/no_llr_zscore/lodo_2023-05-25/seed0/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part01-2023-05-25-seed0-checkpoints/no_llr_zscore_specaug/lodo_2023-05-25/seed0/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part01-2023-05-25-seed0-checkpoints/raw_msi_specaug/lodo_2023-05-25/seed0/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part01-2023-05-25-seed0-checkpoints/raw_msi_zscore/lodo_2023-05-25/seed0/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part01-2023-05-25-seed0-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-25/seed0/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part20-2023-06-15-seed4-checkpoints/no_llr_specaug/lodo_2023-06-15/seed4/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part20-2023-06-15-seed4-checkpoints/no_llr_zscore/lodo_2023-06-15/seed4/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part20-2023-06-15-seed4-checkpoints/no_llr_zscore_specaug/lodo_2023-06-15/seed4/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part20-2023-06-15-seed4-checkpoints/raw_msi_specaug/lodo_2023-06-15/seed4/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part20-2023-06-15-seed4-checkpoints/raw_msi_zscore/lodo_2023-06-15/seed4/best_val.pth",
+      "/kaggle/input/datasets/hongha1606/e4-part20-2023-06-15-seed4-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-15/seed4/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part04-2023-06-15-seed0-checkpoints/no_llr_specaug/lodo_2023-06-15/seed0/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part04-2023-06-15-seed0-checkpoints/no_llr_zscore/lodo_2023-06-15/seed0/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part04-2023-06-15-seed0-checkpoints/no_llr_zscore_specaug/lodo_2023-06-15/seed0/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part04-2023-06-15-seed0-checkpoints/raw_msi_specaug/lodo_2023-06-15/seed0/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part04-2023-06-15-seed0-checkpoints/raw_msi_zscore/lodo_2023-06-15/seed0/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part04-2023-06-15-seed0-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-15/seed0/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part13-2023-05-25-seed3-checkpoints/no_llr_specaug/lodo_2023-05-25/seed3/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part13-2023-05-25-seed3-checkpoints/no_llr_zscore/lodo_2023-05-25/seed3/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part13-2023-05-25-seed3-checkpoints/no_llr_zscore_specaug/lodo_2023-05-25/seed3/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part13-2023-05-25-seed3-checkpoints/raw_msi_specaug/lodo_2023-05-25/seed3/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part13-2023-05-25-seed3-checkpoints/raw_msi_zscore/lodo_2023-05-25/seed3/best_val.pth",
+      "/kaggle/input/datasets/honglcl/e4-part13-2023-05-25-seed3-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-25/seed3/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part06-2023-05-30-seed1-checkpoints/no_llr_specaug/lodo_2023-05-30/seed1/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part06-2023-05-30-seed1-checkpoints/no_llr_zscore/lodo_2023-05-30/seed1/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part06-2023-05-30-seed1-checkpoints/no_llr_zscore_specaug/lodo_2023-05-30/seed1/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part06-2023-05-30-seed1-checkpoints/raw_msi_specaug/lodo_2023-05-30/seed1/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part06-2023-05-30-seed1-checkpoints/raw_msi_zscore/lodo_2023-05-30/seed1/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part06-2023-05-30-seed1-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-30/seed1/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part10-2023-05-30-seed2-checkpoints/no_llr_specaug/lodo_2023-05-30/seed2/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part10-2023-05-30-seed2-checkpoints/no_llr_zscore/lodo_2023-05-30/seed2/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part10-2023-05-30-seed2-checkpoints/no_llr_zscore_specaug/lodo_2023-05-30/seed2/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part10-2023-05-30-seed2-checkpoints/raw_msi_specaug/lodo_2023-05-30/seed2/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part10-2023-05-30-seed2-checkpoints/raw_msi_zscore/lodo_2023-05-30/seed2/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part10-2023-05-30-seed2-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-30/seed2/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part16-2023-06-15-seed3-checkpoints/no_llr_specaug/lodo_2023-06-15/seed3/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part16-2023-06-15-seed3-checkpoints/no_llr_zscore/lodo_2023-06-15/seed3/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part16-2023-06-15-seed3-checkpoints/no_llr_zscore_specaug/lodo_2023-06-15/seed3/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part16-2023-06-15-seed3-checkpoints/raw_msi_specaug/lodo_2023-06-15/seed3/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part16-2023-06-15-seed3-checkpoints/raw_msi_zscore/lodo_2023-06-15/seed3/best_val.pth",
+      "/kaggle/input/datasets/minhhanh123/e4-part16-2023-06-15-seed3-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-15/seed3/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part05-2023-05-25-seed1-checkpoints/no_llr_specaug/lodo_2023-05-25/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part05-2023-05-25-seed1-checkpoints/no_llr_zscore/lodo_2023-05-25/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part05-2023-05-25-seed1-checkpoints/no_llr_zscore_specaug/lodo_2023-05-25/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part05-2023-05-25-seed1-checkpoints/raw_msi_specaug/lodo_2023-05-25/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part05-2023-05-25-seed1-checkpoints/raw_msi_zscore/lodo_2023-05-25/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part05-2023-05-25-seed1-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-25/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part12-2023-06-15-seed2-checkpoints/no_llr_specaug/lodo_2023-06-15/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part12-2023-06-15-seed2-checkpoints/no_llr_zscore/lodo_2023-06-15/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part12-2023-06-15-seed2-checkpoints/no_llr_zscore_specaug/lodo_2023-06-15/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part12-2023-06-15-seed2-checkpoints/raw_msi_specaug/lodo_2023-06-15/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part12-2023-06-15-seed2-checkpoints/raw_msi_zscore/lodo_2023-06-15/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynhongbchtrm/e4-part12-2023-06-15-seed2-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-15/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part07-2023-06-06-seed1-checkpoints/no_llr_specaug/lodo_2023-06-06/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part07-2023-06-06-seed1-checkpoints/no_llr_zscore/lodo_2023-06-06/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part07-2023-06-06-seed1-checkpoints/no_llr_zscore_specaug/lodo_2023-06-06/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part07-2023-06-06-seed1-checkpoints/raw_msi_specaug/lodo_2023-06-06/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part07-2023-06-06-seed1-checkpoints/raw_msi_zscore/lodo_2023-06-06/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part07-2023-06-06-seed1-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-06/seed1/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part11-2023-06-06-seed2-checkpoints/no_llr_specaug/lodo_2023-06-06/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part11-2023-06-06-seed2-checkpoints/no_llr_zscore/lodo_2023-06-06/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part11-2023-06-06-seed2-checkpoints/no_llr_zscore_specaug/lodo_2023-06-06/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part11-2023-06-06-seed2-checkpoints/raw_msi_specaug/lodo_2023-06-06/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part11-2023-06-06-seed2-checkpoints/raw_msi_zscore/lodo_2023-06-06/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part11-2023-06-06-seed2-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-06/seed2/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part17-2023-05-25-seed4-checkpoints/no_llr_specaug/lodo_2023-05-25/seed4/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part17-2023-05-25-seed4-checkpoints/no_llr_zscore/lodo_2023-05-25/seed4/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part17-2023-05-25-seed4-checkpoints/no_llr_zscore_specaug/lodo_2023-05-25/seed4/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part17-2023-05-25-seed4-checkpoints/raw_msi_specaug/lodo_2023-05-25/seed4/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part17-2023-05-25-seed4-checkpoints/raw_msi_zscore/lodo_2023-05-25/seed4/best_val.pth",
+      "/kaggle/input/datasets/nguynphanngct/e4-part17-2023-05-25-seed4-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-25/seed4/best_val.pth",
+      "/kaggle/input/datasets/thanhthao28/e4-part02-2023-05-30-seed0-checkpoints/no_llr_specaug/lodo_2023-05-30/seed0/best_val.pth",
+      "/kaggle/input/datasets/thanhthao28/e4-part02-2023-05-30-seed0-checkpoints/no_llr_zscore/lodo_2023-05-30/seed0/best_val.pth",
+      "/kaggle/input/datasets/thanhthao28/e4-part02-2023-05-30-seed0-checkpoints/no_llr_zscore_specaug/lodo_2023-05-30/seed0/best_val.pth",
+      "/kaggle/input/datasets/thanhthao28/e4-part02-2023-05-30-seed0-checkpoints/raw_msi_specaug/lodo_2023-05-30/seed0/best_val.pth",
+      "/kaggle/input/datasets/thanhthao28/e4-part02-2023-05-30-seed0-checkpoints/raw_msi_zscore/lodo_2023-05-30/seed0/best_val.pth",
+      "/kaggle/input/datasets/thanhthao28/e4-part02-2023-05-30-seed0-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-30/seed0/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part08-2023-06-15-seed1-checkpoints/no_llr_specaug/lodo_2023-06-15/seed1/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part08-2023-06-15-seed1-checkpoints/no_llr_zscore/lodo_2023-06-15/seed1/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part08-2023-06-15-seed1-checkpoints/no_llr_zscore_specaug/lodo_2023-06-15/seed1/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part08-2023-06-15-seed1-checkpoints/raw_msi_specaug/lodo_2023-06-15/seed1/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part08-2023-06-15-seed1-checkpoints/raw_msi_zscore/lodo_2023-06-15/seed1/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part08-2023-06-15-seed1-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-15/seed1/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part14-2023-05-30-seed3-checkpoints/no_llr_specaug/lodo_2023-05-30/seed3/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part14-2023-05-30-seed3-checkpoints/no_llr_zscore/lodo_2023-05-30/seed3/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part14-2023-05-30-seed3-checkpoints/no_llr_zscore_specaug/lodo_2023-05-30/seed3/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part14-2023-05-30-seed3-checkpoints/raw_msi_specaug/lodo_2023-05-30/seed3/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part14-2023-05-30-seed3-checkpoints/raw_msi_zscore/lodo_2023-05-30/seed3/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part14-2023-05-30-seed3-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-30/seed3/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part18-2023-05-30-seed4-checkpoints/no_llr_specaug/lodo_2023-05-30/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part18-2023-05-30-seed4-checkpoints/no_llr_zscore/lodo_2023-05-30/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part18-2023-05-30-seed4-checkpoints/no_llr_zscore_specaug/lodo_2023-05-30/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part18-2023-05-30-seed4-checkpoints/raw_msi_specaug/lodo_2023-05-30/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part18-2023-05-30-seed4-checkpoints/raw_msi_zscore/lodo_2023-05-30/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part18-2023-05-30-seed4-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-30/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part19-2023-06-06-seed4-checkpoints/no_llr_specaug/lodo_2023-06-06/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part19-2023-06-06-seed4-checkpoints/no_llr_zscore/lodo_2023-06-06/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part19-2023-06-06-seed4-checkpoints/no_llr_zscore_specaug/lodo_2023-06-06/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part19-2023-06-06-seed4-checkpoints/raw_msi_specaug/lodo_2023-06-06/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part19-2023-06-06-seed4-checkpoints/raw_msi_zscore/lodo_2023-06-06/seed4/best_val.pth",
+      "/kaggle/input/datasets/thccnguyn/e4-part19-2023-06-06-seed4-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-06/seed4/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part03-2023-06-06-seed0-checkpoints/no_llr_specaug/lodo_2023-06-06/seed0/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part03-2023-06-06-seed0-checkpoints/no_llr_zscore/lodo_2023-06-06/seed0/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part03-2023-06-06-seed0-checkpoints/no_llr_zscore_specaug/lodo_2023-06-06/seed0/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part03-2023-06-06-seed0-checkpoints/raw_msi_specaug/lodo_2023-06-06/seed0/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part03-2023-06-06-seed0-checkpoints/raw_msi_zscore/lodo_2023-06-06/seed0/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part03-2023-06-06-seed0-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-06/seed0/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part09-2023-05-25-seed2-checkpoints/no_llr_specaug/lodo_2023-05-25/seed2/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part09-2023-05-25-seed2-checkpoints/no_llr_zscore/lodo_2023-05-25/seed2/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part09-2023-05-25-seed2-checkpoints/no_llr_zscore_specaug/lodo_2023-05-25/seed2/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part09-2023-05-25-seed2-checkpoints/raw_msi_specaug/lodo_2023-05-25/seed2/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part09-2023-05-25-seed2-checkpoints/raw_msi_zscore/lodo_2023-05-25/seed2/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part09-2023-05-25-seed2-checkpoints/raw_msi_zscore_specaug/lodo_2023-05-25/seed2/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part15-2023-06-06-seed3-checkpoints/no_llr_specaug/lodo_2023-06-06/seed3/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part15-2023-06-06-seed3-checkpoints/no_llr_zscore/lodo_2023-06-06/seed3/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part15-2023-06-06-seed3-checkpoints/no_llr_zscore_specaug/lodo_2023-06-06/seed3/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part15-2023-06-06-seed3-checkpoints/raw_msi_specaug/lodo_2023-06-06/seed3/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part15-2023-06-06-seed3-checkpoints/raw_msi_zscore/lodo_2023-06-06/seed3/best_val.pth",
+      "/kaggle/input/datasets/tramtvt/e4-part15-2023-06-06-seed3-checkpoints/raw_msi_zscore_specaug/lodo_2023-06-06/seed3/best_val.pth"
+    ],
+    "unlabelled": []
+  },
+  "target_access_this_cell": "File/member names and archive hash only; no images, labels or scores inspected.",
+  "target_access_before_this_cell": "To be documented by the research team."
+}

@@ -1,0 +1,9 @@
+topic,source_id,location,finding,status
+cameras,paper,Tables 1 and 3,RedEdge-M has five spectral bands; Sequoia has four.,documented
+model_input_order,release_notes,Tiles tree and camera specifications,"E5 must map named RedEdge channels into model order R,G,B,NIR,RE. Check actual tile paths and loader stacking in E5.03/E5.06.",implementation_check
+indexed_ground_truth,release_notes,File naming conventions: groundtruth,iMap: 0 background; 1 crop; 2 weed; 10000 non-class.,documented
+color_ground_truth,release_notes,File naming conventions: groundtruth,Black background; green crop; red weed. Compare with iMap on delivered tiles.,documented
+validity_mask,release_notes,File naming conventions: mask,White valid; black invalid. Measure the stored numeric values in E5.03.,documented_polarity
+band_value_10000,release_notes,File naming conventions,The iMap code definition does not establish a nodata or scaling rule for spectral pixels equal to 10000.,unresolved_for_spectral_data
+radiometric_scale,paper,Camera specifications and preprocessing,Verify released tile encoding and scale separately from sensor bit depth and the WeedsGalore training divisor.,unresolved_for_delivered_tiles
+published_split,paper,"Table 1, Attribute row; Table 4",Test: RedEdge 003 and Sequoia 005. Preserve the published role for all scenes.,documented

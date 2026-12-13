@@ -1,0 +1,62 @@
+[
+  {
+    "file": "configs/lodo_q2.json",
+    "line": 50,
+    "text": "\"E3\": {\"kind\": \"train\", \"arms\": [\"raw_msi\", \"deeplabv3plus\", \"unet\", \"upernet\", \"mamba\", \"remote\"], \"purpose\": \"baselines (U-Net, DeepLabV3+-R50, UPerNet-R50, VM-UNet, FarSeg), each locked in 'baselines'; run src/scripts/e3_baseline_preflight.py on the T4 first (doc/README_E3_BASELINES.md)\"},"
+  },
+  {
+    "file": "configs/lodo_q2.json",
+    "line": 51,
+    "text": "\"E4\": {\"kind\": \"train\", \"arms\": [\"raw_msi\", \"raw_msi_zscore\", \"raw_msi_specaug\", \"raw_msi_zscore_specaug\", \"no_llr\", \"no_llr_zscore\", \"no_llr_specaug\", \"no_llr_zscore_specaug\"], \"purpose\": \"normalisation / spectral augmentation for BOTH Raw MSI and the no-LLR control; z-score stats from the fold train list\"},"
+  },
+  {
+    "file": "doc/README_EXP28_Q2.md",
+    "line": 8,
+    "text": "- Experimental inference uses **one checkpoint** (8 D4 augmented views); no checkpoint ensemble."
+  },
+  {
+    "file": "doc/README_EXP28_Q2.md",
+    "line": 92,
+    "text": "**IMPORTANT:** `exp28_weedmap.py` uses a **prespecified custom group split** (`000,001` train / `002` val / `003` test) and 256×256 resized tiles. Verify bands and indexed labels during `preflight`. This is not directly comparable to Sa et al.'s reported original test metric, nor a demonstration of zero-shot generalization after external fine-tuning. No `10000` pixels are included in loss or metrics."
+  },
+  {
+    "file": "doc/README_EXP28_Q2.md",
+    "line": 108,
+    "text": "For a full experimental paper, repeat external seeds 0..4 (change `--seed` and both input checkpoint path and output root) and report paired *image+seed* uncertainty. Run `--max_train` only for testing code, not paper claims."
+  },
+  {
+    "file": "doc/README_Q2_KAGGLE_EVIDENCE_CELLS.md",
+    "line": 23,
+    "text": "- Attach các Kaggle Input checkpoint datasets hiện có nếu muốn ghi SHA-256 checkpoint trong A0/A2. Các file cần nhận diện được dưới `runs/<method>_s<seed>/best_val.pth`; cell chỉ hash, không load/inference. Thiếu checkpoint/config thì bảng A2 vẫn có thể được tính nhưng trạng thái provenance là `PARTIAL`."
+  },
+  {
+    "file": "doc/README_Q2_PAPER_UPDATE_GUIDE.md",
+    "line": 83,
+    "text": "| Marginal residual là nguyên nhân nhân quả làm thay đổi recall      | Chưa xác nhận; audit là phân tích quan sát và inference iteration trên checkpoint cố định.                                                                                     | Không dùng ngôn ngữ nhân quả; gọi là association/trade-off quan sát được.                                                                                 |"
+  },
+  {
+    "file": "src/scripts/exp28_weedmap.py",
+    "line": 3,
+    "text": "Uses same frozen pretrained WeedsGalore MiT-B2 checkpoint as initialization and"
+  },
+  {
+    "file": "src/scripts/exp28_weedmap.py",
+    "line": 156,
+    "text": "if saved.exists():raise RuntimeError(f'Refusing checkpoint overwrite: {saved}')"
+  },
+  {
+    "file": "src/scripts/exp28_weedmap.py",
+    "line": 200,
+    "text": "'source_checkpoint_sha256':hashfile(a.base_ckpt),'epochs':a.epochs,'resize':a.resize,"
+  },
+  {
+    "file": "src/scripts/exp28_weedmap.py",
+    "line": 228,
+    "text": "if cfg['source_checkpoint_sha256']!=hashfile(a.base_ckpt) or cfg['max_train']:"
+  },
+  {
+    "file": "src/scripts/exp28_weedmap.py",
+    "line": 247,
+    "text": "'source_checkpoint':str(a.base_ckpt),'n_images':len(ds),'tta':a.tta,'scores':{}}"
+  }
+]

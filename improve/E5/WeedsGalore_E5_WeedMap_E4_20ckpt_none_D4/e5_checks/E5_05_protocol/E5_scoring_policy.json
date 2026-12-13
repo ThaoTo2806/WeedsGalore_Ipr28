@@ -1,0 +1,91 @@
+{
+  "experiment": "E5 WeedMap zero-shot",
+  "scope": "Scoring and reporting rules; checkpoint selection is recorded separately.",
+  "weedmap_archive_sha256": "dacb80545c98a39fa6dfac0662882d8b508add7db6bbb7e3ad5e46c5235ef928",
+  "evidence_sha256": {
+    "mask_signal_by_scene.csv": "2762d798ff644998106e5aceb191a61f7c2ddf35aae3c873d9fdf1bc7cd59d23",
+    "mask_side_foreground_support.csv": "dfb5df9f66ad9f3170a7fc2bc75f91210c950d97b6b1b4adbb3f851238c3a8f8",
+    "target_exposure_update.json": "c0b53bc7cc9c9b7d70431efa84b374a364f87da09f42fea9147b1e61445dbbcc"
+  },
+  "primary_scene": "RedEdge/003",
+  "supplementary_scenes": [
+    "RedEdge/000",
+    "RedEdge/001",
+    "RedEdge/002",
+    "RedEdge/004"
+  ],
+  "input_bands_in_model_order": [
+    "R",
+    "G",
+    "B",
+    "NIR",
+    "RE"
+  ],
+  "camera_scope": "Five-band RedEdge; Sequoia has four measured spectral bands.",
+  "primary": {
+    "mask_value": 0,
+    "gt": "color",
+    "weed_rgb": [
+      255,
+      0,
+      0
+    ],
+    "negative_rgb": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        255,
+        0
+      ]
+    ]
+  },
+  "label_sensitivity": {
+    "mask_value": 0,
+    "gt": "imap",
+    "weed": [
+      2
+    ],
+    "negative": [
+      0,
+      1
+    ],
+    "ignore": [
+      10000
+    ]
+  },
+  "published_mask_diagnostic": {
+    "mask_value": 255,
+    "gt": "color",
+    "weed_rgb": [
+      255,
+      0,
+      0
+    ],
+    "negative_rgb": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        255,
+        0
+      ]
+    ],
+    "interpretation": "All five spectral bands are zero on this side in this archive."
+  },
+  "prediction": "Three-class argmax; predicted weed is class 2.",
+  "tta_reports": [
+    "none",
+    "D4"
+  ],
+  "scene_metric": "Sum TP, FP and FN over scene frames, separately for each checkpoint and TTA.",
+  "weed_iou": "TP/(TP+FP+FN); zero union -> NA; retain counts and GT support.",
+  "source_fold_reporting": "Retain source arm, fold, seed and checkpoint SHA in every result.",
+  "target_exposure": "Prior project WeedMap artifacts exist. This study inspected target labels, mask counts and imagery for protocol definition, including 003/0058 and 003/0007."
+}

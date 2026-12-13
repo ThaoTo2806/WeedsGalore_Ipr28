@@ -1,0 +1,27 @@
+{
+  "experiment": "E5 WeedMap zero-shot",
+  "selection_basis": "Source E1/E2/E4 results and scientific role of each arm.",
+  "timing": "After WeedMap label/imagery audit, before current E5 prediction scores.",
+  "arms": {
+    "E1": "raw_msi",
+    "E2": "raw_light",
+    "E4": "raw_msi_zscore_specaug"
+  },
+  "source_folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "source_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "checkpoint": "Source best-validation EMA checkpoint, best_val.pth.",
+  "inference": "Evaluate each checkpoint independently; TTA none and D4.",
+  "reporting": "Retain source arm/fold/seed, target scene and TTA. Compute scene weed IoU per checkpoint from summed frame counts. For each seed, average the four source-fold checkpoint IoUs equally and report the number of defined values.",
+  "scoring_policy_sha256": "aeabcddd6877486c200c8d39d25e4d7e29a9b501a5026381e89d0d903d54ad16"
+}

@@ -1,0 +1,77 @@
+{
+  "source": "raw_msi_zscore_specaug",
+  "source_fold": "lodo_2023-05-25",
+  "seed": 0,
+  "checkpoint_sha256": "2277643519cc5aa0ab398073bddec63b8a9a0f94fa4ba6976137f00f3f155df9",
+  "norm_sha256": "c7d32464be10ade42f1cf3d9428a5d957ed42e4f359382912f71ce7ef6c3b2c1",
+  "settings_sha256": "c4c1a36a6f6afa72f87e82d8ef94702d5c4a52a6bbd050d7263e98a10e353a71",
+  "scene": "003",
+  "frame": "0058",
+  "strict_load": true,
+  "forward_seconds": {
+    "none": 0.04669162200025312,
+    "D4": 0.30306088499992256
+  },
+  "counts": [
+    {
+      "tta": "none",
+      "scheme": "primary",
+      "pixels": 130308,
+      "gt_weed": 23085,
+      "tp": 12104,
+      "fp": 452,
+      "fn": 10981,
+      "weed_iou": 0.514254153035646
+    },
+    {
+      "tta": "none",
+      "scheme": "label_sensitivity",
+      "pixels": 130308,
+      "gt_weed": 23085,
+      "tp": 12104,
+      "fp": 452,
+      "fn": 10981,
+      "weed_iou": 0.514254153035646
+    },
+    {
+      "tta": "none",
+      "scheme": "published_mask_diagnostic",
+      "pixels": 42492,
+      "gt_weed": 68,
+      "tp": 0,
+      "fp": 0,
+      "fn": 68,
+      "weed_iou": 0.0
+    },
+    {
+      "tta": "D4",
+      "scheme": "primary",
+      "pixels": 130308,
+      "gt_weed": 23085,
+      "tp": 12299,
+      "fp": 398,
+      "fn": 10786,
+      "weed_iou": 0.5237405782906783
+    },
+    {
+      "tta": "D4",
+      "scheme": "label_sensitivity",
+      "pixels": 130308,
+      "gt_weed": 23085,
+      "tp": 12299,
+      "fp": 398,
+      "fn": 10786,
+      "weed_iou": 0.5237405782906783
+    },
+    {
+      "tta": "D4",
+      "scheme": "published_mask_diagnostic",
+      "pixels": 42492,
+      "gt_weed": 68,
+      "tp": 0,
+      "fp": 0,
+      "fn": 68,
+      "weed_iou": 0.0
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "source_manifest_sha256": "3ff9925fee24db355c7232ec0a87234dbf8339eb9a6f95ef1bfb0d2781e0a01e",
+  "frame": "RedEdge/003/0058",
+  "bands": [
+    "R",
+    "G",
+    "B",
+    "NIR",
+    "RE"
+  ],
+  "shape_chw": [
+    5,
+    360,
+    480
+  ],
+  "scaling_checked": "PNG digital code divided by (2**PNG_bit_depth - 1), per band.",
+  "physical_reflectance_calibration": "Not established by this check.",
+  "scoring_mask_value": 0,
+  "primary_weed_pixels_in_frame": 23085,
+  "bands_observed": [
+    {
+      "band": "R",
+      "bits": 8,
+      "divisor": 255,
+      "code_min": 15,
+      "code_p01": 49.0,
+      "code_median": 96.0,
+      "code_p99": 155.0,
+      "code_max": 206,
+      "unit_mean": 0.3805072009563446
+    },
+    {
+      "band": "G",
+      "bits": 8,
+      "divisor": 255,
+      "code_min": 58,
+      "code_p01": 76.0,
+      "code_median": 106.0,
+      "code_p99": 170.0,
+      "code_max": 233,
+      "unit_mean": 0.42646870017051697
+    },
+    {
+      "band": "B",
+      "bits": 8,
+      "divisor": 255,
+      "code_min": 29,
+      "code_p01": 61.0,
+      "code_median": 94.0,
+      "code_p99": 162.0,
+      "code_max": 229,
+      "unit_mean": 0.3829660713672638
+    },
+    {
+      "band": "NIR",
+      "bits": 8,
+      "divisor": 255,
+      "code_min": 47,
+      "code_p01": 61.0,
+      "code_median": 83.0,
+      "code_p99": 146.0,
+      "code_max": 253,
+      "unit_mean": 0.340976357460022
+    },
+    {
+      "band": "RE",
+      "bits": 8,
+      "divisor": 255,
+      "code_min": 56,
+      "code_p01": 71.0,
+      "code_median": 97.0,
+      "code_p99": 148.0,
+      "code_max": 225,
+      "unit_mean": 0.3885815441608429
+    }
+  ],
+  "fold_checks": [
+    {
+      "fold": "lodo_2023-05-25",
+      "norm_sha256": "c7d32464be10ade42f1cf3d9428a5d957ed42e4f359382912f71ce7ef6c3b2c1",
+      "max_inverse_error": 5.960464477539063e-08,
+      "z_mean_by_band_on_mask0": [
+        -0.5444540977478027,
+        -0.07513149827718735,
+        -0.11804381757974625,
+        -0.4417558014392853,
+        -0.27290382981300354
+      ]
+    },
+    {
+      "fold": "lodo_2023-05-30",
+      "norm_sha256": "4a5227b033e7e5b08e345085bc7300471705b1bc2cb8b695393848d539a35dcf",
+      "max_inverse_error": 5.960464477539063e-08,
+      "z_mean_by_band_on_mask0": [
+        -0.7189491391181946,
+        -0.26933810114860535,
+        -0.35621583461761475,
+        -0.6471624374389648,
+        -0.48908790946006775
+      ]
+    },
+    {
+      "fold": "lodo_2023-06-06",
+      "norm_sha256": "462e0e74954cd3c8d6c6885933d3f83ffa3ae91a870baa84aebebee6d1f15ae1",
+      "max_inverse_error": 5.960464477539063e-08,
+      "z_mean_by_band_on_mask0": [
+        -0.589726448059082,
+        -0.1188688576221466,
+        -0.27446067333221436,
+        -0.8111997842788696,
+        -0.47801586985588074
+      ]
+    },
+    {
+      "fold": "lodo_2023-06-15",
+      "norm_sha256": "4c3ef58c2fe31ad8db3b3ee72658e8ba5b727079979b92707c2010112ce935ca",
+      "max_inverse_error": 5.960464477539063e-08,
+      "z_mean_by_band_on_mask0": [
+        -0.7935172319412231,
+        -0.22664174437522888,
+        -0.2635113000869751,
+        -0.6776783466339111,
+        -0.48024263978004456
+      ]
+    }
+  ],
+  "source_references": [
+    {
+      "file": "src/scripts/exp28_weedmap.py",
+      "line": 92,
+      "text": "elif im.dtype==np.uint16:div=65535.0"
+    },
+    {
+      "file": "src/weedmap_evaluation.py",
+      "line": 74,
+      "text": "division by 255/65535. This is NOT a physical radiometric conversion."
+    },
+    {
+      "file": "src/weedmap_evaluation.py",
+      "line": 87,
+      "text": "divisor = 255.0 if arr.dtype == np.uint8 else 65535.0"
+    },
+    {
+      "file": "src/weedmap_evaluation.py",
+      "line": 88,
+      "text": "channels.append(arr.astype(np.float32) / divisor)"
+    },
+    {
+      "file": "src/weedmap_evaluation.py",
+      "line": 101,
+      "text": "raise ValueError('Expected binary uint8 mask codes 0/255')"
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 16,
+      "text": "split_dir=None, norm_stats=None, spectral_aug=False):"
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 25,
+      "text": "if norm_stats is not None:"
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 26,
+      "text": "self.norm = (np.asarray(norm_stats['mean'], np.float32)[:in_bands, None, None],"
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 27,
+      "text": "np.asarray(norm_stats['std'], np.float32)[:in_bands, None, None])"
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 79,
+      "text": "img = ((img - self.norm[0]) / self.norm[1]).astype(np.float32)"
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 86,
+      "text": "Applied on raw reflectance, before any z-score.\"\"\""
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 89,
+      "text": "gain = np.random.uniform(0.9, 1.1, size=(bands, 1, 1)).astype(np.float32)"
+    },
+    {
+      "file": "src/datasets/weedsgalore/weedsgalore.py",
+      "line": 90,
+      "text": "offset = np.random.uniform(-0.02, 0.02, size=(bands, 1, 1)).astype(np.float32)"
+    },
+    {
+      "file": "src/ccmc_common.py",
+      "line": 112,
+      "text": "stats_path = getattr(F, 'norm_stats', '')"
+    },
+    {
+      "file": "src/ccmc_common.py",
+      "line": 115,
+      "text": "extra['input_denorm'] = (stats['mean'], stats['std'])"
+    }
+  ]
+}
