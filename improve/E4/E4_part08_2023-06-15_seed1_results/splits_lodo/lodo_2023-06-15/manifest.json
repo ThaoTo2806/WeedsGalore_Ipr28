@@ -1,0 +1,33 @@
+{
+  "fold_id": "lodo_2023-06-15",
+  "test_date": "2023-06-15",
+  "group_source": "image_id",
+  "val_frac": 0.2,
+  "split_seed": 2023,
+  "sizes": {
+    "train": 114,
+    "val": 30,
+    "test": 12
+  },
+  "dates_in_train": [
+    "2023-05-25",
+    "2023-05-30",
+    "2023-06-06"
+  ],
+  "dates_in_val": [
+    "2023-05-25",
+    "2023-05-30",
+    "2023-06-06"
+  ],
+  "sha256": {
+    "train": "a590eb025f5920ce94620208dd661e93a6698d74a499ada1f6d84ddfcdbfc6f3",
+    "val": "ac9203541c27ecd97bd8980fadc5621db4262cffc30f9e42511e88a6f0e50e19",
+    "test": "3003e6b7923814f7d6018af05ffe24ab2d82b0fe09920013c7a84266165c5066"
+  },
+  "train_class_pixels": {
+    "bg": 39344769,
+    "crop": 726551,
+    "weed": 968680
+  },
+  "norm_stats_sha256": "4c3ef58c2fe31ad8db3b3ee72658e8ba5b727079979b92707c2010112ce935ca"
+}
