@@ -1,0 +1,21 @@
+{
+  "scene": "003",
+  "tta": "none",
+  "metric": "primary weed IoU",
+  "source_arm": "raw_light",
+  "source_fold": "lodo_2023-05-25",
+  "seeds": 5,
+  "paired_conditions": [
+    0,
+    1,
+    5
+  ],
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+  "table_sha256": {
+    "E6_11_scores_and_label_budget_by_seed.csv": "f57a066e661ce3721dfa048a30df5a58c7db199ab4872ad612621691cc691bb8",
+    "E6_11_summary_by_shots.csv": "1f6f45ed33d66e77b6cf1556587fb883322a704b76971d25ddbbc40dc61376e3",
+    "E6_11_paired_by_seed.csv": "c0ce1f8d74d8936662d842fd3c64ba7970cec518a46bfe009f7d673d3a9edaf7",
+    "E6_11_paired_contrasts.csv": "1eb738975dac7c1b294a1d2c742a1069b1481d92c9fe3a680387d948c0f32a8e"
+  }
+}

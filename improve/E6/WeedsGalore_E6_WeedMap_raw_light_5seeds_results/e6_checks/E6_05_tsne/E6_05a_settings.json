@@ -1,0 +1,31 @@
+{
+  "arm": "raw_light",
+  "checkpoint_seed": 0,
+  "checkpoint_sha256": "6c6e42a6ebed576ee87c1b1952e1b8399b7188f20af00534347cd1bdba4ee4d0",
+  "checkpoint_source_fold": "lodo_2023-05-25",
+  "extraction": "One descriptor per selected input coordinate. Use the full frame and the checkpoint's evaluation preprocessing for that domain. Track coordinate mapping through any resize. Bilinear sample the spatial feature map at the pixel center using align_corners=False.",
+  "feature": "last spatial encoder stage before decoder fusion, identical for both domains",
+  "frames_per_group": 6,
+  "interpretation": "qualitative; sampled points within the same frame are correlated",
+  "points_per_domain": 120,
+  "points_per_frame": {
+    "RedEdge": 4,
+    "WeedsGalore": 5
+  },
+  "preprocessing": "L2-normalize each descriptor; no separate domain-wise fitting",
+  "projection": {
+    "init": "pca",
+    "iterations": 1000,
+    "learning_rate": "auto",
+    "method": "one joint sklearn TSNE fit on all 240 descriptors",
+    "metric": "euclidean",
+    "n_components": 2,
+    "perplexity": 20,
+    "random_state": 2026
+  },
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "sample_pool_sha256": "6d7f62b25a7b15e8fc575cab6eb244715f754271e1bd3d7d08e24817f1f5bea0",
+  "seed": 2026,
+  "selected_points_sha256": "cf211db73af912687121594fe7af3e81469cdf2008c2f0404f459a187f28a198",
+  "selection": "uniform frames from eligible frames, then uniform sampled pixels within frame"
+}

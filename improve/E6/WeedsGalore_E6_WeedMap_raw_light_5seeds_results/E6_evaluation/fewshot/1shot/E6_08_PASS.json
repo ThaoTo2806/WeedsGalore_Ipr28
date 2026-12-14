@@ -1,0 +1,142 @@
+[
+  {
+    "seed": 0,
+    "shots": 1,
+    "train_tile": "004/frame0037",
+    "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+    "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+    "source_checkpoint_sha256": "6c6e42a6ebed576ee87c1b1952e1b8399b7188f20af00534347cd1bdba4ee4d0",
+    "optimizer_steps": 100,
+    "train_label_counts_bg_crop_weed": [
+      23090,
+      0,
+      0
+    ],
+    "validation": {
+      "scene": "002",
+      "frames_total": 252,
+      "frames_with_valid_pixels": 159,
+      "valid_pixels": 22376396,
+      "tp": 247978,
+      "fp": 1008750,
+      "fn": 68659,
+      "weed_iou_pct": 18.709856064681485
+    },
+    "checkpoint_sha256": "d4b11a775d54f1bb7677894351bfd0813eba571d29532e038f50139bc49f9a3a",
+    "loss_first": 0.09678178280591965,
+    "loss_last": 0.0016651276964694262,
+    "elapsed_seconds": 16.09
+  },
+  {
+    "seed": 1,
+    "shots": 1,
+    "train_tile": "000/frame0146",
+    "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+    "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+    "source_checkpoint_sha256": "631f652b24c5663cdc11f9082f7eb5561147e5c9eaf7bee290fbaf19ce7afe26",
+    "optimizer_steps": 100,
+    "train_label_counts_bg_crop_weed": [
+      135240,
+      19584,
+      17976
+    ],
+    "validation": {
+      "scene": "002",
+      "frames_total": 252,
+      "frames_with_valid_pixels": 159,
+      "valid_pixels": 22376396,
+      "tp": 139103,
+      "fp": 125731,
+      "fn": 177534,
+      "weed_iou_pct": 31.44508644386574
+    },
+    "checkpoint_sha256": "dbf3d48011d2759dc9dc82cd46638b51d16a78109131b4804ac71b4ca7b2c4fd",
+    "loss_first": 0.35945773124694824,
+    "loss_last": 0.10957712680101395,
+    "elapsed_seconds": 16.94
+  },
+  {
+    "seed": 2,
+    "shots": 1,
+    "train_tile": "004/frame0029",
+    "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+    "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+    "source_checkpoint_sha256": "7327d5e1f50bb58ef3ead5fe9aeaa332cbbdd575ddb25c5228e2150c6cc6805b",
+    "optimizer_steps": 100,
+    "train_label_counts_bg_crop_weed": [
+      8879,
+      0,
+      0
+    ],
+    "validation": {
+      "scene": "002",
+      "frames_total": 252,
+      "frames_with_valid_pixels": 159,
+      "valid_pixels": 22376396,
+      "tp": 271475,
+      "fp": 1480554,
+      "fn": 45162,
+      "weed_iou_pct": 15.105517443610612
+    },
+    "checkpoint_sha256": "68bc8d54bdd2832e6c2413db1aa40d0d79488f74d73957ef93c8e7051166b9ec",
+    "loss_first": 0.2461414784193039,
+    "loss_last": 0.0012107854709029198,
+    "elapsed_seconds": 16.76
+  },
+  {
+    "seed": 3,
+    "shots": 1,
+    "train_tile": "004/frame0048",
+    "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+    "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+    "source_checkpoint_sha256": "9e805b3265cf873a55b6968919c81cbacf06eeb8c6fc8f93d59f37b34b8b7d95",
+    "optimizer_steps": 100,
+    "train_label_counts_bg_crop_weed": [
+      172800,
+      0,
+      0
+    ],
+    "validation": {
+      "scene": "002",
+      "frames_total": 252,
+      "frames_with_valid_pixels": 159,
+      "valid_pixels": 22376396,
+      "tp": 167146,
+      "fp": 576169,
+      "fn": 149491,
+      "weed_iou_pct": 18.721424363187523
+    },
+    "checkpoint_sha256": "fbce9c06d8390f0e506d2af7b97a8ca3dbb4806896c267c1ada9448632ac3e3f",
+    "loss_first": 0.061355140060186386,
+    "loss_last": 0.011226005852222443,
+    "elapsed_seconds": 16.5
+  },
+  {
+    "seed": 4,
+    "shots": 1,
+    "train_tile": "000/frame0185",
+    "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+    "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+    "source_checkpoint_sha256": "b99d19109ff20c1458b9f710bd035894ef8d015feb726ac3d0fc7c086ed34ee1",
+    "optimizer_steps": 100,
+    "train_label_counts_bg_crop_weed": [
+      149749,
+      7536,
+      15515
+    ],
+    "validation": {
+      "scene": "002",
+      "frames_total": 252,
+      "frames_with_valid_pixels": 159,
+      "valid_pixels": 22376396,
+      "tp": 177130,
+      "fp": 572034,
+      "fn": 139507,
+      "weed_iou_pct": 19.932010834155722
+    },
+    "checkpoint_sha256": "3111f579c3fe67f00294fb1393cc9c4224f39f24ef3b1130c2fdae92fecdff23",
+    "loss_first": 0.2601642608642578,
+    "loss_last": 0.07929149270057678,
+    "elapsed_seconds": 16.59
+  }
+]

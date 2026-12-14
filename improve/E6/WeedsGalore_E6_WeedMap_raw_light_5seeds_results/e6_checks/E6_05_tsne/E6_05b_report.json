@@ -1,0 +1,945 @@
+{
+  "settings_sha256": "f6ca3af301ca23f58c26211793d0cb80bf03e4574df79160219c222461a3bcad",
+  "checkpoint_sha256": "6c6e42a6ebed576ee87c1b1952e1b8399b7188f20af00534347cd1bdba4ee4d0",
+  "run_config": "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/e5_checks/E5_05d_E2/source_metadata/raw_light/lodo_2023-05-25/seed0/run_config.json",
+  "run_config_sha256": "a0535de9317def70ea0e3c8c8a29e88d3f94c48dd6f6ecf7d8255e1c3aba623d",
+  "encoder": "encoder.encoder",
+  "feature_layer": "encoder.encoder.layer_norm.3",
+  "descriptors_shape": [
+    240,
+    512
+  ],
+  "frames": [
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-25",
+      "frame": "2023-05-25_0473",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-25",
+      "frame": "2023-05-25_0672",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-25",
+      "frame": "2023-05-25_0681",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-25",
+      "frame": "2023-05-25_1002",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-25",
+      "frame": "2023-05-25_1055",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-25",
+      "frame": "2023-05-25_1074",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-30",
+      "frame": "2023-05-30_0039",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-30",
+      "frame": "2023-05-30_0075",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-30",
+      "frame": "2023-05-30_0450",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-30",
+      "frame": "2023-05-30_0487",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-30",
+      "frame": "2023-05-30_0945",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-05-30",
+      "frame": "2023-05-30_1025",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-06",
+      "frame": "2023-06-06_0353",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-06",
+      "frame": "2023-06-06_0451",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-06",
+      "frame": "2023-06-06_0680",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-06",
+      "frame": "2023-06-06_0728",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-06",
+      "frame": "2023-06-06_0736",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-06",
+      "frame": "2023-06-06_1039",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-15",
+      "frame": "2023-06-15_0157",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-15",
+      "frame": "2023-06-15_0169",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-15",
+      "frame": "2023-06-15_0462",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-15",
+      "frame": "2023-06-15_0728",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-15",
+      "frame": "2023-06-15_0763",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "WeedsGalore",
+      "group": "2023-06-15",
+      "frame": "2023-06-15_0996",
+      "native_hw": [
+        600,
+        600
+      ],
+      "input_hw": [
+        600,
+        600
+      ],
+      "feature_hw": [
+        19,
+        19
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "000",
+      "frame": "frame0046",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "000",
+      "frame": "frame0057",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "000",
+      "frame": "frame0074",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "000",
+      "frame": "frame0110",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "000",
+      "frame": "frame0158",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "000",
+      "frame": "frame0170",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "001",
+      "frame": "frame0028",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "001",
+      "frame": "frame0054",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "001",
+      "frame": "frame0070",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "001",
+      "frame": "frame0101",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "001",
+      "frame": "frame0146",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "001",
+      "frame": "frame0154",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "002",
+      "frame": "frame0024",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "002",
+      "frame": "frame0114",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "002",
+      "frame": "frame0118",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "002",
+      "frame": "frame0148",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "002",
+      "frame": "frame0183",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "002",
+      "frame": "frame0243",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "003",
+      "frame": "frame0040",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "003",
+      "frame": "frame0068",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "003",
+      "frame": "frame0077",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "003",
+      "frame": "frame0098",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "003",
+      "frame": "frame0102",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "003",
+      "frame": "frame0109",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "004",
+      "frame": "frame0015",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "004",
+      "frame": "frame0016",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "004",
+      "frame": "frame0026",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "004",
+      "frame": "frame0035",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "004",
+      "frame": "frame0073",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    },
+    {
+      "camera": "RedEdge",
+      "group": "004",
+      "frame": "frame0076",
+      "native_hw": [
+        360,
+        480
+      ],
+      "input_hw": [
+        360,
+        480
+      ],
+      "feature_hw": [
+        12,
+        15
+      ]
+    }
+  ],
+  "sklearn_version": "1.6.1",
+  "torch_version": "2.11.0+cu130",
+  "tsne_parameters": {
+    "n_components": 2,
+    "perplexity": 20,
+    "init": "pca",
+    "learning_rate": "auto",
+    "metric": "euclidean",
+    "random_state": 2026,
+    "max_iter": 1000
+  },
+  "kl_divergence": 0.4119631350040436,
+  "border_sampling": "bilinear, border replication, align_corners=False"
+}

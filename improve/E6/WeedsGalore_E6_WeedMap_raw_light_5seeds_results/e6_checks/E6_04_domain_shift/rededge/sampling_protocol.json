@@ -1,0 +1,21 @@
+{
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "seed": 2026,
+  "sample_per_group": 20000,
+  "source_support": "all native image pixels",
+  "rededge_support": "mask=0",
+  "eligible_pixel_counts": {
+    "WG/2023-05-25": 17280000,
+    "WG/2023-05-30": 17280000,
+    "WG/2023-06-06": 17280000,
+    "WG/2023-06-15": 4320000,
+    "RedEdge/000": 15047026,
+    "RedEdge/001": 12380508,
+    "RedEdge/002": 22376396,
+    "RedEdge/003": 13012439,
+    "RedEdge/004": 10957123
+  },
+  "sampling": "uniform pixels without replacement within each date/scene",
+  "index_zero_denominator": "excluded per index; counts in band_index_summary.csv",
+  "interpretation": "unit-scaled image codes; descriptive cross-domain comparison"
+}

@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+  "source_checkpoint_sha256": "6c6e42a6ebed576ee87c1b1952e1b8399b7188f20af00534347cd1bdba4ee4d0",
+  "seed": 0,
+  "train_tile": "004/frame0037",
+  "validation_tile": "002/frame0008",
+  "optimizer_steps": 1,
+  "train_label_counts_bg_crop_weed": [
+    23090,
+    0,
+    0
+  ],
+  "train_loss": 0.09678178280591965,
+  "validation_loss_one_tile": 0.014119463972747326,
+  "gradient_norm": 8.118260383605957,
+  "tracked_parameter": "encoder.encoder.patch_embeddings.0.proj.weight",
+  "max_update": 1.0073184967041016e-05,
+  "first_step_seconds": 0.8571447780000199,
+  "peak_allocated_gib": 0.8804817199707031,
+  "roundtrip_max_abs_diff": 0.0
+}

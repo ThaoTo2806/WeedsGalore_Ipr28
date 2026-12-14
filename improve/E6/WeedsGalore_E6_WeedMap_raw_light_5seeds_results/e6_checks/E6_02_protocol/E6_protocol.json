@@ -1,0 +1,181 @@
+{
+  "archive_comparison": "matched_e5_unit_metadata",
+  "domain_shift": {
+    "bands": [
+      "R",
+      "G",
+      "B",
+      "NIR",
+      "RE"
+    ],
+    "histograms": "Common bins per variable, equal sample count per scene/date within comparison, sample valid pixels using the recorded seed. Sequoia only on available bands after camera-specific validity audit. Record actual sample IDs/counts.",
+    "indices": {
+      "NDRE": "(NIR-RE)/(NIR+RE)",
+      "NDVI": "(NIR-R)/(NIR+R)"
+    },
+    "seed": 2026,
+    "tsne": "Use seed-0 raw_light checkpoint, same encoder feature layer for both domains, balanced source and RedEdge target sample counts, one joint fit with seed 2026. Lock layer, sample size and projection parameters before plotting. Interpret qualitatively.",
+    "zero_denominator": "exclude and report count"
+  },
+  "evaluation": {
+    "after": "step-100 checkpoint on all 204 frames, same E5 scoring support",
+    "before": "E5 primary counts for the identical E2 checkpoint and TTA=none",
+    "metric": "weed IoU from summed TP/(TP+FP+FN) on scene 003",
+    "report": "per seed; paired 1-minus-0, 5-minus-0, 5-minus-1 in percentage points",
+    "tta": "none"
+  },
+  "experiment": "E6",
+  "fine_tuning": {
+    "augmentation": "none",
+    "batch_size": 1,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoint_rule": "final step 100",
+    "early_stopping": false,
+    "ema_during_adaptation": false,
+    "eps": 1e-08,
+    "grad_accumulation": 1,
+    "initialization": "same verified source checkpoint for both shots of a seed",
+    "loss": "unweighted cross-entropy on valid pixels",
+    "lr": 1e-05,
+    "optimizer": "AdamW",
+    "optimizer_steps": 100,
+    "precision": "FP32",
+    "runs": 10,
+    "sampling": "shuffle selected tiles without replacement each cycle; repeat to 100 steps",
+    "schedule": "constant",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "shots": [
+      1,
+      5
+    ],
+    "trainable": "all model parameters",
+    "validation": "scene 002, monitoring only; report validation label budget separately",
+    "weight_decay": 0.01
+  },
+  "prior_target_exposure": "WeedMap labels and E5 scene results were seen before E6. raw_light was chosen after reviewing E5.",
+  "repo_commit": "c7601463397bc404eb7b1e236d7685e336032d39",
+  "source_manifest_sha256": "7fd1a04e057d5601d0b787ecd0f2e1b63d86473023706518bfc6013d31046f26",
+  "source_selection": {
+    "arm": "raw_light",
+    "checkpoints": [
+      {
+        "arm": "raw_light",
+        "checkpoint_sha256": "6c6e42a6ebed576ee87c1b1952e1b8399b7188f20af00534347cd1bdba4ee4d0",
+        "e5_none_unit": "E5_evaluation/E2/none/units/part01_scene003.json",
+        "e5_none_unit_sha256": "df71a49462cd10a4c33acf4ee06e5c8e1575c7da6ae971ad879ed1795f9dad61",
+        "experiment": "E2",
+        "fold": "lodo_2023-05-25",
+        "part": 1,
+        "seed": 0
+      },
+      {
+        "arm": "raw_light",
+        "checkpoint_sha256": "631f652b24c5663cdc11f9082f7eb5561147e5c9eaf7bee290fbaf19ce7afe26",
+        "e5_none_unit": "E5_evaluation/E2/none/units/part05_scene003.json",
+        "e5_none_unit_sha256": "b6504823303a9e90d1536d87ee279bde27bfe3ea1dde59e219fb4f5abe9edb7c",
+        "experiment": "E2",
+        "fold": "lodo_2023-05-25",
+        "part": 5,
+        "seed": 1
+      },
+      {
+        "arm": "raw_light",
+        "checkpoint_sha256": "7327d5e1f50bb58ef3ead5fe9aeaa332cbbdd575ddb25c5228e2150c6cc6805b",
+        "e5_none_unit": "E5_evaluation/E2/none/units/part09_scene003.json",
+        "e5_none_unit_sha256": "03b5ec373fe43ceb104723da1735e8a0d9ea891089827bb9b3efa1d5a5fa3196",
+        "experiment": "E2",
+        "fold": "lodo_2023-05-25",
+        "part": 9,
+        "seed": 2
+      },
+      {
+        "arm": "raw_light",
+        "checkpoint_sha256": "9e805b3265cf873a55b6968919c81cbacf06eeb8c6fc8f93d59f37b34b8b7d95",
+        "e5_none_unit": "E5_evaluation/E2/none/units/part13_scene003.json",
+        "e5_none_unit_sha256": "82430359e9788ff2befba67a6ac915948f67592a16b94bbd3e91b4514d0a5ddd",
+        "experiment": "E2",
+        "fold": "lodo_2023-05-25",
+        "part": 13,
+        "seed": 3
+      },
+      {
+        "arm": "raw_light",
+        "checkpoint_sha256": "b99d19109ff20c1458b9f710bd035894ef8d015feb726ac3d0fc7c086ed34ee1",
+        "e5_none_unit": "E5_evaluation/E2/none/units/part17_scene003.json",
+        "e5_none_unit_sha256": "5ed75b5e12af65061f7b4fbcfa0cf1fbd1abd938027100803bb8a0bdd5575ee9",
+        "experiment": "E2",
+        "fold": "lodo_2023-05-25",
+        "part": 17,
+        "seed": 4
+      }
+    ],
+    "fold": "lodo_2023-05-25",
+    "fold_rule": "first chronological source fold, fixed across all five seeds"
+  },
+  "target": {
+    "adaptation_scenes": [
+      "000",
+      "001",
+      "004"
+    ],
+    "bands": [
+      "R",
+      "G",
+      "B",
+      "NIR",
+      "RE"
+    ],
+    "camera": "RedEdge",
+    "input": "native 360x480; uint8 / 255; input_norm=none",
+    "mask_and_labels": "mask=0; distributed color GT black=background, green=crop, red=weed; ignore mask=255 for both training and primary scoring",
+    "split_note": "Published RedEdge test scene; custom adaptation/validation division.",
+    "test_scenes": [
+      "003"
+    ],
+    "validation_scenes": [
+      "002"
+    ]
+  },
+  "tile_sampling": {
+    "algorithm": "Start with scene/frame IDs sorted lexicographically. Use NumPy Generator(PCG64(seed)) to shuffle scene order, then each scene's tile list in that order. Visit scenes round-robin, accepting the next eligible tile with verified non-overlap against already accepted tiles. Stop at five. The first accepted tile is also the one-shot set.",
+    "eligible": "adaptation scenes only; five bands and labels available; mask=0 support",
+    "no_selection_by": [
+      "weed pixel count",
+      "model prediction",
+      "validation or test score"
+    ],
+    "overlap": "Document footprint/coordinate or independently validated spatial evidence. Distinct frame IDs alone do not verify non-overlap. Record unresolved cases.",
+    "record": [
+      "scene",
+      "frame",
+      "seed",
+      "selection_order",
+      "overlap_evidence",
+      "valid_pixels",
+      "background_pixels",
+      "crop_pixels",
+      "weed_pixels"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "shots_total_per_seed": [
+      1,
+      5
+    ]
+  },
+  "weedmap_archive_sha256": "dacb80545c98a39fa6dfac0662882d8b508add7db6bbb7e3ad5e46c5235ef928"
+}

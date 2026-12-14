@@ -1,0 +1,67 @@
+{
+  "seed": 2,
+  "shots": 5,
+  "train_tiles": [
+    "004/frame0029",
+    "000/frame0051",
+    "001/frame0068",
+    "004/frame0055",
+    "000/frame0063"
+  ],
+  "optimizer_steps": 100,
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+  "source_checkpoint_sha256": "7327d5e1f50bb58ef3ead5fe9aeaa332cbbdd575ddb25c5228e2150c6cc6805b",
+  "train_label_counts_bg_crop_weed": [
+    386613,
+    12443,
+    38000
+  ],
+  "per_tile_label_counts": {
+    "004/frame0029": [
+      8879,
+      0,
+      0
+    ],
+    "000/frame0051": [
+      22305,
+      0,
+      4291
+    ],
+    "001/frame0068": [
+      43596,
+      8403,
+      3982
+    ],
+    "004/frame0055": [
+      155768,
+      0,
+      17032
+    ],
+    "000/frame0063": [
+      156065,
+      4040,
+      12695
+    ]
+  },
+  "tiles_with_weed": 4,
+  "uses_per_tile": {
+    "001/frame0068": 20,
+    "000/frame0063": 20,
+    "004/frame0055": 20,
+    "004/frame0029": 20,
+    "000/frame0051": 20
+  },
+  "validation": {
+    "scene": "002",
+    "frames_total": 252,
+    "frames_with_valid_pixels": 159,
+    "valid_pixels": 22376396,
+    "tp": 206663,
+    "fp": 273082,
+    "fn": 109974,
+    "weed_iou_pct": 35.04431771742135
+  },
+  "checkpoint_sha256": "7cae71832f02831d556102bdf2e6ea9d395d1d138991a1231cb24f01fb231911",
+  "elapsed_seconds": 19.24
+}

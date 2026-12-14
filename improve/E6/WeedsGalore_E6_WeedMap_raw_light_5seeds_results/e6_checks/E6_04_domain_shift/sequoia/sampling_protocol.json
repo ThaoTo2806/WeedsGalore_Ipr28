@@ -1,0 +1,17 @@
+{
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "seed": 2026,
+  "sample_per_group": 20000,
+  "groups": 12,
+  "variables": [
+    "R",
+    "G",
+    "NIR",
+    "RE",
+    "NDVI",
+    "NDRE"
+  ],
+  "sampling": "uniform without replacement within each scene/date",
+  "mask_support_evidence": "sequoia_mask_signal.csv",
+  "source_and_rededge_samples": "../rededge/sampled_pixels.csv.gz"
+}

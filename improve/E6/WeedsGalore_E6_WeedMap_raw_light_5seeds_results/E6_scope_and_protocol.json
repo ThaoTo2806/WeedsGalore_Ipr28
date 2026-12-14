@@ -1,0 +1,40 @@
+{
+  "experiment": "E6 WeedMap domain shift and few-shot",
+  "repo_commit": "c7601463397bc404eb7b1e236d7685e336032d39",
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "tile_selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+  "source": "E2 raw_light, lodo_2023-05-25, seeds 0..4",
+  "source_selection_context": "WeedMap labels and E5 scene results were seen before E6. raw_light was chosen after reviewing E5.",
+  "adaptation_scenes": [
+    "000",
+    "001",
+    "004"
+  ],
+  "shots_total_per_seed": [
+    1,
+    5
+  ],
+  "optimizer_steps_per_run": 100,
+  "checkpoint_rule": "final step 100",
+  "validation": {
+    "scene": "002",
+    "use": "monitoring only",
+    "frames": 252,
+    "frames_with_valid_pixels": 159,
+    "valid_labelled_pixels": 22376396,
+    "gt_weed_pixels": 316637
+  },
+  "test": {
+    "scene": "003",
+    "distinct_frames": 204,
+    "frames_with_valid_pixels": 102,
+    "valid_pixels": 13012439,
+    "gt_weed_pixels": 343799,
+    "tta": "none",
+    "metric": "scene weed IoU from summed TP, FP and FN",
+    "fewshot_runs": 10,
+    "reused_zero_shot_runs": 5
+  },
+  "geometry_scope": "Within-scene raster non-overlap; adaptation/validation/test separated by scene ID.",
+  "tsne": "one joint qualitative projection; 120 source + 120 target descriptors"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_NOT_LOCATED",
+  "official_documentation": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3ae97814-1570-4760-95b8-a9a3eac21975/content",
+  "sources": {},
+  "attempts": [
+    {
+      "source": "https://robotics.ethz.ch/~asl-datasets/2018-weedMap-dataset-release/scripts/redEdge_from_ortho_to_tiles.m",
+      "result": "HTTPSConnectionPool(host='robotics.ethz.ch', port=443): Max retries exceeded with url: /~asl-datasets/2018-weedMap-dataset-release/scripts/redEdge_from_ortho_to_tiles.m (Caused by ConnectTimeoutError(<HTTPSConnection(host='robotics.ethz.ch', port=443) at 0x7b9b44fbbd90>, 'Connection to robotics.ethz"
+    },
+    {
+      "source": "https://robotics.ethz.ch/~asl-datasets/2018-weedMap-dataset-release/scripts/redEdge_from_tile_to_ortho_ground_truth.m",
+      "result": "HTTPSConnectionPool(host='robotics.ethz.ch', port=443): Max retries exceeded with url: /~asl-datasets/2018-weedMap-dataset-release/scripts/redEdge_from_tile_to_ortho_ground_truth.m (Caused by ConnectTimeoutError(<HTTPSConnection(host='robotics.ethz.ch', port=443) at 0x7b9b60598190>, 'Connection to r"
+    }
+  ],
+  "tile_selection": "pending; no tile IDs selected by this cell"
+}

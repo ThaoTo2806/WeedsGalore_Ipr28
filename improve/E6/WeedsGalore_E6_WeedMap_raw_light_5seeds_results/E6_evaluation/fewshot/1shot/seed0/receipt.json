@@ -1,0 +1,28 @@
+{
+  "seed": 0,
+  "shots": 1,
+  "train_tile": "004/frame0037",
+  "protocol_sha256": "4fffb9e4280c2fd25c8baf88644a878b3846b200ed3dae1f291f420af038f54c",
+  "selection_sha256": "505b16a829a108b29328adeb6260b84b939346d834824e43c13d5da79f50c436",
+  "source_checkpoint_sha256": "6c6e42a6ebed576ee87c1b1952e1b8399b7188f20af00534347cd1bdba4ee4d0",
+  "optimizer_steps": 100,
+  "train_label_counts_bg_crop_weed": [
+    23090,
+    0,
+    0
+  ],
+  "validation": {
+    "scene": "002",
+    "frames_total": 252,
+    "frames_with_valid_pixels": 159,
+    "valid_pixels": 22376396,
+    "tp": 247978,
+    "fp": 1008750,
+    "fn": 68659,
+    "weed_iou_pct": 18.709856064681485
+  },
+  "checkpoint_sha256": "d4b11a775d54f1bb7677894351bfd0813eba571d29532e038f50139bc49f9a3a",
+  "loss_first": 0.09678178280591965,
+  "loss_last": 0.0016651276964694262,
+  "elapsed_seconds": 16.09
+}
