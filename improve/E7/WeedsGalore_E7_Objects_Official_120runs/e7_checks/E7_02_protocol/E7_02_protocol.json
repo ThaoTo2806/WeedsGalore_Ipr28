@@ -1,0 +1,111 @@
+{
+  "arm_definitions": {
+    "f1": {
+      "ccmc": false,
+      "head": "bilinear",
+      "llr_source": "f1",
+      "segformer": true,
+      "use_low_level_refine": true
+    },
+    "no_llr": {
+      "ccmc": false,
+      "head": "bilinear",
+      "llr_source": "none",
+      "segformer": true,
+      "use_low_level_refine": false
+    },
+    "raw_msi": {
+      "ccmc": false,
+      "head": "bilinear",
+      "llr_source": "raw",
+      "segformer": true,
+      "use_low_level_refine": true
+    },
+    "raw_rgb": {
+      "ccmc": false,
+      "head": "bilinear",
+      "llr_source": "raw_rgb",
+      "segformer": true,
+      "use_low_level_refine": true
+    }
+  },
+  "arms": [
+    "no_llr",
+    "f1",
+    "raw_rgb",
+    "raw_msi"
+  ],
+  "config_sha256": "bd408701af1ef36f3a4456fe5377de355a74788a3683987c2a1ae41fb09a759d",
+  "distinct_images": 156,
+  "e1_checkpoint_manifest_sha256": "00c417dead5fd8426c462eb2879f43bc5b2b99899015c1a4eefe156a7e05d1b0",
+  "error_examples": {
+    "crop_confusion": "use predicted and GT semantic classes to show crop/weed confusion",
+    "merge": "one predicted component overlaps multiple GT weed IDs",
+    "note": "save overlap counts for illustration separately from accepted one-to-one matches",
+    "split": "multiple predicted components overlap one GT weed ID"
+  },
+  "evaluator_at_inventory_sha256": "61ba5a2903c30a320ace900160a4b926c6cb940c8cf56c372e023002b09fe4d8",
+  "experiment": "E7 weed object counting",
+  "fold_test_sha256": {
+    "lodo_2023-05-25": "58867968a6b3981502ba6fe263c208094ebb4f7f713960c36cdd40e7d3d56a66",
+    "lodo_2023-05-30": "f49dd9fc50dfc5b84159c7c5a5356003b94e405f417e78fddbb25f65574ad7c5",
+    "lodo_2023-06-06": "800de5062a6ef23b7c41f9bd4b0543bf022ada24d93a316aaa6124b68ebcb3dc",
+    "lodo_2023-06-15": "3003e6b7923814f7d6018af05ffe24ab2d82b0fe09920013c7a84266165c5066"
+  },
+  "ground_truth": {
+    "area_units": "pixel area on evaluator grid",
+    "observed_E1_bin_ranges_not_thresholds": {
+      "large": [
+        148,
+        8068
+      ],
+      "medium": [
+        46,
+        147
+      ],
+      "small": [
+        3,
+        45
+      ]
+    },
+    "size_groups": "reuse E1 size-bin rule; verify exact boundaries and grid in E7.03",
+    "source": "official WeedsGalore instance IDs on valid semantic weed pixels"
+  },
+  "image_evaluations": 3120,
+  "matching": {
+    "evidence": "save accepted pair IDs, intersection, union, IoU and both object areas",
+    "rule": "eligible IoU >= threshold; greedy descending IoU; each GT and prediction used once",
+    "threshold_primary": 0.5,
+    "threshold_sensitivity": 0.25,
+    "tie_break": "equal IoU: ascending predicted component ID, then ascending GT ID",
+    "unit": "one image, one run, one IoU threshold"
+  },
+  "metrics": {
+    "aggregation": "pool counts within fold/seed; report individual folds and equal-weight four-fold means per seed, then mean and sample SD over seeds; disclose undefined folds",
+    "count_error": "per image: n_pred - n_gt; report mean signed error and mean absolute error",
+    "empty_cases": "keep empty images for counts; undefined ratios are NA; retain denominators",
+    "mean_iou_all_gt": "sum of IoUs of accepted pairs / number of GT weed objects; missed GT contributes 0",
+    "mean_matched_iou": "sum of IoUs of accepted pairs / TP",
+    "overall": "precision=TP/(TP+FP); recall=TP/(TP+FN); F1=2TP/(2TP+FP+FN)",
+    "size_reporting": "matched TP and missed FN grouped by GT area; unmatched FP grouped by predicted area"
+  },
+  "prediction": {
+    "connectivity": 8,
+    "labels": "argmax of semantic logits using official E1 evaluation preprocessing",
+    "min_predicted_area_px": 0,
+    "source": "official E1 best_val checkpoint, SHA matched per arm/fold/seed",
+    "validity": "apply official evaluator valid-pixel mask before connected components",
+    "weed_class": 2
+  },
+  "repo_commit": "0c178aec1f43e53dc071cf19c977de8dba465bae",
+  "runs": 80,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "split": "test",
+  "tta": "none"
+}

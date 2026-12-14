@@ -1,0 +1,28 @@
+{
+  "protocol_sha256": "eb5790c2f2e8529741fc0506c3e28a378728d3d626d9fc344daed941fcd2e784",
+  "matcher_sha256": "0b77880e755636481b2e7c7f94996b2f0714d33cacb4c8ecffb9a3301d74744a",
+  "synthetic_tests_passed": [
+    "perfect",
+    "missed GT",
+    "extra prediction",
+    "both empty",
+    "merge two GT",
+    "split at 0.50",
+    "split at 0.25",
+    "exact 0.25 boundary",
+    "8-neighbour diagonal",
+    "invalid bridge removed"
+  ],
+  "area_boundaries_tested": [
+    1,
+    45,
+    46,
+    147,
+    148
+  ],
+  "real_image": "2023-05-25_0109",
+  "real_smoke_input": "GT semantic weed mask used as a synthetic prediction",
+  "official_gt_objects": 17,
+  "components_of_gt_semantic_mask": 17,
+  "model_inference": false
+}

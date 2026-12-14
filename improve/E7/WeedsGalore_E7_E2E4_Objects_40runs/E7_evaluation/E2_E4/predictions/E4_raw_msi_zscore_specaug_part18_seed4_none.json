@@ -1,0 +1,15 @@
+{
+  "experiment": "E4",
+  "arm": "raw_msi_zscore_specaug",
+  "part": 18,
+  "fold": "lodo_2023-05-30",
+  "seed": 4,
+  "tta": "none",
+  "images": 48,
+  "checkpoint_sha256": "de74ba690c9f8b540a8379bbada85b318c96ead2a8cb5326292e2369b2df13d6",
+  "norm_sha256": "4a5227b033e7e5b08e345085bc7300471705b1bc2cb8b695393848d539a35dcf",
+  "config_sha256": "e277e5aca8099d86e0e76aa9ffdc2adc88c50b08d31c1bbd2d9944526ce413ab",
+  "reference_sha256": "2c7d812aaa3c9ead28742beefe5e28fac2166e738ab259b83c618d127aed194c",
+  "masks": "/kaggle/working/E7_evaluation/E2_E4/predictions/E4_raw_msi_zscore_specaug_part18_seed4_none_masks.npz",
+  "masks_sha256": "c9185945d87b5f80c24d19023420c9ce15e3fe3276239e346ad7ca97f60d121b"
+}

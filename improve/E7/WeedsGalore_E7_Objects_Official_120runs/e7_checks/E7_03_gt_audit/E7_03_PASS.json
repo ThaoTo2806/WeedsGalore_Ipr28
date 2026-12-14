@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "eb5790c2f2e8529741fc0506c3e28a378728d3d626d9fc344daed941fcd2e784",
+  "dataset_root": "/kaggle/working/weedsgalore-dataset",
+  "images": 156,
+  "gt_weed_objects": 10029,
+  "objects_by_size": {
+    "small": 3430,
+    "medium": 3228,
+    "large": 3371
+  },
+  "images_without_gt_weed_objects": 0,
+  "semantic_weed_pixels_without_positive_instance_id": 0,
+  "size_rule_checked_against_E1_records": "small <=45; medium 46..147; large >=148",
+  "e1_reference_csv_sha256": {
+    "lodo_2023-05-25": "60862cf3c723cf342499e046189cbea6a227696929dd15098b710eb3292d6cd3",
+    "lodo_2023-05-30": "19ef788358f04aae0be3e6e9d8022bd6a50487708669676905afaaf1c613c116",
+    "lodo_2023-06-06": "4cd30706e4cc22946bc349edf5edb74701ebe844d61f7e0596c26cf3163757bf",
+    "lodo_2023-06-15": "9b6c19ce1f8eb3cd3257ac1f6e09c913ee82b6dfd770417fa5f86a172089e03f"
+  },
+  "gt_images_sha256": "3c418bc27ddb3565c91596dcb7acf97fe221e8a40294212c59f7e9bfac0e9190",
+  "gt_objects_sha256": "11b9f9ead5a73f055275b5e3a837acfdb117b4165dd315d02667eba9ff60a470"
+}

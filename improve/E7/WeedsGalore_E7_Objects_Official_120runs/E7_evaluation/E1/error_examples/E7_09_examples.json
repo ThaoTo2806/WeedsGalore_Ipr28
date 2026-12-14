@@ -1,0 +1,93 @@
+{
+  "selection": "raw_msi, seed 0, TTA none; first qualifying image by fold and image ID",
+  "merge_rule": "one predicted component covers >=50% of each of >=2 GT weeds",
+  "split_rule": "one GT weed overlaps >=2 predictions, each intersection >=10% of GT and >=50% of prediction",
+  "class_error_rule": "largest 8-connected directional error in first qualifying image, >=20 pixels",
+  "missing": [],
+  "examples": [
+    {
+      "kind": "merge",
+      "image_id": "2023-05-25_0363",
+      "arm": "raw_msi",
+      "seed": 0,
+      "fold": "lodo_2023-05-25",
+      "tta": "none",
+      "checkpoint_sha256": "fdb9523382cfa99eda1b05af0555ba6b0b6ba0c0a2b5ed3b49e74815f6b07dfd",
+      "masks_sha256": "0826d732bf262c5ff862c6ad3296e8c8adfdd2bc3b0ca8b2724102d30738d6f1",
+      "bbox_xyxy_exclusive": [
+        257,
+        392,
+        307,
+        443
+      ],
+      "figure": "E7_09_merge_2023-05-25_0363.png",
+      "gt_ids": [
+        25,
+        26
+      ],
+      "pred_ids": [
+        9
+      ]
+    },
+    {
+      "kind": "split",
+      "image_id": "2023-05-25_0147",
+      "arm": "raw_msi",
+      "seed": 0,
+      "fold": "lodo_2023-05-25",
+      "tta": "none",
+      "checkpoint_sha256": "fdb9523382cfa99eda1b05af0555ba6b0b6ba0c0a2b5ed3b49e74815f6b07dfd",
+      "masks_sha256": "0826d732bf262c5ff862c6ad3296e8c8adfdd2bc3b0ca8b2724102d30738d6f1",
+      "bbox_xyxy_exclusive": [
+        309,
+        458,
+        375,
+        510
+      ],
+      "figure": "E7_09_split_2023-05-25_0147.png",
+      "gt_ids": [
+        6
+      ],
+      "pred_ids": [
+        19,
+        21
+      ]
+    },
+    {
+      "kind": "crop_as_weed",
+      "image_id": "2023-05-25_0109",
+      "arm": "raw_msi",
+      "seed": 0,
+      "fold": "lodo_2023-05-25",
+      "tta": "none",
+      "checkpoint_sha256": "fdb9523382cfa99eda1b05af0555ba6b0b6ba0c0a2b5ed3b49e74815f6b07dfd",
+      "masks_sha256": "0826d732bf262c5ff862c6ad3296e8c8adfdd2bc3b0ca8b2724102d30738d6f1",
+      "bbox_xyxy_exclusive": [
+        486,
+        556,
+        532,
+        600
+      ],
+      "figure": "E7_09_crop_as_weed_2023-05-25_0109.png",
+      "error_pixels_in_component": 50
+    },
+    {
+      "kind": "weed_as_crop",
+      "image_id": "2023-05-25_0114",
+      "arm": "raw_msi",
+      "seed": 0,
+      "fold": "lodo_2023-05-25",
+      "tta": "none",
+      "checkpoint_sha256": "fdb9523382cfa99eda1b05af0555ba6b0b6ba0c0a2b5ed3b49e74815f6b07dfd",
+      "masks_sha256": "0826d732bf262c5ff862c6ad3296e8c8adfdd2bc3b0ca8b2724102d30738d6f1",
+      "bbox_xyxy_exclusive": [
+        491,
+        572,
+        535,
+        600
+      ],
+      "figure": "E7_09_weed_as_crop_2023-05-25_0114.png",
+      "error_pixels_in_component": 34
+    }
+  ]
+}

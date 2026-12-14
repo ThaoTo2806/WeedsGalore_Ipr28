@@ -1,0 +1,19 @@
+{
+  "main": "E1: no_llr, f1, raw_rgb, raw_msi",
+  "supplementary": "E2: raw_light; E4: raw_msi_zscore_specaug",
+  "unique_test_images": 156,
+  "seeds": 5,
+  "checkpoint_sets": 120,
+  "image_evaluations": 4680,
+  "primary_iou": 0.5,
+  "sensitivity_iou": 0.25,
+  "gt_objects_per_arm_seed": 10029,
+  "gt_size_bins": {
+    "small_le45": 3430,
+    "medium_46_147": 3228,
+    "large_ge148": 3371
+  },
+  "matching": "8-connected predictions, min_area=0, greedy one-to-one by IoU",
+  "size_convention": "TP/FN by GT area; FP by predicted area",
+  "example_selection": "raw_msi, seed 0, TTA none; first qualifying image by fold and image ID"
+}
