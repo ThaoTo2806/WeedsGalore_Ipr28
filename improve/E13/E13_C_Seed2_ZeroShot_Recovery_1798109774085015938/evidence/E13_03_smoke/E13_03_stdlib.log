@@ -1,0 +1,115 @@
+============================================================================
+E13.03 | PROTOCOL LOCK & MODEL SMOKE TEST
+============================================================================
+
+[1] EVIDENCE VERIFICATION
+PASS E13_01_schedule.csv
+PASS E13_01_verified_checkpoints.csv
+PASS E13_02_scene_support.csv
+PASS E13_02_locked_tiles.csv
+PASS E13_02_label_budget.csv
+Account: C
+Seed: 2
+Parts: [9, 10, 11, 12]
+Few-shot part: 9
+
+[2] PROTOCOL VERIFICATION
+PASS stdlib CSV 16
+Protocol: 2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6
+Model family: SegFormer MiT-B2
+Bands: R, G, B, NIR, RE
+Native input: 1 x 5 x 360 x 480
+Output: 1 x 3 x 360 x 480
+Precision: FP32
+TTA: none
+PASS protocol lock
+
+[3] GPU RUNTIME
+GPU: Tesla T4
+PyTorch: 2.11.0+cu128
+CUDA: 12.8
+cuDNN: 91900
+Transformers: 4.45.2
+Matmul TF32: False
+cuDNN TF32: False
+
+[4] ADAPTATION SMOKE TILE
+Scene: 004
+Frame: frame0029
+Input shape: (5, 360, 480)
+Input dtype: float32
+Valid pixels: 8879
+Background: 8879
+Crop: 0
+Weed: 0
+NOTE: No weed pixels in historical 1-shot tile. Retaining original selection.
+
+[5] SMOKE SCHEDULE
+[{'arm': 'no_llr', 'seed': 2, 'fold': 'lodo_2023-05-25', 'part': 9, 'budget': 0}, {'arm': 'raw_msi', 'seed': 2, 'fold': 'lodo_2023-05-25', 'part': 9, 'budget': 0}, {'arm': 'f1', 'seed': 2, 'fold': 'lodo_2023-05-25', 'part': 9, 'budget': 0}, {'arm': 'raw_rgb_nir', 'seed': 2, 'fold': 'lodo_2023-05-25', 'part': 9, 'budget': 0}]
+
+[6] MODEL SMOKE TEST
+
+----------------------------------------------------------------------------
+[1/4] START no_llr
+PASS checkpoint SHA: b437408bf806
+PASS strict model load
+PASS E11 parameter reference: 24,401,155
+PASS evaluation forward
+PASS backward | loss=0.027880
+Peak allocated: 601.58 MiB
+PASS no_llr | 8.87 s
+
+----------------------------------------------------------------------------
+[2/4] START raw_msi
+PASS checkpoint SHA: c449525b5976
+PASS strict model load
+PASS E11 parameter reference: 24,607,827
+PASS evaluation forward
+PASS backward | loss=0.254140
+Peak allocated: 810.51 MiB
+PASS raw_msi | 1.29 s
+
+----------------------------------------------------------------------------
+[3/4] START f1
+PASS checkpoint SHA: 3af7a3ade24f
+PASS strict model load
+PASS E11 parameter reference: 24,608,739
+PASS evaluation forward
+PASS backward | loss=0.040780
+Peak allocated: 821.37 MiB
+PASS f1 | 1.29 s
+
+----------------------------------------------------------------------------
+[4/4] START raw_rgb_nir
+PASS checkpoint SHA: 585708ce0646
+PASS strict model load
+PASS E11 parameter reference: 24,607,827
+PASS evaluation forward
+PASS backward | loss=0.012434
+Peak allocated: 814.69 MiB
+PASS raw_rgb_nir | 1.23 s
+
+============================================================================
+[7] SMOKE SUMMARY
+============================================================================
+account,seed,part,arm,checkpoint_sha256,llr_source,params,logit_min,logit_max,loss,gradient_tensors,peak_allocated_MiB,elapsed_seconds,strict_load,forward_pass,backward_pass,optimizer_update
+C,2,9,no_llr,b437408bf80675e623b09593843fbda360be541fbbb7870cfab96e1a7af73f40,none,24401155,-3.785977840423584,4.11948299407959,0.027880050241947174,375,601.58203125,8.872820854187012,True,True,True,False
+C,2,9,raw_msi,c449525b5976aa9487015097803e45751994e2b76d27d7c2f5984e1389da00b6,raw,24607827,-3.6601004600524902,3.6794888973236084,0.2541399598121643,384,810.509765625,1.2913625240325928,True,True,True,False
+C,2,9,f1,3af7a3ade24f6ffdb4d745f3bfe1de504b6b79b3d116e66fb3c29461ec946a58,f1,24608739,-3.967381238937378,3.981682777404785,0.040780168026685715,384,821.37158203125,1.2860972881317139,True,True,True,False
+C,2,9,raw_rgb_nir,585708ce0646b71ba80740d17853f2ba703f321c17d3f76bd18c9ea5f5789c2c,raw_rgb_nir,24607827,-3.6937990188598633,3.9165761470794678,0.012433941476047039,384,814.68994140625,1.2280042171478271,True,True,True,False
+
+
+============================================================================
+Account: C
+Seed: 2
+Strict checkpoint loads: 4 / 4
+Forward tests: 4 / 4
+Backward tests: 4 / 4
+Optimizer updates: 0
+Test evaluations: 0
+Source checkpoints modified: NO
+Report: /kaggle/working/e13_checks/E13_03_smoke/E13_03_PASS.json
+SHA-256: df935ec80bb24d5a5ad26a32399ff86af2356c5f7ae2b7c5b4c6c6c0565d70a0
+Elapsed: 13.74 s
+============================================================================
+E13.03 SMOKE PASS | 4 models | FP32 forward + backward
