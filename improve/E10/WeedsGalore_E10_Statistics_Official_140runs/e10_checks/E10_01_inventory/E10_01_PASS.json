@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "repository_revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "dates": {
+    "2023-05-25": 48,
+    "2023-05-30": 48,
+    "2023-06-06": 48,
+    "2023-06-15": 12
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tta": "none",
+  "semantic_source": "Official E1 confusion matrices",
+  "object_source": "E7 and E9 object evaluation",
+  "object_iou_threshold": 0.5,
+  "runs": 140,
+  "unique_images": 156,
+  "paired_image_evaluations": 5460,
+  "gt_objects_per_arm_seed": 10029,
+  "documented_replay_discrepancies": 4,
+  "sensitivity_excluded_images": [
+    "2023-05-30_0649",
+    "2023-06-06_0670",
+    "2023-06-15_0169",
+    "2023-06-15_0728"
+  ],
+  "official_references": {
+    "E1_all_runs_with_instance_recall.csv": {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_all_runs_with_instance_recall.csv",
+      "sha256": "4825303557ee8a4210be16c80305d943a7a9bf62a99e795059129b6dc477db2a",
+      "rows": 140,
+      "columns": [
+        "arm",
+        "fold",
+        "seed",
+        "tta",
+        "n_images",
+        "n_instances",
+        "params",
+        "sha256",
+        "eval_commit",
+        "miou",
+        "iou_bg",
+        "iou_crop",
+        "iou_weed",
+        "bf1_crop",
+        "bf1_weed",
+        "bf1_fg",
+        "part",
+        "status",
+        "elapsed_seconds",
+        "instance_recall",
+        "small_weed_recall",
+        "small_instances",
+        "total_instances"
+      ]
+    },
+    "E1_macro_by_seed.csv": {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_macro_by_seed.csv",
+      "sha256": "5dc1997818d32030b67a7815e381c39d9f2462eccaea66cb18e9ab20a034858f",
+      "rows": 35,
+      "columns": [
+        "arm",
+        "seed",
+        "miou",
+        "iou_bg",
+        "iou_crop",
+        "iou_weed",
+        "bf1_crop",
+        "bf1_weed",
+        "bf1_fg",
+        "instance_recall",
+        "small_weed_recall"
+      ]
+    },
+    "E1_macro_mean.csv": {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_macro_mean.csv",
+      "sha256": "5bde2aef01bd3702c396f918f1dddd2e916ef1f5c986a42089e80e6d3f2c4e1b",
+      "rows": 7,
+      "columns": [
+        "arm",
+        "miou",
+        "iou_bg",
+        "iou_crop",
+        "iou_weed",
+        "bf1_crop",
+        "bf1_weed",
+        "bf1_fg",
+        "instance_recall",
+        "small_weed_recall"
+      ]
+    },
+    "E1_macro_sd.csv": {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_macro_sd.csv",
+      "sha256": "1ab359dd0c07715d1a07bac2c5cab8dac98b29b35cc7e2f21ff53ba58b153c00",
+      "rows": 7,
+      "columns": [
+        "arm",
+        "miou",
+        "iou_bg",
+        "iou_crop",
+        "iou_weed",
+        "bf1_crop",
+        "bf1_weed",
+        "bf1_fg",
+        "instance_recall",
+        "small_weed_recall"
+      ]
+    },
+    "E1_leave_one_date_out_by_seed.csv": {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_leave_one_date_out_by_seed.csv",
+      "sha256": "74f9edca0275075daf133609c8791bb499bb3c66867792b7377ddcf071e1fa64",
+      "rows": 140,
+      "columns": [
+        "arm",
+        "seed",
+        "excluded_date",
+        "miou",
+        "iou_weed",
+        "bf1_weed",
+        "small_weed_recall"
+      ]
+    }
+  },
+  "existing_cover_candidates": [],
+  "outputs": {
+    "E10_01_E1_source_manifest.csv": "40855f53c5ecf69e69d9ad06d164efc215f1360213f29ac718f125fb1147cb87",
+    "E10_01_paired_per_image.csv": "99e9dcb9764d9261cffb3337c343fb5a64e6d1577f502be634aa583b012fbc68",
+    "E10_01_gt_support_by_date.csv": "9a3a1ebaeab3e3119135243e124e43713318e26d9804be12e2a9f2f9ddbe44c3"
+  },
+  "elapsed_seconds": 1.095761775970459
+}

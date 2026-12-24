@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "metrics": [
+    "miou",
+    "iou_weed",
+    "cover_mae_pp",
+    "count_mae"
+  ],
+  "seeds": 5,
+  "pairs_per_metric": 21,
+  "total_comparisons": 84,
+  "direction_reversals": 2,
+  "ci_status_changes": 12,
+  "same_best_all_metrics": true,
+  "reference_comparisons_verified": 84,
+  "interpretation": "Descriptive stability under equal-date and pooled aggregation. Rank correlations use seven configurations.",
+  "outputs": {
+    "E10_05_model_ranking.csv": "61af43068cc47e5599048230490d6abae9e7342905a4144485b33085486f08fe",
+    "E10_05_rank_correlations.csv": "4e309d10eedaa41e1cb28e1b6f17928e41def09ca4bb34ef08769ff70acf73d4",
+    "E10_05_seed_rank_correlations.csv": "c4d149bc3292f957dc91c92a05d3f4f446ed36e2bb3a00dfd6fe0de70e617a90",
+    "E10_05_seed_rank_summary.csv": "d231d5b36b3abdc04a3cac03138cb7745a13045d5feb0be53a6147d920172b01",
+    "E10_05_all_contrasts.csv": "40445b57d4a117d7e48aba2509cd910a0ea825d47b3ff87333638218476978c2",
+    "E10_05_robustness_summary.csv": "b8329ac612af128d90238f6b150597c415a7e89000ece4fe16c99401379f5f39",
+    "E10_05_direction_reversals.csv": "6b083184c7db4c3b4fb869899f56489e107306b32c6cbce834aea05845e71aba",
+    "E10_05_ci_status_changes.csv": "c9e6d896ea6d174371b3152fd541a7efd8541ce3335e021a15184199bcff3188",
+    "E10_05_manuscript_contrasts.csv": "aec7c0f2de0a49221d22bc8ee2fcab1883f2c748e19dece4b8709002ccd4e264"
+  },
+  "elapsed_seconds": 0.22031521797180176
+}

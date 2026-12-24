@@ -1,0 +1,13 @@
+arm,reference,metric,macro_delta_pp,pooled_delta_pp,macro_positive_seeds,pooled_positive_seeds,same_direction
+raw_msi,no_llr,miou,1.9007957620016356,1.3443973501229691,5,4,True
+raw_msi,no_llr,iou_weed,2.6331187173151447,0.9516067997301875,5,3,True
+raw_rgb_nir,raw_msi,miou,0.32236969855081554,0.7096197656289434,3,4,True
+raw_rgb_nir,raw_msi,iou_weed,0.8700650120422935,2.151727120004888,4,4,True
+raw_rgb_nir,f1,miou,0.8001381330786643,1.2333818552569937,4,4,True
+raw_rgb_nir,f1,iou_weed,0.07460659624062345,0.4866908447239496,2,2,True
+raw_rgb_nir,raw_rgb,miou,0.5687831385682699,1.2251932382522681,5,5,True
+raw_rgb_nir,raw_rgb,iou_weed,0.6189427759433486,1.8334761744714143,3,3,True
+raw_msi,f1,miou,0.47776843452784873,0.5237620896280504,3,3,True
+raw_msi,f1,iou_weed,-0.7954584158016701,-1.6650362752809387,2,1,True
+raw_rgb_re,raw_rgb,miou,-0.15068991844926244,-0.19608574133032733,2,2,True
+raw_rgb_re,raw_rgb,iou_weed,-0.8212305295278413,-1.9324826471446641,2,2,True

@@ -1,0 +1,5 @@
+metric,spearman_rho,kendall_tau,best_macro,best_pooled,same_best,unchanged_ranks,max_abs_rank_change
+miou,0.9642857142857145,0.9047619047619049,raw_rgb_nir,raw_rgb_nir,True,5,1.0
+iou_weed,0.9642857142857145,0.9047619047619049,raw_rgb_nir,raw_rgb_nir,True,5,1.0
+cover_mae_pp,1.0,1.0,f1,f1,True,7,0.0
+count_mae,1.0,1.0,f1,f1,True,7,0.0

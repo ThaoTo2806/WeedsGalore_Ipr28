@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "primary_aggregation": "date_macro",
+  "secondary_aggregation": "pooled_confusion",
+  "accuracy_source": "E1 official per-image confusion matrices",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": 5,
+  "folds": 4,
+  "unique_images": 156,
+  "fold_evaluations": 140,
+  "pooled_evaluations": 35,
+  "semantic_records": 5460,
+  "best_macro_miou": "raw_rgb_nir",
+  "best_pooled_miou": "raw_rgb_nir",
+  "best_macro_weed_iou": "raw_rgb_nir",
+  "best_pooled_weed_iou": "raw_rgb_nir",
+  "same_miou_ranking": false,
+  "same_weed_iou_ranking": false,
+  "reference_max_errors_pp": {
+    "fold": {
+      "miou": 1.4210854715202004e-14,
+      "iou_bg": 1.4210854715202004e-14,
+      "iou_crop": 7.105427357601002e-15,
+      "iou_weed": 7.105427357601002e-15
+    },
+    "seed": {
+      "miou": 1.4210854715202004e-14,
+      "iou_bg": 1.4210854715202004e-14,
+      "iou_crop": 0.0,
+      "iou_weed": 7.105427357601002e-15
+    },
+    "mean": {
+      "miou": 0.0,
+      "iou_bg": 1.4210854715202004e-14,
+      "iou_crop": 0.0,
+      "iou_weed": 7.105427357601002e-15
+    },
+    "sd": {
+      "miou": 5.329070518200751e-15,
+      "iou_bg": 6.2727600891321345e-15,
+      "iou_crop": 2.220446049250313e-16,
+      "iou_weed": 1.7763568394002505e-15
+    }
+  },
+  "outputs": {
+    "E10_02_fold_by_seed.csv": "5293e5933f6b92bd8c9eb37003dd651eece5cd354ddb1e3504a9a7f4aee596ac",
+    "E10_02_date_macro_by_seed.csv": "1cfb8db96864a5a53a71f0f19d86ef7088a967d1f2aeded4da7e4b1d66e00239",
+    "E10_02_pooled_by_seed.csv": "94657f63c72191679414cdca3fa6ffbcee7acf52d2a16aa81aa6cb2f0fb1ecac",
+    "E10_02_aggregation_summary.csv": "8dedec1fb96895a2f92332d9871df36611c424e128be8feded8831b67ddccf59",
+    "E10_02_aggregation_comparison.csv": "ef1fb140151dbdd889253f7babc22717104572e58a27fd1d2d698db4981b3b95",
+    "E10_02_miou_ranking.csv": "1eadd0dffca9b53695545d03d13a192afe4b71876669fcbb170341f7294f002c",
+    "E10_02_weed_iou_ranking.csv": "3975ba4c1f2916c86fb410ad2f64b6655275ebe415a459b4299bc84376a0d24c",
+    "E10_02_date_summary.csv": "59cd27cb1c67fd6636dd4bbf50090e798182a0ffd1cc2280dac7e2c029e7e57e",
+    "E10_02_date_miou.csv": "de870befc5ccb7527a2656b58da9ab9a1a2b1c779bc9d46e27592f77eacbc5c4",
+    "E10_02_date_weed_iou.csv": "52bfeab3d20d871f3eb3fed317f4d0932bdd668a83391980004d4757e2acca1d",
+    "E10_02_contrast_stability.csv": "c050ea77839888df2a2bdfef226029d9a253a97c3c28c6027923417d3a064f30"
+  },
+  "elapsed_seconds": 0.4159665107727051
+}

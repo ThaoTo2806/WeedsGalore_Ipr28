@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "figures": 6,
+  "figure_formats": [
+    "PNG",
+    "PDF",
+    "SVG"
+  ],
+  "png_dpi": 600,
+  "tables": 8,
+  "model_labels": {
+    "no_llr": "No refinement",
+    "f1": "Stage-1",
+    "encoder_h2": "Encoder H/2",
+    "raw_rgb": "RGB",
+    "raw_rgb_nir": "RGB + NIR",
+    "raw_rgb_re": "RGB + RE",
+    "raw_msi": "Direct five-band"
+  },
+  "outputs": {
+    "figures/Fig_A_Aggregation_comparison.png": "199f77286d9833cbef05d2cb67b143063740550d96820cd92fda608d635055c5",
+    "figures/Fig_A_Aggregation_comparison.pdf": "60112b5cdc7fe3cd1e27d438706df3de1b72d9f330c28aa80ea35fe3b567f2b4",
+    "figures/Fig_A_Aggregation_comparison.svg": "e9379195044d41affe51a9033ad01aedb5897b4f2077a353545acbe4654e6640",
+    "figures/Fig_B_Segmentation_agricultural_tradeoffs.png": "3fe2991b6c4f493a8653276dd07b31f2deef25d73bd8aa004513de0d38a6806b",
+    "figures/Fig_B_Segmentation_agricultural_tradeoffs.pdf": "cb269e14949ccfdf0ddd9ce732eb5caee982c19e72df31fdff89b65c03dffaa2",
+    "figures/Fig_B_Segmentation_agricultural_tradeoffs.svg": "d0e894fcaf834ae8d93db7f11f9fe35afb70302fef0544376d70fdaa0774acc3",
+    "figures/Fig_C_Acquisition_date_heatmaps.png": "d0024f9a3fc14de62a648cc041b9d02731274bc9dcd7cd999ce27721435156bd",
+    "figures/Fig_C_Acquisition_date_heatmaps.pdf": "258888e48419627a6e74c279a9f6e0562a0d9008b0421e12f7312dd9bc4400cd",
+    "figures/Fig_C_Acquisition_date_heatmaps.svg": "6b8f702ec7b988201b63d0cf3053bc08fd72406a378cafe5f744d666b7378bc6",
+    "figures/Fig_D_Date_omission_bootstrap.png": "97f9116a80f649ba0a020813b3975b783b5850876feef203f20137d7065a6837",
+    "figures/Fig_D_Date_omission_bootstrap.pdf": "419e1ab04dcafdc7f21179d49752aa6ed7228454620119ab39956840701fd750",
+    "figures/Fig_D_Date_omission_bootstrap.svg": "ca809a79e5e0cbc8702209d8c62b6a1c04d11c1b6cc7922aa5259441990fc6cb",
+    "figures/Fig_E_Dataset_composition.png": "959f020e7e74e77d33787a4bafb292e9fa9b8612ba23deb86736bedc013c214b",
+    "figures/Fig_E_Dataset_composition.pdf": "d10dd38aff307350e7dc29cae00954398dc75cc95fc0932b8378675186647275",
+    "figures/Fig_E_Dataset_composition.svg": "c998f0ef726e56672e5af440360479b6d370910731c30c6f1e959c3f0e097280",
+    "figures/Fig_F_Pixel_agricultural_correlations.png": "85f1afa7d83424e7274ffaf84876ac5504ed11bf2fec496d253007f421ed0b68",
+    "figures/Fig_F_Pixel_agricultural_correlations.pdf": "c8efbe0b6353f39bf5439885d8d0365883e00bdcae8bdd276babe2930e8fe53a",
+    "figures/Fig_F_Pixel_agricultural_correlations.svg": "83340b55efd5e2e6ce84a336803bf60ecb2a4ac409ca88e2a7529b756ead96bf",
+    "tables/Table_date_macro_95CI.csv": "6257e36d3c68ee43f3cfde2ad29a4781e3f5938eb77e9a7d37a6144ff1331fdd",
+    "tables/Table_pooled_95CI.csv": "1482ec9c8d3fdf0cb5c41c390c24c1000b0639215e79084409a93958d8da6b0b",
+    "tables/Table_by_date_miou.csv": "fc8a90f29f81911f00c061b12eed87116b7ca29052481ecdab6824294ec9dd6a",
+    "tables/Table_by_date_iou_weed.csv": "f0c6c300c06c68449dc375683e9419551110a166e224298bc08b43a17ccdc9f8",
+    "tables/Table_by_date_cover_mae_pp.csv": "448beebb6933686ea45565cf563dcc7bb296e360cb5bdb9de52877be87333d51",
+    "tables/Table_by_date_count_mae.csv": "cde4586ac61950263ce941b340cc43704bc956f0a42c5a0918f506620f94cdf6",
+    "tables/Table_paired_contrasts.csv": "2229b7a25e448a31afe93e26efec490c8696c04ce70ed865ee70b4b21b4c3fd6",
+    "tables/Table_dataset_composition.csv": "5350f43c29af0df0b1da92c55bf85ce34746444590c007ec233bbeaadc32fdf7",
+    "Figure_captions.json": "ee8aac9458783bf267b3b149358df63bd51bcfd9ee5df5bcd7fb89b4ed2b257a"
+  },
+  "elapsed_seconds": 31.13101363182068
+}

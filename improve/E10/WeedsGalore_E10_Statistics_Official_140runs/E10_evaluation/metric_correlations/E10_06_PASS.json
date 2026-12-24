@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": 5,
+  "folds": 4,
+  "unique_images": 156,
+  "model_image_averages": 1092,
+  "model_level_correlations": 8,
+  "seed_level_correlations": 40,
+  "image_level_correlations": 49,
+  "within_date_correlations": 196,
+  "exclusion_sensitivity_pairs": 28,
+  "association_methods": [
+    "Spearman rank correlation",
+    "Kendall tau-b",
+    "Within-date standardized rank correlation"
+  ],
+  "interpretation": [
+    "Descriptive associations only",
+    "Model-level analysis uses seven configurations",
+    "Image-level analysis averages five seeds first",
+    "Repeated predictions are not independent images",
+    "Within-date ranks are standardized and image-weighted",
+    "Associations do not establish causality",
+    "Spatial dependence between images is not excluded"
+  ],
+  "outputs": {
+    "E10_06_model_means.csv": "0bbe351fdb599e45daba7ecc86048a4aaad2b6d6d59214365f1a362fc7913564",
+    "E10_06_model_correlations.csv": "57f9d85d768282ca6d7e470bcc786478d373095bb5f3c157d6b904c3aa09dad8",
+    "E10_06_seed_correlations.csv": "9ec26c9e895c1a15843a8051434a0ba3a757ec560b92895ef2105dbaf057f25c",
+    "E10_06_seed_summary.csv": "2ce83e729c5f10df8f04b24201d29584e827f0430c65daf295ce493b281f86ad",
+    "E10_06_image_seed_average.csv": "e48d48c82527fd3f336ac2c6e3d06cc850a06b153a58824dd1b9fd5f994aade0",
+    "E10_06_image_correlations.csv": "2c2b8f6e0450bf9dcba33a16b6bbff96b7f6296d01ed93a2bcc55fa99c476114",
+    "E10_06_date_correlations.csv": "a17972d80060903405a0cf183b83f0949b99b0843814284244a3f813187d4e1c",
+    "E10_06_date_adjusted_correlations.csv": "d51776c1be4883a66d611a7e97d93213b40bdd3973659e1fb21d7d2083843a12",
+    "E10_06_exclusion_sensitivity.csv": "b1832dbc65fe2eca80f557fa2ecd09e54df9bf430d96f8edba40e4af42e24496"
+  },
+  "elapsed_seconds": 1.063856601715088
+}

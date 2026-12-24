@@ -1,0 +1,98 @@
+{
+  "experiment": "E10",
+  "status": "COMPLETE",
+  "purpose": "Statistical robustness and agricultural quantification analysis",
+  "training_required": false,
+  "new_inference_required": false,
+  "arms": [
+    "encoder_h2",
+    "f1",
+    "no_llr",
+    "raw_msi",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re"
+  ],
+  "checkpoint_sets_analyzed": 140,
+  "unique_images": 156,
+  "image_evaluations": 5460,
+  "gt_weed_objects": 10029,
+  "seeds": 5,
+  "folds": 4,
+  "primary_aggregation": "date_macro",
+  "secondary_aggregation": {
+    "segmentation": "pooled_confusion_matrix",
+    "agricultural_errors": "equal_image_weighting"
+  },
+  "bootstrap_unit": "paired_seed",
+  "bootstrap_resamples": 3125,
+  "confidence_level": 0.95,
+  "individual_intervals": 84,
+  "paired_intervals": 252,
+  "aggregation_comparisons": 84,
+  "same_direction_comparisons": 82,
+  "same_ci_status_comparisons": 72,
+  "model_correlations": 8,
+  "date_omission_results": 175,
+  "date_omission_contrasts": 120,
+  "direct_positive_miou_intervals": 5,
+  "best_configurations": {
+    "highest_miou": "raw_rgb_nir",
+    "highest_weed_iou": "raw_rgb_nir",
+    "lowest_cover_mae": "f1",
+    "lowest_count_mae": "f1"
+  },
+  "publication_figures": 6,
+  "publication_figure_files": 18,
+  "publication_tables": 8,
+  "recovered_source_cells": [
+    "E10.01",
+    "E10.02",
+    "E10.03",
+    "E10.04",
+    "E10.05",
+    "E10.06",
+    "E10.07",
+    "E10.08"
+  ],
+  "previous_replay_discrepancies": 4,
+  "verified_reports": {
+    "E10_01_PASS.json": {
+      "sha256": "7ba87b5848901223438838d9e965597c87a4551a45c6e847adc22a1dc7b48ced",
+      "verified_outputs": 3
+    },
+    "E10_02_PASS.json": {
+      "sha256": "f489878947d66211ceb579e7cae1b8479e64c9f7a61d83e6807550fb9636a4cf",
+      "verified_outputs": 11
+    },
+    "E10_03_PASS.json": {
+      "sha256": "d17fe86e7d8bbb8e8ab3f43ac131a40d2b257ade4ba2c1270d0afe3c8162f48d",
+      "verified_outputs": 15
+    },
+    "E10_04_PASS.json": {
+      "sha256": "4078fecc8171a0c22e31697960c663905fabd00064f1fa7cdac3ecd2e673ac7e",
+      "verified_outputs": 6
+    },
+    "E10_05_PASS.json": {
+      "sha256": "9f47a6930d0b37b423efd313ba3c43dd72e0eef9cb971cfa0aae4796e2a61a73",
+      "verified_outputs": 9
+    },
+    "E10_06_PASS.json": {
+      "sha256": "af090c62665605edcbbd0b7683e464e575a1d43ee9b6176996fb65f7ccd1ba0c",
+      "verified_outputs": 9
+    },
+    "E10_07_PASS.json": {
+      "sha256": "a0bebe0436d254ca49c028c0e8505e040c854300d79326872e918f1605296180",
+      "verified_outputs": 10
+    },
+    "E10_08_PASS.json": {
+      "sha256": "3835120ae642ba31c2dd7803a4101bc0c7dbe2c5219866f8fd4f67c224c6253c",
+      "verified_outputs": 27
+    }
+  },
+  "runtime": {
+    "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3"
+  }
+}

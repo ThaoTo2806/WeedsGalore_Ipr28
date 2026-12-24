@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "analysis": "Post-hoc date omission sensitivity",
+  "training_repeated": false,
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": 5,
+  "observed_dates": [
+    "2023-05-25",
+    "2023-05-30",
+    "2023-06-06",
+    "2023-06-15"
+  ],
+  "scenarios": 5,
+  "metrics": [
+    "miou",
+    "iou_weed",
+    "cover_mae_pp",
+    "count_mae"
+  ],
+  "seed_results": 175,
+  "paired_contrasts": 120,
+  "bootstrap_samples": 3125,
+  "direction_reversals": 12,
+  "E1_historical_omissions_verified": 140,
+  "limitations": [
+    "Omission from metric aggregation only",
+    "No retraining after date omission",
+    "Four observed acquisition dates",
+    "No causal attribution to growth stage",
+    "June 15 contains only twelve images"
+  ],
+  "outputs": {
+    "E10_07_gt_characteristics.csv": "8f4c4d980a9c9fa1ff1c9ca49977883c1c9033d7384d58d01175bdaf77d836d8",
+    "E10_07_all_scenarios_by_seed.csv": "63eedc0fe057575e9229bf04d790d8aa3e3501e70407be704823f074e074b462",
+    "E10_07_scenario_summary.csv": "c516b16e6e44c8dc6ca2a7312a5ae868b0bdc61681d2d2031920f5dbe3be44f2",
+    "E10_07_best_models.csv": "f2353cf97ad13c341bb66a4b9d451486aecf3ae1abe640775f03717d351a0eb0",
+    "E10_07_model_date_influence.csv": "507b4ebe5828929c1f47818cbfd4fe4034452a253a11235e899f4176a3f65ddc",
+    "E10_07_date_influence_summary.csv": "18c6eae6cea387141f1fd5678ff59b45b285668603d19d1fa98a095ba2c93369",
+    "E10_07_paired_bootstrap.csv": "3393f1866176907824243262b4d24ab07db20a8d8655c87942a3278227468a9a",
+    "E10_07_contrast_stability.csv": "7f510c7a74ec37b0101a0f46293307b4e6e94a52ce141637fc0870d12d8eb25e",
+    "E10_07_direction_reversals.csv": "74ef04302014bed6c1d7a426596627885e741f7a85d5e0a82029b57e58ab5a8e",
+    "E10_07_june15_error_contribution.csv": "9445c626c1005d7d4f28ed952e32489ffc8d23184a915a81739fcf709fb939e4"
+  },
+  "elapsed_seconds": 0.3363993167877197
+}

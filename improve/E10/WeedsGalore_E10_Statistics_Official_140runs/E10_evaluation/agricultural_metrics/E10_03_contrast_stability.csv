@@ -1,0 +1,13 @@
+arm,reference,metric,macro_delta,macro_better_seeds,pooled_delta,pooled_better_seeds,same_direction
+raw_msi,no_llr,cover_mae_pp,0.4462818287037037,1,0.18735648148148148,0,True
+raw_msi,no_llr,count_mae,12.672916666666666,0,4.228205128205129,0,True
+raw_msi,f1,cover_mae_pp,1.1639285300925926,0,0.3758586182336182,0,True
+raw_msi,f1,count_mae,18.218749999999996,0,6.184615384615384,0,True
+raw_rgb_nir,raw_msi,cover_mae_pp,-0.7149855324074073,5,-0.24467770655270654,5,True
+raw_rgb_nir,raw_msi,count_mae,-17.51458333333333,5,-5.583333333333334,5,True
+raw_rgb_nir,f1,cover_mae_pp,0.4489429976851852,2,0.13118091168091167,2,True
+raw_rgb_nir,f1,count_mae,0.7041666666666664,2,0.6012820512820511,2,True
+raw_rgb_nir,raw_rgb,cover_mae_pp,-0.31815046296296295,3,-0.08310612535612534,3,True
+raw_rgb_nir,raw_rgb,count_mae,-3.278125,3,-0.41538461538461535,3,True
+raw_rgb_re,f1,cover_mae_pp,1.5744985532407407,0,0.5275163817663818,0,True
+raw_rgb_re,f1,count_mae,24.190625,1,7.819230769230769,1,True
