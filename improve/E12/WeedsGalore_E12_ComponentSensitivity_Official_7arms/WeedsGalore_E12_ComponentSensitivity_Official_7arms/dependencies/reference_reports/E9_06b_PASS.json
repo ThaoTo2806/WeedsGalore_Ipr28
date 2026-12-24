@@ -1,0 +1,32 @@
+{
+  "status": "OBJECT_EVALUATION_PASS",
+  "replay_status": "AUDITED_WITH_DISCREPANCIES",
+  "replay_cm_discrepancies": 4,
+  "checkpoint_sets": 60,
+  "unique_images": 156,
+  "image_evaluations": 2340,
+  "per_image_rows": 4680,
+  "per_size_rows": 14040,
+  "gt_objects_per_arm_seed": 10029,
+  "gt_size_bins": {
+    "small": 3430,
+    "medium": 3228,
+    "large": 3371
+  },
+  "thresholds": [
+    0.5,
+    0.25
+  ],
+  "min_area": 0,
+  "connectivity": 8,
+  "matcher_sha256": "0b77880e755636481b2e7c7f94996b2f0714d33cacb4c8ecffb9a3301d74744a",
+  "manifest_sha256": "910ce6573e92dac999491f07bcdd82897f6f4e5ecf63bfd6f157b7623fd15385",
+  "outputs": {
+    "E9_06_per_image.csv": "8432d6d294cb5da80f41ed38f4aed7989ffd9cb920da639ff517c0c79f665d5f",
+    "E9_06_per_image_size.csv": "d155a8b0850ace31b6d12591312cec428dbb838dd487f71fb1425bc9e0eccbca",
+    "E9_06_pooled_by_seed.csv": "f010a3f5b5873eafb4ade01bb1c71b7fcb6707ff74d725b479dd350e7c734330",
+    "E9_06_size_by_seed.csv": "dc38698d92c2b42b6d8aa11f25695f2c49b7ee5a31a9d08a5e6e2c1feca1a17d"
+  },
+  "discrepancy_sensitivity": "pending",
+  "elapsed_seconds": 54.98798680305481
+}

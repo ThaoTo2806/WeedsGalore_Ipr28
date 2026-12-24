@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "checkpoints": 140,
+  "image_evaluations": 5460,
+  "primary_images": 156,
+  "sensitivity_images": 152,
+  "excluded_images": [
+    "2023-05-30_0649",
+    "2023-06-06_0670",
+    "2023-06-15_0169",
+    "2023-06-15_0728"
+  ],
+  "gt_full": 10029,
+  "gt_reduced": 9695,
+  "reference_results_matched": 70,
+  "all_contrast_directions_stable": true,
+  "all_best_arms_stable": false,
+  "outputs": {
+    "E9_07_all_per_image.csv": "d85ef5c7b72a4bed03fd1f6ead232b55d8b9f9907f84746764c628de5f7e2275",
+    "E9_07_all_per_image_size.csv": "0f528c6d334a696d860981a33e7ea9a40bea7aefc86ad45efc2e0d15464fe5e8",
+    "E9_07_full_by_seed.csv": "6801695fa25c7f654eb3152e0f7159debafbf00b2139d0d3a4bfb03b0417340f",
+    "E9_07_exclude4_by_seed.csv": "5f04ee51ef112f013d62ca59e99f9b0509650e129340626778f01b64fc46846d",
+    "E9_07_all_size_by_seed.csv": "2e807f33c27f1ce0a6319189a88f0f4fd41593be0a63253dd83dadf047319e7d",
+    "E9_07_summary.csv": "bffca06339523b89b04d1105daa69a1ee6d35febea33b09a1164f2d2f3564115",
+    "E9_07_sensitivity.csv": "064a7f492f011aa6e0209c21be2c608aa640d51bcc5ec542e53331ed8190b022",
+    "E9_07_ranking_stability.csv": "1aa312180e647107eaf5dd57a7ca24629ba1f64620e75a577cb7c795b4dbcd7d",
+    "E9_07_contrast_stability.csv": "d3c515a09c2656e00010db9dae29142feb283d613d3163b0e78ac247fe0cf483"
+  },
+  "elapsed_seconds": 0.7873799800872803
+}

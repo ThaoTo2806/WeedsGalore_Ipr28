@@ -1,0 +1,198 @@
+{
+  "status": "LOCKED",
+  "experiment": "E12.02",
+  "purpose": "Prediction component area sensitivity analysis",
+  "inventory": "/kaggle/working/e12_checks/E12_01_inventory/E12_01_inventory.json",
+  "inventory_sha256": "af644b1f827716aa433b9dcdd49303c421144d3f21d41008946eb21e92a448ad",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "area_thresholds_px": [
+    0,
+    3,
+    5,
+    10
+  ],
+  "area_rule": "retain predicted area >= threshold",
+  "primary_area_threshold_px": 0,
+  "iou_thresholds": [
+    0.5,
+    0.25
+  ],
+  "primary_iou_threshold": 0.5,
+  "secondary_iou_threshold": 0.25,
+  "connectivity": 8,
+  "weed_class": 2,
+  "filter_scope": "predicted weed components only",
+  "filter_after_valid_mask": true,
+  "ground_truth_filtered": false,
+  "ground_truth_size_bins_changed": false,
+  "gt_csv": "/kaggle/working/e12_checks/E12_01_inventory/E12_01_verified_GT.csv",
+  "gt_sha256": "11b9f9ead5a73f055275b5e3a837acfdb117b4165dd315d02667eba9ff60a470",
+  "gt_objects": 10029,
+  "gt_images": 156,
+  "gt_size_bins": {
+    "small": 3430,
+    "large": 3371,
+    "medium": 3228
+  },
+  "empirical_tertiles_px": [
+    44.0,
+    150.0
+  ],
+  "matcher": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/e7_checks/E7_04_matcher/e7_object_matching.py",
+  "matcher_sha256": "0b77880e755636481b2e7c7f94996b2f0714d33cacb4c8ecffb9a3301d74744a",
+  "component_filter": "/kaggle/working/e12_checks/E12_02_protocol/e12_component_filter.py",
+  "component_filter_sha256": "3b44c860c7640fa491cf6faf9314f3157be7bd3a6020d8d3e624ac212c69947a",
+  "checkpoint_manifest": "/kaggle/working/e9_checks/E9_02_checkpoints/E9_02_verified_checkpoints.csv",
+  "checkpoint_manifest_sha256": "390585ec88988ab81c24a83782ab55b0878d3b26c7fe9f9f2cbb531d6090b162",
+  "mask_manifests": {
+    "E7": {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/predictions/E7_06_E1_verified_masks.csv",
+      "sha256": "bfdbd2511606799fed62cb43465ae7cda7b814bfd870b1d2c75b3cd090710965",
+      "rows": 80,
+      "columns": [
+        "experiment",
+        "arm",
+        "part",
+        "fold",
+        "seed",
+        "tta",
+        "images",
+        "checkpoint_sha256",
+        "config_sha256",
+        "reference_sha256",
+        "masks",
+        "masks_sha256"
+      ]
+    },
+    "E9": {
+      "path": "/kaggle/working/E9_evaluation/replay_audit/E9_05f_audited_masks.csv",
+      "sha256": "910ce6573e92dac999491f07bcdd82897f6f4e5ecf63bfd6f157b7623fd15385",
+      "rows": 60,
+      "columns": [
+        "arm",
+        "part",
+        "fold",
+        "seed",
+        "tta",
+        "images",
+        "matched_confusions",
+        "mismatched_confusions",
+        "checkpoint_sha256",
+        "mask_path",
+        "mask_sha256",
+        "status"
+      ]
+    }
+  },
+  "e9_evaluation_script": "/kaggle/working/E9_evaluation/objects/e9_06b_object_evaluation_fixed.py",
+  "e9_evaluation_script_sha256": "d6fbe6ecacb7ce6f0b0c9b1e6626c4e8f7e897049fb51484c9edcb0c081ee968",
+  "reference_reports": [
+    {
+      "path": "/kaggle/working/E9_evaluation/objects/E9_06b_PASS.json",
+      "sha256": "21d968105470cde0e52511971a5fe0577425ff7bb68336b7501e059471982ef2",
+      "status": "OBJECT_EVALUATION_PASS"
+    },
+    {
+      "path": "/kaggle/working/E9_evaluation/seven_arm_analysis/E9_07_PASS.json",
+      "sha256": "2049cadffa91167473c7f6eeb212f5927e5108e79c57ce1b1b3b1e2e4a768759",
+      "status": "PASS"
+    },
+    {
+      "path": "/kaggle/working/E9_evaluation/paired_statistics/E9_08_PASS.json",
+      "sha256": "e5df34f23a461fc38e0767594bfac6bc9ad8e7905aab13bb8869f0452a39dc57",
+      "status": "PASS"
+    },
+    {
+      "path": "/kaggle/working/E10_evaluation/agricultural_metrics/E10_03_PASS.json",
+      "sha256": "d17fe86e7d8bbb8e8ab3f43ac131a40d2b257ade4ba2c1270d0afe3c8162f48d",
+      "status": "PASS"
+    },
+    {
+      "path": "/kaggle/working/E10_evaluation/paired_statistics/E10_04_PASS.json",
+      "sha256": "4078fecc8171a0c22e31697960c663905fabd00064f1fa7cdac3ecd2e673ac7e",
+      "status": "PASS"
+    }
+  ],
+  "reference_min_area": 0,
+  "e9_object_status": "OBJECT_EVALUATION_PASS",
+  "e9_replay_status": "AUDITED_WITH_DISCREPANCIES",
+  "e9_replay_discrepancies": 4,
+  "e9_output_hashes_verified": true,
+  "protocol_source_sha256": "0432deb8bfece9ae17de047e1a1502de9019f5c70b95fbd5fb7c128780bf1a7b",
+  "expected_checkpoint_sets": 140,
+  "expected_image_evaluations": 5460,
+  "expected_area_evaluations": 21840,
+  "expected_area_iou_evaluations": 43680,
+  "aggregation": [
+    "date_macro",
+    "pooled"
+  ],
+  "statistical_unit": "paired seed",
+  "bootstrap": {
+    "method": "exhaustive percentile",
+    "resamples": 3125,
+    "confidence_level": 0.95,
+    "dates": "fixed observed dates"
+  },
+  "metrics": [
+    "precision",
+    "recall",
+    "f1",
+    "recall_small",
+    "recall_medium",
+    "recall_large",
+    "mean_matched_iou",
+    "mean_iou_all_gt",
+    "count_mae",
+    "count_bias",
+    "removed_components",
+    "removed_pixels"
+  ],
+  "discrepancy_policy": "Retain documented E9 replay discrepancies and repeat sensitivity analysis excluding the four affected image IDs across every arm and seed.",
+  "threshold_selection_policy": "Thresholds are sensitivity settings, not test-set hyperparameter optimization.",
+  "numpy_version": "2.1.3",
+  "scipy_version": "1.16.3",
+  "outputs": {
+    "gt_quantiles": {
+      "path": "/kaggle/working/e12_checks/E12_02_protocol/E12_02_gt_quantiles.csv",
+      "sha256": "913a5afddedbc7fdacf7f8509aa141b0f38404887bacbf9c9db810fd729f803d",
+      "rows": 11
+    },
+    "gt_threshold_support": {
+      "path": "/kaggle/working/e12_checks/E12_02_protocol/E12_02_gt_threshold_support.csv",
+      "sha256": "8b8a781fa1737e7b25071872640237c00361d9b10094ec4c6e5b17be481bc5c5",
+      "rows": 5
+    },
+    "gt_size_bins": {
+      "path": "/kaggle/working/e12_checks/E12_02_protocol/E12_02_gt_size_bins.csv",
+      "sha256": "5300636f0ab0afb4687b5604d5c92e0615438d704058e500453fc964382c16ac",
+      "rows": 3
+    },
+    "synthetic_tests": {
+      "path": "/kaggle/working/e12_checks/E12_02_protocol/E12_02_synthetic_tests.csv",
+      "sha256": "8e462d237b10c6b060a79fe87464d8020e8ce6230922867fa6fa1233ccb4160c",
+      "rows": 4
+    }
+  }
+}

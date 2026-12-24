@@ -1,0 +1,122 @@
+{
+  "experiment": "E12",
+  "title": "Predicted component area sensitivity",
+  "repository_revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "area_thresholds_px": [
+    0,
+    3,
+    5,
+    10
+  ],
+  "iou_thresholds": [
+    0.5,
+    0.25
+  ],
+  "primary_area_threshold_px": 0,
+  "primary_iou_threshold": 0.5,
+  "connectivity": 8,
+  "weed_class": 2,
+  "gt_filtered": false,
+  "gt_objects": 10029,
+  "gt_size_bins": {
+    "small": 3430,
+    "large": 3371,
+    "medium": 3228
+  },
+  "empirical_tertiles_px": [
+    44.0,
+    150.0
+  ],
+  "primary_images": 156,
+  "sensitivity_images": 152,
+  "sensitivity_gt": 9695,
+  "excluded_images": [
+    "2023-05-30_0649",
+    "2023-06-06_0670",
+    "2023-06-15_0169",
+    "2023-06-15_0728"
+  ],
+  "historical_replay_discrepancies": 4,
+  "verified_mask_sets": 140,
+  "image_evaluations": 5460,
+  "area_evaluations": 21840,
+  "image_iou_evaluations": 43680,
+  "size_bin_records": 131040,
+  "component_equivalence_checks": 840,
+  "bootstrap_resamples": 3125,
+  "confidence_level": 0.95,
+  "individual_ci_rows": 2240,
+  "area_contrast_rows": 1680,
+  "model_contrast_rows": 6720,
+  "publication_figures": 5,
+  "publication_figure_files": 15,
+  "publication_tables": 9,
+  "original_masks_included": false,
+  "gt_image_cache_included": false,
+  "checkpoint_weights_included": false,
+  "captured_notebook_cells": [
+    "E12_01",
+    "E12_03"
+  ],
+  "report_hashes": {
+    "E12.01": "af644b1f827716aa433b9dcdd49303c421144d3f21d41008946eb21e92a448ad",
+    "E12.02": "5916efc346c338b3c62acc8e6e830d52618a2b34e1e0ab2396fbc9cb044528b3",
+    "E12.03": "cecb440ee828fc419f24ae9a03af8c681cd6f906c55a805d1fdc0ac6e2db874d",
+    "E12.04": "b8cdf0489dd95f695c656f1027a73e0e1915505093c7a4fddce772494c07aa71",
+    "E12.05": "902557b31604f5dcb4acc0a0c164a25b86a9bdb2883462a3b7098bc86a2f7d86",
+    "E12.06": "e2a4ff9278c750be42dd5baad6d9da225151c45dbf962e2c2079ca18bb6d4c98",
+    "E12.07": "3b4d25d25070b64cb4398babc400fa7b76c33a0218b3efbab7f8eb3fa841284d"
+  },
+  "date_specific_count_response": [
+    {
+      "fold": "lodo_2023-05-25",
+      "models": 7,
+      "improved": 0,
+      "worsened": 7,
+      "mean_change": 5.0613095238
+    },
+    {
+      "fold": "lodo_2023-05-30",
+      "models": 7,
+      "improved": 7,
+      "worsened": 0,
+      "mean_change": -6.2720238095
+    },
+    {
+      "fold": "lodo_2023-06-06",
+      "models": 7,
+      "improved": 0,
+      "worsened": 7,
+      "mean_change": 3.8898809524
+    },
+    {
+      "fold": "lodo_2023-06-15",
+      "models": 7,
+      "improved": 7,
+      "worsened": 0,
+      "mean_change": -51.2666666667
+    }
+  ]
+}

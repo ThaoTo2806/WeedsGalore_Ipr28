@@ -1,0 +1,13 @@
+aggregation,threshold,metric,contrasts,stable_direction,stable_ci,max_abs_change
+date_macro,0.25,count_mae,20,20,20,4.183945035460994
+date_macro,0.25,f1,20,20,19,0.09092390154050345
+date_macro,0.25,recall_small,20,20,19,0.06323738067552531
+date_macro,0.5,count_mae,20,20,20,4.183945035460994
+date_macro,0.5,f1,20,20,19,0.10559597180518243
+date_macro,0.5,recall_small,20,20,20,0.09117950495101468
+pooled,0.25,count_mae,20,20,20,0.31977058029689576
+pooled,0.25,f1,20,19,20,0.15806397281885437
+pooled,0.25,recall_small,20,20,19,0.06513462527868086
+pooled,0.5,count_mae,20,20,20,0.31977058029689576
+pooled,0.5,f1,20,20,19,0.19207058135712174
+pooled,0.5,recall_small,20,20,20,0.08158120391013313

@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "experiment": "E12.07",
+  "statistics_report": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_PASS.json",
+  "statistics_report_sha256": "e2a4ff9278c750be42dd5baad6d9da225151c45dbf962e2c2079ca18bb6d4c98",
+  "evaluation_report": "/kaggle/working/E12_evaluation/area_sensitivity/E12_05_PASS.json",
+  "evaluation_report_sha256": "902557b31604f5dcb4acc0a0c164a25b86a9bdb2883462a3b7098bc86a2f7d86",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "area_thresholds": [
+    0,
+    3,
+    5,
+    10
+  ],
+  "iou_thresholds": [
+    0.5,
+    0.25
+  ],
+  "figure_count": 5,
+  "figure_files": 15,
+  "table_count": 9,
+  "figure_formats": [
+    "PNG",
+    "PDF",
+    "SVG"
+  ],
+  "png_dpi": 600,
+  "ground_truth_filtered": false,
+  "outputs": {
+    "Table_A_primary_results": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_A_primary_results.csv",
+      "rows": 56,
+      "sha256": "783a498a093a086176744aa68b6f98908435576858fe6a2607b147bdd8ada90f"
+    },
+    "Table_B_area_comparison": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_B_area_comparison.csv",
+      "rows": 84,
+      "sha256": "dc39e629ea86947775db2d381bd7c8ce8df9c002113aab3abdcab43d3e62ec43"
+    },
+    "Table_C_individual_confidence_intervals": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_C_individual_confidence_intervals.csv",
+      "rows": 560,
+      "sha256": "8b117eb2b00a8ddbccc384be8814dc0540d6ac8ee42001c6a34e08c1898ddf0d"
+    },
+    "Table_D_paired_area_effects": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_D_paired_area_effects.csv",
+      "rows": 210,
+      "sha256": "952a8e41ea9d0881def694ce07558f72c8bfb73f15a929c57c29959c167d5231"
+    },
+    "Table_E_paired_model_comparisons": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_E_paired_model_comparisons.csv",
+      "rows": 120,
+      "sha256": "4bfec989599e929d83e0eb5f892418fe9a673626e72865a76110c6b2b53140bd"
+    },
+    "Table_F_ranking_stability": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_F_ranking_stability.csv",
+      "rows": 144,
+      "sha256": "76b4057bf6ce7981d1a3bc5f2bec7317a03a05c4a51677aa469485fd61cdd23d"
+    },
+    "Table_G_component_removal": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_G_component_removal.csv",
+      "rows": 28,
+      "sha256": "1e77a8ad3ae8a1d5eb9e6aa82b67202e9d16e003dd60c34d2145ccddd0f87d26"
+    },
+    "Table_H_date_specific_count_error": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_H_date_specific_count_error.csv",
+      "rows": 112,
+      "sha256": "63dd917eee15dae68e1495983f3a2222fecd5799e4705023d597e1edb9af729f"
+    },
+    "Table_I_four_image_sensitivity": {
+      "path": "/kaggle/working/E12_evaluation/publication/tables/Table_I_four_image_sensitivity.csv",
+      "rows": 12,
+      "sha256": "23ef49183e7aaa9a7a2df6c094e09d6d92d2b995dcce5ca4c334bb29f22096cf"
+    },
+    "Fig_A_Count_MAE_area_sensitivity.png": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_A_Count_MAE_area_sensitivity.png",
+      "bytes": 747190,
+      "sha256": "9e00520e7690adb4bfd7e432603c647317fbe6b9e1072acac55da805d0d46657"
+    },
+    "Fig_A_Count_MAE_area_sensitivity.pdf": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_A_Count_MAE_area_sensitivity.pdf",
+      "bytes": 26463,
+      "sha256": "cf4edf48aeaba92a79b2bb026a1413b585b2f7426f223e23d52427a2c37b3f27"
+    },
+    "Fig_A_Count_MAE_area_sensitivity.svg": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_A_Count_MAE_area_sensitivity.svg",
+      "bytes": 37457,
+      "sha256": "3094099e785306c55e8d3a5742d92b3764495aec69089d598993d9221292f912"
+    },
+    "Fig_B_Object_F1_small_weed_tradeoff.png": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_B_Object_F1_small_weed_tradeoff.png",
+      "bytes": 1254116,
+      "sha256": "e25b7335397e4fc43cd46577e04499750fb02ce2881d347682b50567b3a911c7"
+    },
+    "Fig_B_Object_F1_small_weed_tradeoff.pdf": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_B_Object_F1_small_weed_tradeoff.pdf",
+      "bytes": 33203,
+      "sha256": "e3e225fe8a4693a1ff26ff01b141c5be8aadfe0e0baa59acc41a656b5de14d67"
+    },
+    "Fig_B_Object_F1_small_weed_tradeoff.svg": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_B_Object_F1_small_weed_tradeoff.svg",
+      "bytes": 66452,
+      "sha256": "0d596d0ffdf8d277f0fc91c2d06dfae94118e8d293c4f49203cd7c460520c58d"
+    },
+    "Fig_C_Paired_bootstrap_area_effect.png": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_C_Paired_bootstrap_area_effect.png",
+      "bytes": 387773,
+      "sha256": "0540c577b6c9ca64410d7a2d2103f9387b738ef6fbcf6bb6747808396425a72e"
+    },
+    "Fig_C_Paired_bootstrap_area_effect.pdf": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_C_Paired_bootstrap_area_effect.pdf",
+      "bytes": 27335,
+      "sha256": "742aebcf26d34b215b77fd66b6a1eaffc133b117a0109a037e2309c60b44e2e0"
+    },
+    "Fig_C_Paired_bootstrap_area_effect.svg": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_C_Paired_bootstrap_area_effect.svg",
+      "bytes": 39371,
+      "sha256": "3a97e7101237d3ad72ddd0c29203775d1616d472f09a7339347186d66ca00b36"
+    },
+    "Fig_D_Count_MAE_by_acquisition_date.png": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_D_Count_MAE_by_acquisition_date.png",
+      "bytes": 1463107,
+      "sha256": "3b14508a7b72065332792b279c82925439d7b12c41eebf3f46986e39c90c6dce"
+    },
+    "Fig_D_Count_MAE_by_acquisition_date.pdf": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_D_Count_MAE_by_acquisition_date.pdf",
+      "bytes": 31545,
+      "sha256": "682769a8052fe48ef60de6fb2ea15c0291a96b06dc167e224261d0e50690e45c"
+    },
+    "Fig_D_Count_MAE_by_acquisition_date.svg": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_D_Count_MAE_by_acquisition_date.svg",
+      "bytes": 65275,
+      "sha256": "e3f0c933a347f771f8a431d4ab76c1c7363f88fbb60fdb5faadc3174460d9bcf"
+    },
+    "Fig_E_Removed_components_and_pixels.png": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_E_Removed_components_and_pixels.png",
+      "bytes": 340256,
+      "sha256": "a7c73c034a5bf8b4e22c3c8242d508f7b6a3377643b509d5e21fa6586c17086b"
+    },
+    "Fig_E_Removed_components_and_pixels.pdf": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_E_Removed_components_and_pixels.pdf",
+      "bytes": 22419,
+      "sha256": "1a5886ce5dc9ec9e9f20f42f659a2ad3fb3db63ea6b4e5c45939f33f8ae5cd8e"
+    },
+    "Fig_E_Removed_components_and_pixels.svg": {
+      "path": "/kaggle/working/E12_evaluation/publication/figures/Fig_E_Removed_components_and_pixels.svg",
+      "bytes": 20767,
+      "sha256": "6c9263d52289ecb5611ec2820f4f23555e290e550f05d17f4643c9162d860b28"
+    },
+    "publication_notes": {
+      "path": "/kaggle/working/E12_evaluation/publication/E12_07_publication_notes.json",
+      "sha256": "ed461aacffa9eb511df3391298db51355af67b15759695c3234d760dab8947eb"
+    },
+    "source": {
+      "path": "/kaggle/working/E12_evaluation/publication/e12_07_publication.py",
+      "sha256": "bf59e74c9722fcaf0e8648bb991b41d473c47de50bf38d3b9f1dbd62e2d76ac6"
+    }
+  },
+  "elapsed_s": 14.783350215999235
+}

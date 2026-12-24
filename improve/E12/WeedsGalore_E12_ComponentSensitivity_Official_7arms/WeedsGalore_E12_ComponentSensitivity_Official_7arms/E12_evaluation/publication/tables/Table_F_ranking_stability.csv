@@ -1,0 +1,145 @@
+dataset,aggregation,threshold,metric,min_area,best_arm,baseline_best,same_best,same_full_ranking,spearman_vs_zero,best_model
+full,date_macro,0.5,precision,0,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,date_macro,0.5,precision,3,raw_rgb,raw_rgb,True,False,0.9285714285714288,RGB
+full,date_macro,0.5,precision,5,raw_rgb_nir,raw_rgb,False,False,0.7500000000000002,RGB + NIR
+full,date_macro,0.5,precision,10,raw_rgb_nir,raw_rgb,False,False,0.1428571428571428,RGB + NIR
+full,date_macro,0.5,recall,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.5,recall,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.5,recall,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.5,recall,10,raw_rgb_re,raw_rgb_re,True,False,0.9285714285714288,RGB + RE
+full,date_macro,0.5,f1,0,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,date_macro,0.5,f1,3,f1,raw_rgb,False,False,0.9642857142857144,Stage-1
+full,date_macro,0.5,f1,5,f1,raw_rgb,False,False,0.9642857142857144,Stage-1
+full,date_macro,0.5,f1,10,f1,raw_rgb,False,False,0.9285714285714288,Stage-1
+full,date_macro,0.5,recall_small,0,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_small,3,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_small,5,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_small,10,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_medium,0,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_medium,3,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_medium,5,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_medium,10,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,recall_large,0,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,recall_large,3,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,recall_large,5,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,recall_large,10,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,mean_matched_iou,0,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,mean_matched_iou,3,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,mean_matched_iou,5,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,mean_matched_iou,10,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.5,mean_iou_all_gt,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.5,mean_iou_all_gt,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.5,mean_iou_all_gt,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.5,mean_iou_all_gt,10,raw_rgb_re,raw_rgb_re,True,False,0.9642857142857144,RGB + RE
+full,date_macro,0.5,count_mae,0,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,count_mae,3,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.5,count_mae,5,f1,f1,True,False,0.9642857142857144,Stage-1
+full,date_macro,0.5,count_mae,10,f1,f1,True,False,0.9642857142857144,Stage-1
+full,date_macro,0.25,precision,0,raw_rgb_nir,raw_rgb_nir,True,True,1.0,RGB + NIR
+full,date_macro,0.25,precision,3,raw_rgb_nir,raw_rgb_nir,True,False,0.9285714285714288,RGB + NIR
+full,date_macro,0.25,precision,5,raw_rgb_nir,raw_rgb_nir,True,False,0.642857142857143,RGB + NIR
+full,date_macro,0.25,precision,10,no_llr,raw_rgb_nir,False,False,0.1071428571428571,No refinement
+full,date_macro,0.25,recall,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,recall,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,recall,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,recall,10,raw_rgb,raw_rgb_re,False,False,0.9642857142857144,RGB
+full,date_macro,0.25,f1,0,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,date_macro,0.25,f1,3,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,date_macro,0.25,f1,5,raw_rgb,raw_rgb,True,False,0.9642857142857144,RGB
+full,date_macro,0.25,f1,10,raw_rgb,raw_rgb,True,False,0.9642857142857144,RGB
+full,date_macro,0.25,recall_small,0,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,recall_small,3,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,recall_small,5,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,recall_small,10,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,recall_medium,0,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.25,recall_medium,3,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.25,recall_medium,5,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.25,recall_medium,10,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,date_macro,0.25,recall_large,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,recall_large,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,recall_large,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,recall_large,10,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,mean_matched_iou,0,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,mean_matched_iou,3,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,mean_matched_iou,5,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,mean_matched_iou,10,raw_msi,f1,False,False,0.9642857142857144,Direct five-band
+full,date_macro,0.25,mean_iou_all_gt,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,mean_iou_all_gt,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,mean_iou_all_gt,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,date_macro,0.25,mean_iou_all_gt,10,raw_rgb_re,raw_rgb_re,True,False,0.9642857142857144,RGB + RE
+full,date_macro,0.25,count_mae,0,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,count_mae,3,f1,f1,True,True,1.0,Stage-1
+full,date_macro,0.25,count_mae,5,f1,f1,True,False,0.9642857142857144,Stage-1
+full,date_macro,0.25,count_mae,10,f1,f1,True,False,0.9642857142857144,Stage-1
+full,pooled,0.5,precision,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,precision,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,precision,5,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,precision,10,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,recall,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,recall,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,recall,5,f1,f1,True,False,0.9642857142857144,Stage-1
+full,pooled,0.5,recall,10,f1,f1,True,False,0.8928571428571429,Stage-1
+full,pooled,0.5,f1,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,f1,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,f1,5,f1,f1,True,False,0.9642857142857144,Stage-1
+full,pooled,0.5,f1,10,f1,f1,True,False,0.9642857142857144,Stage-1
+full,pooled,0.5,recall_small,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.5,recall_small,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.5,recall_small,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.5,recall_small,10,f1,raw_rgb_re,False,False,0.9642857142857144,Stage-1
+full,pooled,0.5,recall_medium,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,recall_medium,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,recall_medium,5,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,recall_medium,10,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,recall_large,0,encoder_h2,encoder_h2,True,True,1.0,Encoder H/2
+full,pooled,0.5,recall_large,3,encoder_h2,encoder_h2,True,True,1.0,Encoder H/2
+full,pooled,0.5,recall_large,5,encoder_h2,encoder_h2,True,True,1.0,Encoder H/2
+full,pooled,0.5,recall_large,10,encoder_h2,encoder_h2,True,True,1.0,Encoder H/2
+full,pooled,0.5,mean_matched_iou,0,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.5,mean_matched_iou,3,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.5,mean_matched_iou,5,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.5,mean_matched_iou,10,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.5,mean_iou_all_gt,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,mean_iou_all_gt,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,mean_iou_all_gt,5,f1,f1,True,False,0.9642857142857144,Stage-1
+full,pooled,0.5,mean_iou_all_gt,10,f1,f1,True,False,0.9642857142857144,Stage-1
+full,pooled,0.5,count_mae,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,count_mae,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,count_mae,5,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.5,count_mae,10,f1,f1,True,False,0.8214285714285715,Stage-1
+full,pooled,0.25,precision,0,raw_rgb_nir,raw_rgb_nir,True,True,1.0,RGB + NIR
+full,pooled,0.25,precision,3,raw_rgb_nir,raw_rgb_nir,True,False,0.9642857142857144,RGB + NIR
+full,pooled,0.25,precision,5,raw_rgb_nir,raw_rgb_nir,True,False,0.9642857142857144,RGB + NIR
+full,pooled,0.25,precision,10,raw_rgb_nir,raw_rgb_nir,True,False,0.7857142857142859,RGB + NIR
+full,pooled,0.25,recall,0,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,pooled,0.25,recall,3,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,pooled,0.25,recall,5,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,pooled,0.25,recall,10,raw_rgb,raw_rgb,True,False,0.9642857142857144,RGB
+full,pooled,0.25,f1,0,raw_rgb_nir,raw_rgb_nir,True,True,1.0,RGB + NIR
+full,pooled,0.25,f1,3,raw_rgb_nir,raw_rgb_nir,True,True,1.0,RGB + NIR
+full,pooled,0.25,f1,5,raw_rgb_nir,raw_rgb_nir,True,True,1.0,RGB + NIR
+full,pooled,0.25,f1,10,raw_rgb_nir,raw_rgb_nir,True,False,0.9642857142857144,RGB + NIR
+full,pooled,0.25,recall_small,0,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,pooled,0.25,recall_small,3,raw_rgb,raw_rgb,True,True,1.0,RGB
+full,pooled,0.25,recall_small,5,raw_rgb,raw_rgb,True,False,0.9642857142857144,RGB
+full,pooled,0.25,recall_small,10,raw_rgb,raw_rgb,True,False,0.9642857142857144,RGB
+full,pooled,0.25,recall_medium,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.25,recall_medium,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.25,recall_medium,5,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.25,recall_medium,10,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.25,recall_large,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.25,recall_large,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.25,recall_large,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.25,recall_large,10,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.25,mean_matched_iou,0,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.25,mean_matched_iou,3,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.25,mean_matched_iou,5,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.25,mean_matched_iou,10,raw_msi,raw_msi,True,True,1.0,Direct five-band
+full,pooled,0.25,mean_iou_all_gt,0,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.25,mean_iou_all_gt,3,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.25,mean_iou_all_gt,5,raw_rgb_re,raw_rgb_re,True,True,1.0,RGB + RE
+full,pooled,0.25,mean_iou_all_gt,10,raw_rgb_re,raw_rgb_re,True,False,0.9642857142857144,RGB + RE
+full,pooled,0.25,count_mae,0,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.25,count_mae,3,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.25,count_mae,5,f1,f1,True,True,1.0,Stage-1
+full,pooled,0.25,count_mae,10,f1,f1,True,False,0.8214285714285715,Stage-1

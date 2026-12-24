@@ -1,0 +1,9 @@
+{
+  "Fig_A": "Sensitivity of weed-count mean absolute error to the minimum predicted component area. Panel (a) weights acquisition dates equally. Panel (b) weights individual images equally. Results are averaged across five training seeds.",
+  "Fig_B": "Changes in object-level F1 and small-weed recall across four minimum component areas at matching IoU thresholds of 0.50 and 0.25. Each acquisition date receives equal weight.",
+  "Fig_C": "Paired differences between minimum predicted component areas of 10 and 0 pixels. Intervals represent 95% percentile bootstrap intervals across five paired training seeds conditional on the observed acquisition dates. Object metrics use an IoU threshold of 0.50.",
+  "Fig_D": "Date-specific weed-count mean absolute error under increasing minimum component areas. Vertical scales differ across panels.",
+  "Fig_E": "Proportions of predicted connected components and predicted weed pixels removed by excluding components smaller than 10 pixels. Proportions are calculated from pooled totals across images and seeds for each configuration.",
+  "method": "Predicted weed regions were extracted using eight-connected components within valid image regions. Components smaller than 3, 5 or 10 pixels were removed in separate sensitivity analyses. The unfiltered predictions formed the primary evaluation. Ground-truth instances and their size categories remained unchanged.",
+  "limitations": "Thresholds were evaluated for sensitivity analysis. No deployment threshold was selected using held-out results. Confidence intervals represent seed variability on fixed observed dates and are not adjusted for multiple comparisons."
+}

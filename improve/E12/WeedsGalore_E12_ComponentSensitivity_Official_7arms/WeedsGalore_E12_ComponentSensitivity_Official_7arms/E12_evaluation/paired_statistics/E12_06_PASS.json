@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "experiment": "E12.06",
+  "input_report": "/kaggle/working/E12_evaluation/area_sensitivity/E12_05_PASS.json",
+  "input_report_sha256": "902557b31604f5dcb4acc0a0c164a25b86a9bdb2883462a3b7098bc86a2f7d86",
+  "protocol_sha256": "5916efc346c338b3c62acc8e6e830d52618a2b34e1e0ab2396fbc9cb044528b3",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "area_thresholds": [
+    0,
+    3,
+    5,
+    10
+  ],
+  "iou_thresholds": [
+    0.5,
+    0.25
+  ],
+  "aggregation": [
+    "date_macro",
+    "pooled"
+  ],
+  "datasets": [
+    "full",
+    "reduced"
+  ],
+  "primary_images": 156,
+  "sensitivity_images": 152,
+  "bootstrap_unit": "paired seed",
+  "bootstrap_resamples": 3125,
+  "confidence_level": 0.95,
+  "bootstrap_method": "exhaustive percentile",
+  "dates_fixed": true,
+  "individual_ci_rows": 2240,
+  "area_contrast_rows": 1680,
+  "model_pair_rows": 6720,
+  "ranking_rows": 2016,
+  "undefined_date_metric_rows": 0,
+  "excluded_images": [
+    "2023-05-30_0649",
+    "2023-06-06_0670",
+    "2023-06-15_0169",
+    "2023-06-15_0728"
+  ],
+  "interpretation": "Confidence intervals describe variation over five training seeds conditional on the observed acquisition dates. Comparisons are exploratory and intervals are not multiplicity-adjusted.",
+  "undefined_metric_policy": "Undefined date-level metrics are excluded from their respective macro averages. Defined-date counts are reported.",
+  "outputs": {
+    "metrics_by_seed": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_metrics_by_seed.csv",
+      "sha256": "e46d16b6933d80a415d045e4eb92e4a3913623feb1765b97fe14e5eb1b9142c1",
+      "rows": 1120
+    },
+    "metrics_by_date_seed": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_metrics_by_date_seed.csv",
+      "sha256": "2b349e093be1997d022f684199d9ee27121e48bc7d96a7539c85d20ab8b44dcc",
+      "rows": 2240
+    },
+    "individual_ci": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_individual_ci.csv",
+      "sha256": "d02c11b7f3ce9441d6832532bdb19810cb39a15e7de45f5f1f632d5f3d50694d",
+      "rows": 2240
+    },
+    "area_vs_zero_ci": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_area_vs_zero_ci.csv",
+      "sha256": "f69186b14dbe398314ca1f4b729c600ba94bb800a4d6d8154d2b85b3d31f7abc",
+      "rows": 1680
+    },
+    "all_model_pairs_ci": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_all_model_pairs_ci.csv",
+      "sha256": "6c18377b573fd66f699f9ed218fd79bf54310a1e71dfd71f655f74e29dad9bd0",
+      "rows": 6720
+    },
+    "main_model_pairs_ci": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_main_model_pairs_ci.csv",
+      "sha256": "ac858270c57f5b33b2bf970cb1205f81da4eb319cf136e2c231cfeb0bdb8ee69",
+      "rows": 480
+    },
+    "model_ranking": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_model_ranking.csv",
+      "sha256": "1e7b2f22311f83cbf313b66692de59b5d39bf42003debba47db984eb9d1a5f2e",
+      "rows": 2016
+    },
+    "ranking_stability": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_ranking_stability.csv",
+      "sha256": "aea207b9a71095b023614be0f0cc50327f6e13c0481bf55ea9f2ef3fd66da79c",
+      "rows": 288
+    },
+    "four_image_sensitivity": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_four_image_sensitivity.csv",
+      "sha256": "576f4efbab71e9110e05540f454648279a63a92bbaf73974a2aa9cd78ba18ca1",
+      "rows": 240
+    },
+    "sensitivity_summary": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_sensitivity_summary.csv",
+      "sha256": "45323cc91a8b708f69da8ee7b855ebc0a34d5b37bae7a589c2fca785cd2cf6b1",
+      "rows": 12
+    },
+    "date_count_summary": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_date_count_summary.csv",
+      "sha256": "e97eb60c4a8dff7edc1db51a502e0ebe1e2a4c32302b17084007cad6f4e9fd5c",
+      "rows": 112
+    },
+    "undefined_date_metrics": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/E12_06_undefined_date_metrics.csv",
+      "sha256": "a3cb6673b385ed97ed554b9d3b2a507e40abea9ba921d655a512b8f9137be5d9",
+      "rows": 0
+    },
+    "source": {
+      "path": "/kaggle/working/E12_evaluation/paired_statistics/e12_06_statistics.py",
+      "sha256": "b668a9e0b161fddee66a554ef3961a2df15ab0b7d466088e00c6f8878d2e68a0"
+    }
+  },
+  "elapsed_s": 6.625630047999948
+}

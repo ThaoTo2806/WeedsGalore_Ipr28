@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": 5,
+  "folds": 4,
+  "arm_pairs": 21,
+  "metrics": [
+    "miou",
+    "iou_weed",
+    "iou_crop",
+    "iou_bg",
+    "cover_mae_pp",
+    "count_mae"
+  ],
+  "bootstrap_unit": "paired seed",
+  "bootstrap_samples": 3125,
+  "bootstrap_method": "Exhaustive enumeration with replacement",
+  "confidence_level": 0.95,
+  "interval_method": "percentile",
+  "quantile_method": "linear",
+  "individual_ci_rows": 84,
+  "paired_ci_rows": 252,
+  "seed_delta_rows": 1260,
+  "E9_count_CI_reproduced": true,
+  "primary_aggregation": "date_macro",
+  "secondary_aggregation": {
+    "semantic": "pooled confusion matrices",
+    "agricultural": "equal image weighting"
+  },
+  "limitations": [
+    "Conditional on four observed acquisition dates",
+    "Five independent seed-level observations",
+    "Exploratory comparisons without multiplicity correction"
+  ],
+  "outputs": {
+    "E10_04_all_metrics_by_seed.csv": "9aa8572ee22dba2a34f90a438aa0812267b8797344758359f7c562ed2ab173d4",
+    "E10_04_individual_ci.csv": "aee07952cdc7178f9e944a61e3a21ea9b11e86f7e641cec1f107f10520eae739",
+    "E10_04_paired_ci.csv": "46143ac2c71bf43655320bd2f7513163fc92fbe728e0f50f46228217a44d8113",
+    "E10_04_paired_seed_differences.csv": "f0a56b56a0f4034b2f53c06b569f610485a5d2997f0f654e86d894e07e6f0b5e",
+    "E10_04_main_contrasts.csv": "aaf3cadfd8b7f70054051e8abfe6041a79cb448b4e191a139a2670f9d9d8b4ee",
+    "E10_04_aggregation_sensitivity.csv": "e9f45e896d29a6c7e1db58535486efbc5856a700982c35299e83e85dfcb70e59"
+  },
+  "elapsed_seconds": 0.37283754348754883
+}

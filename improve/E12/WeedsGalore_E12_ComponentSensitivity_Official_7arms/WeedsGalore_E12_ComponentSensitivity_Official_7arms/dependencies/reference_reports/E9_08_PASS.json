@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "method": "paired percentile bootstrap",
+  "resampling_unit": "seed",
+  "n_seeds": 5,
+  "bootstrap_samples": 3125,
+  "enumeration": "all ordered resamples with replacement",
+  "confidence_level": 0.95,
+  "quantile_method": "linear",
+  "primary_threshold": 0.5,
+  "secondary_threshold": 0.25,
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "arm_pairs": 21,
+  "individual_ci_rows": 252,
+  "paired_ci_rows": 756,
+  "seed_difference_rows": 3780,
+  "aggregation": "Pool four held-out dates within each seed. Compute paired differences across matched seeds.",
+  "interpretation": "Intervals describe seed variability conditional on the four observed acquisition dates. No inference to unseen farms or seasons. Exploratory comparisons without multiplicity correction.",
+  "outputs": {
+    "E9_08_individual_bootstrap_ci.csv": "8cfe5d90b4a3fdb84846a72cd3e8d49f27e4e786d0636327d152e4f303a73f78",
+    "E9_08_paired_bootstrap_ci.csv": "6f867b4a36b6a1965d5f6601956c39cb735ec8d8b39115dbd02c7ed1a576015e",
+    "E9_08_paired_seed_differences.csv": "630d39666246683f95d74faf5335f1edc8e9fe1e488116c0cd327054f1b87968",
+    "E9_08_sensitivity_ci.csv": "0263b3c6793ccab45d66acd2287620427405be477a175c5350b830fe476595f4",
+    "E9_08_primary_contrasts.csv": "e1a569d89de5ac3223128187dae096c8a147668d6d4d661791cada61cdb0a807"
+  },
+  "elapsed_seconds": 0.8906500339508057
+}

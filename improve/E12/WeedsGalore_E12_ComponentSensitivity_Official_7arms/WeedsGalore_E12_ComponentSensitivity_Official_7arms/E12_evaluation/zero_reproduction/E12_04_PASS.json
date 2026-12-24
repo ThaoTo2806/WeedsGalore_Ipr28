@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "experiment": "E12.04",
+  "protocol": "/kaggle/working/e12_checks/E12_02_protocol/E12_02_protocol.json",
+  "protocol_sha256": "5916efc346c338b3c62acc8e6e830d52618a2b34e1e0ab2396fbc9cb044528b3",
+  "mask_audit": "/kaggle/working/E12_evaluation/mask_audit/E12_03_PASS.json",
+  "mask_audit_sha256": "cecb440ee828fc419f24ae9a03af8c681cd6f906c55a805d1fdc0ac6e2db874d",
+  "matcher_sha256": "0b77880e755636481b2e7c7f94996b2f0714d33cacb4c8ecffb9a3301d74744a",
+  "component_filter_sha256": "3b44c860c7640fa491cf6faf9314f3157be7bd3a6020d8d3e624ac212c69947a",
+  "e9_reference_sha256": "2049cadffa91167473c7f6eeb212f5927e5108e79c57ce1b1b3b1e2e4a768759",
+  "script_sha256": "62a16dcc9e2341e83ad05c359fe411675f1f4fd262781b46c54962714744c066",
+  "area_threshold": 0,
+  "iou_thresholds": [
+    0.5,
+    0.25
+  ],
+  "checkpoint_sets": 140,
+  "image_evaluations": 5460,
+  "image_threshold_rows": 10920,
+  "size_threshold_rows": 32760,
+  "gt_cache_images": 156,
+  "gt_objects": 10029,
+  "changed_prediction_pixels": 0,
+  "metric_mismatches": 0,
+  "outputs": {
+    "gt_cache_manifest": {
+      "path": "/kaggle/working/E12_evaluation/zero_reproduction/E12_04_gt_cache_manifest.csv",
+      "sha256": "4a0c94f7ce3090ba0fcfe200af05016c02f88345f7666f0fb88ef48ab8422573",
+      "rows": 156
+    },
+    "zero_per_image": {
+      "path": "/kaggle/working/E12_evaluation/zero_reproduction/E12_04_zero_per_image.csv",
+      "sha256": "83ddea8262861e16fd91015e91d036eedd1d042b378bcbd73613dd9934c81321",
+      "rows": 10920
+    },
+    "zero_per_image_size": {
+      "path": "/kaggle/working/E12_evaluation/zero_reproduction/E12_04_zero_per_image_size.csv",
+      "sha256": "9a698f2ff3bfeaa8e288ee4c6d9004676057d64252298bb0203ae87dc4e1fb97",
+      "rows": 32760
+    },
+    "reproduction_checks": {
+      "path": "/kaggle/working/E12_evaluation/zero_reproduction/E12_04_reproduction_checks.csv",
+      "sha256": "c55238c97e1e624fe5d60b7fb3dbe037f6026661c3d57b48d23c799c1300e3c0",
+      "rows": 11
+    },
+    "zero_by_seed": {
+      "path": "/kaggle/working/E12_evaluation/zero_reproduction/E12_04_zero_by_seed.csv",
+      "sha256": "fa77090e249740e5d1510fa2344cc19380b56c738126464a7769b7bdd407b74a",
+      "rows": 35
+    },
+    "zero_summary": {
+      "path": "/kaggle/working/E12_evaluation/zero_reproduction/E12_04_zero_summary.csv",
+      "sha256": "3fcb64ccc571bfbbfd49897393109d2987a21cd92917fba5a0e5351e653a73a5",
+      "rows": 7
+    }
+  },
+  "elapsed_s": 124.43056493900076
+}

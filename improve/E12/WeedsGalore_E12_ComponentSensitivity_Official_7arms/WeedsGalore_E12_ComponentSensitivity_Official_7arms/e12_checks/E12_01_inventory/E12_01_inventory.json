@@ -1,0 +1,629 @@
+{
+  "status": "INVENTORY_COMPLETE",
+  "experiment": "E12.01",
+  "repository": "/kaggle/working/WeedsGalore_Ipr28",
+  "revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "area_thresholds_px": [
+    0,
+    3,
+    5,
+    10
+  ],
+  "iou_thresholds": [
+    0.5,
+    0.25
+  ],
+  "checkpoint_manifest": "/kaggle/working/e9_checks/E9_02_checkpoints/E9_02_verified_checkpoints.csv",
+  "checkpoint_manifest_sha256": "390585ec88988ab81c24a83782ab55b0878d3b26c7fe9f9f2cbb531d6090b162",
+  "checkpoint_records": 140,
+  "physical_checkpoint_paths": 140,
+  "gt_csv": "/kaggle/working/e12_checks/E12_01_inventory/E12_01_verified_GT.csv",
+  "gt_sha256": "11b9f9ead5a73f055275b5e3a837acfdb117b4165dd315d02667eba9ff60a470",
+  "gt_objects": 10029,
+  "gt_recovery_method": "CRLF_recovery",
+  "matcher": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/e7_checks/E7_04_matcher/e7_object_matching.py",
+  "matcher_sha256": "0b77880e755636481b2e7c7f94996b2f0714d33cacb4c8ecffb9a3301d74744a",
+  "e9_evaluation_script": "/kaggle/working/E9_evaluation/objects/e9_06b_object_evaluation_fixed.py",
+  "e9_evaluation_script_sha256": "d6fbe6ecacb7ce6f0b0c9b1e6626c4e8f7e897049fb51484c9edcb0c081ee968",
+  "e9_mask_manifest": "/kaggle/working/E9_evaluation/replay_audit/E9_05f_audited_masks.csv",
+  "e9_mask_manifest_sha256": "910ce6573e92dac999491f07bcdd82897f6f4e5ecf63bfd6f157b7623fd15385",
+  "e7_mask_manifest": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/predictions/E7_06_E1_verified_masks.csv",
+  "physical_candidates": "/kaggle/working/e12_checks/E12_01_inventory/E12_01_physical_candidates.csv",
+  "physical_candidates_sha256": "83e03085edb95b284f91be7c0b38da497cefa72a1c8828511a011209be2b6cf5",
+  "checkpoint_coverage": "/kaggle/working/e12_checks/E12_01_inventory/E12_01_checkpoint_coverage.csv",
+  "checkpoint_coverage_sha256": "946fa24bdbddca41932a96a115882c63eae96dbaab02f3dfdd24dcb2bedce3b5",
+  "npz_samples": [
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part01_seed0_none_masks.npz",
+      "keys": [
+        "2023-05-25_0109",
+        "2023-05-25_0114",
+        "2023-05-25_0119",
+        "2023-05-25_0147",
+        "2023-05-25_0150",
+        "2023-05-25_0158",
+        "2023-05-25_0170",
+        "2023-05-25_0183",
+        "2023-05-25_0189",
+        "2023-05-25_0219",
+        "2023-05-25_0222",
+        "2023-05-25_0228",
+        "2023-05-25_0363",
+        "2023-05-25_0379",
+        "2023-05-25_0383",
+        "2023-05-25_0402",
+        "2023-05-25_0406",
+        "2023-05-25_0416",
+        "2023-05-25_0463",
+        "2023-05-25_0468"
+      ],
+      "arrays": [
+        {
+          "key": "2023-05-25_0109",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0114",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0119",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0147",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0150",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0158",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0170",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0183",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        }
+      ]
+    },
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part02_seed0_none_masks.npz",
+      "keys": [
+        "2023-05-30_0039",
+        "2023-05-30_0044",
+        "2023-05-30_0049",
+        "2023-05-30_0075",
+        "2023-05-30_0078",
+        "2023-05-30_0086",
+        "2023-05-30_0099",
+        "2023-05-30_0114",
+        "2023-05-30_0120",
+        "2023-05-30_0147",
+        "2023-05-30_0150",
+        "2023-05-30_0155",
+        "2023-05-30_0321",
+        "2023-05-30_0325",
+        "2023-05-30_0340",
+        "2023-05-30_0360",
+        "2023-05-30_0370",
+        "2023-05-30_0374",
+        "2023-05-30_0432",
+        "2023-05-30_0442"
+      ],
+      "arrays": [
+        {
+          "key": "2023-05-30_0039",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0044",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0049",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0075",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0078",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0086",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0099",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0114",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        }
+      ]
+    },
+    {
+      "path": "/kaggle/working/E9_evaluation/test_predictions/masks/E1_encoder_h2_part01_seed0_none_masks.npz",
+      "keys": [
+        "2023-05-25_0109",
+        "2023-05-25_0114",
+        "2023-05-25_0119",
+        "2023-05-25_0147",
+        "2023-05-25_0150",
+        "2023-05-25_0158",
+        "2023-05-25_0170",
+        "2023-05-25_0183",
+        "2023-05-25_0189",
+        "2023-05-25_0219",
+        "2023-05-25_0222",
+        "2023-05-25_0228",
+        "2023-05-25_0363",
+        "2023-05-25_0379",
+        "2023-05-25_0383",
+        "2023-05-25_0402",
+        "2023-05-25_0406",
+        "2023-05-25_0416",
+        "2023-05-25_0463",
+        "2023-05-25_0468"
+      ],
+      "arrays": [
+        {
+          "key": "2023-05-25_0109",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0114",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0119",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0147",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0150",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0158",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0170",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0183",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        }
+      ]
+    },
+    {
+      "path": "/kaggle/working/E9_evaluation/test_predictions/masks/E1_encoder_h2_part02_seed0_none_masks.npz",
+      "keys": [
+        "2023-05-30_0039",
+        "2023-05-30_0044",
+        "2023-05-30_0049",
+        "2023-05-30_0075",
+        "2023-05-30_0078",
+        "2023-05-30_0086",
+        "2023-05-30_0099",
+        "2023-05-30_0114",
+        "2023-05-30_0120",
+        "2023-05-30_0147",
+        "2023-05-30_0150",
+        "2023-05-30_0155",
+        "2023-05-30_0321",
+        "2023-05-30_0325",
+        "2023-05-30_0340",
+        "2023-05-30_0360",
+        "2023-05-30_0370",
+        "2023-05-30_0374",
+        "2023-05-30_0432",
+        "2023-05-30_0442"
+      ],
+      "arrays": [
+        {
+          "key": "2023-05-30_0039",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0044",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0049",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0075",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0078",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0086",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0099",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-30_0114",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        }
+      ]
+    },
+    {
+      "path": "/kaggle/working/e9_checks/E9_04_smoke/E1_encoder_h2_part01_seed0_none_masks.npz",
+      "keys": [
+        "2023-05-25_0109",
+        "2023-05-25_0114",
+        "2023-05-25_0119",
+        "2023-05-25_0147",
+        "2023-05-25_0150",
+        "2023-05-25_0158",
+        "2023-05-25_0170",
+        "2023-05-25_0183",
+        "2023-05-25_0189",
+        "2023-05-25_0219",
+        "2023-05-25_0222",
+        "2023-05-25_0228",
+        "2023-05-25_0363",
+        "2023-05-25_0379",
+        "2023-05-25_0383",
+        "2023-05-25_0402",
+        "2023-05-25_0406",
+        "2023-05-25_0416",
+        "2023-05-25_0463",
+        "2023-05-25_0468"
+      ],
+      "arrays": [
+        {
+          "key": "2023-05-25_0109",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0114",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0119",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0147",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0150",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0158",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0170",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0183",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        }
+      ]
+    },
+    {
+      "path": "/kaggle/working/e9_checks/E9_04_smoke/E1_raw_rgb_nir_part01_seed0_none_masks.npz",
+      "keys": [
+        "2023-05-25_0109",
+        "2023-05-25_0114",
+        "2023-05-25_0119",
+        "2023-05-25_0147",
+        "2023-05-25_0150",
+        "2023-05-25_0158",
+        "2023-05-25_0170",
+        "2023-05-25_0183",
+        "2023-05-25_0189",
+        "2023-05-25_0219",
+        "2023-05-25_0222",
+        "2023-05-25_0228",
+        "2023-05-25_0363",
+        "2023-05-25_0379",
+        "2023-05-25_0383",
+        "2023-05-25_0402",
+        "2023-05-25_0406",
+        "2023-05-25_0416",
+        "2023-05-25_0463",
+        "2023-05-25_0468"
+      ],
+      "arrays": [
+        {
+          "key": "2023-05-25_0109",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0114",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0119",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0147",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0150",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0158",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0170",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        },
+        {
+          "key": "2023-05-25_0183",
+          "shape": [
+            600,
+            600
+          ],
+          "dtype": "uint8"
+        }
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "path": "/kaggle/working/WeedsGalore_E9_Objects_Official_140runs.zip",
+      "members": 204,
+      "potential_masks": 60
+    }
+  ],
+  "reference_reports": [
+    {
+      "path": "/kaggle/working/E9_evaluation/objects/E9_06b_PASS.json",
+      "sha256": "21d968105470cde0e52511971a5fe0577425ff7bb68336b7501e059471982ef2",
+      "status": "OBJECT_EVALUATION_PASS"
+    },
+    {
+      "path": "/kaggle/working/E9_evaluation/seven_arm_analysis/E9_07_PASS.json",
+      "sha256": "2049cadffa91167473c7f6eeb212f5927e5108e79c57ce1b1b3b1e2e4a768759",
+      "status": "PASS"
+    },
+    {
+      "path": "/kaggle/working/E9_evaluation/paired_statistics/E9_08_PASS.json",
+      "sha256": "e5df34f23a461fc38e0767594bfac6bc9ad8e7905aab13bb8869f0452a39dc57",
+      "status": "PASS"
+    },
+    {
+      "path": "/kaggle/working/E10_evaluation/agricultural_metrics/E10_03_PASS.json",
+      "sha256": "d17fe86e7d8bbb8e8ab3f43ac131a40d2b257ade4ba2c1270d0afe3c8162f48d",
+      "status": "PASS"
+    },
+    {
+      "path": "/kaggle/working/E10_evaluation/paired_statistics/E10_04_PASS.json",
+      "sha256": "4078fecc8171a0c22e31697960c663905fabd00064f1fa7cdac3ecd2e673ac7e",
+      "status": "PASS"
+    }
+  ],
+  "mask_content_verification": "pending",
+  "available_disk_GiB": 17.94915771484375,
+  "elapsed_s": 0.5479403690005711
+}
