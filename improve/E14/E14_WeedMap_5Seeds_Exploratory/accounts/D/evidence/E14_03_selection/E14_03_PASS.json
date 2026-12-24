@@ -1,0 +1,133 @@
+{
+  "account": "D",
+  "few_jobs": 20,
+  "frames": 970,
+  "inference_performed": false,
+  "outputs": {
+    "E14_03_budgets.csv": "e801850d1bd2f8b2fb828e9c21ad4075c2d2a71c1351a27d762d9418881429b0",
+    "E14_03_frames.csv": "d124017848375e1bdb9b42f0f7a1a9a9203668108a847a51dc676229de490067",
+    "E14_03_selection.json": "7a4b613811d1788263e83a08d1c6da06b85fb07fb8d93ccad6031186e5e110ab",
+    "E14_03_tiles.csv": "83c9588486de165e75fccd954b3a9a2bef684aa3d8f0da6fe3b69dd7e66f98c7",
+    "e14_select.py": "a698129bb64260179c2d85408f71f9be0c4fa370d208eab003d4b40574cdebf3"
+  },
+  "overlap_scope": "Within each split: scene IDs and exact selected image content versus test/validation. Spatial overlap not assessed.",
+  "previous_report_sha256": "1c982942ef44b3d15e6c12c61b9a0b2bd1eb9f92472dec74d9dc11ac39deeb75",
+  "protocol": "b54e47a54ef77b529ddb45af888f13958aeb905bfda6d811bf348f4bb81dc04f",
+  "rededge_root": "/kaggle/working/E14_data/Tiles/RedEdge",
+  "seed": 3,
+  "selection": {
+    "000": [
+      [
+        "002",
+        "frame0087"
+      ],
+      [
+        "003",
+        "frame0168"
+      ],
+      [
+        "001",
+        "frame0112"
+      ],
+      [
+        "002",
+        "frame0049"
+      ],
+      [
+        "001",
+        "frame0091"
+      ]
+    ],
+    "001": [
+      [
+        "003",
+        "frame0077"
+      ],
+      [
+        "004",
+        "frame0050"
+      ],
+      [
+        "004",
+        "frame0056"
+      ],
+      [
+        "003",
+        "frame0115"
+      ],
+      [
+        "002",
+        "frame0200"
+      ]
+    ],
+    "002": [
+      [
+        "003",
+        "frame0054"
+      ],
+      [
+        "000",
+        "frame0110"
+      ],
+      [
+        "004",
+        "frame0100"
+      ],
+      [
+        "003",
+        "frame0121"
+      ],
+      [
+        "000",
+        "frame0175"
+      ]
+    ],
+    "003": [
+      [
+        "004",
+        "frame0048"
+      ],
+      [
+        "001",
+        "frame0084"
+      ],
+      [
+        "000",
+        "frame0047"
+      ],
+      [
+        "004",
+        "frame0055"
+      ],
+      [
+        "001",
+        "frame0089"
+      ]
+    ],
+    "004": [
+      [
+        "001",
+        "frame0029"
+      ],
+      [
+        "000",
+        "frame0110"
+      ],
+      [
+        "002",
+        "frame0048"
+      ],
+      [
+        "002",
+        "frame0183"
+      ],
+      [
+        "002",
+        "frame0134"
+      ]
+    ]
+  },
+  "status": "PASS",
+  "training_performed": false,
+  "zero_jobs": 80
+}

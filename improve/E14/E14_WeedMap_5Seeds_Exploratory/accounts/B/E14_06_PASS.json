@@ -1,0 +1,25 @@
+{
+  "account": "B",
+  "seed": 1,
+  "protocol": "b54e47a54ef77b529ddb45af888f13958aeb905bfda6d811bf348f4bb81dc04f",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.45.2",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu": "Tesla T4",
+    "device": "cuda:0",
+    "precision": "FP32",
+    "tf32": false
+  },
+  "zero_runs": 80,
+  "fewshot_runs": 20,
+  "total_runs": 100,
+  "status": "PASS",
+  "previous_report_sha256": "fc3688c602845d9f7a1b3403260af928c695bfd06c38e57f92d80a205c4fd6cb",
+  "test_image_evaluations": 19400,
+  "validation_image_evaluations": 3880,
+  "optimizer_steps": 2000,
+  "summary_sha256": "69852be843378030afe94d56fd126e447091aa924d9cf8f577ccafc71c8c0373"
+}

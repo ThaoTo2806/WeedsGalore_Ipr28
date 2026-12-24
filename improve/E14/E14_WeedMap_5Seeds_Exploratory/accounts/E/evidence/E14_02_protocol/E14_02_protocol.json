@@ -1,0 +1,84 @@
+{
+  "arms": [
+    "no_llr",
+    "raw_msi",
+    "f1",
+    "raw_rgb_nir"
+  ],
+  "budget": 5,
+  "checkpoint_rule": "final step 100; validation monitoring only",
+  "dependency_sha256": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "fewshot_fold": "lodo_2023-05-25",
+  "lodo_config_sha256": "bd408701af1ef36f3a4456fe5377de355a74788a3683987c2a1ae41fb09a759d",
+  "lr": 1e-05,
+  "name": "E14 v1 exploratory rotating RedEdge scenes",
+  "optimizer": "AdamW",
+  "precision": "FP32",
+  "sampling_seed": 13000,
+  "scene_hashes": {
+    "000": "779e41ae8e1fb27aea0aabd0fc6533acf161d7c8b6dd6c34f84a90dc162534e1",
+    "001": "839e0c06910896fcc06646fc8e808313dff502358028e4d49fda887400c2de5b",
+    "002": "779740b9003632d5c55a7e41d56aa802300cf0577d2461f5455148022ba12b5a",
+    "003": "14c856b5e731855314444c911c487e539ec59e7e3ad89f419a7653d0971748fb",
+    "004": "567bd1c8af8947574dd1f91e07d164da8aec5c2136c25378cf18f23ff11cca26"
+  },
+  "scope": "Previously inspected data. Zero-shot uses four source folds; paired 5 vs 0 uses first fold only. Equal scene weighting within seed.",
+  "selection": "003: E13 historical five tiles; other tests: random.Random(sampling_seed + 100*int(test) + seed).sample(sorted(valid_nonempty_adaptation_pairs),5); same selection across arms; no positive-label requirement",
+  "source_folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "splits": [
+    {
+      "adapt": [
+        "001",
+        "002",
+        "003"
+      ],
+      "test": "000",
+      "validation": "004"
+    },
+    {
+      "adapt": [
+        "002",
+        "003",
+        "004"
+      ],
+      "test": "001",
+      "validation": "000"
+    },
+    {
+      "adapt": [
+        "000",
+        "003",
+        "004"
+      ],
+      "test": "002",
+      "validation": "001"
+    },
+    {
+      "adapt": [
+        "000",
+        "001",
+        "004"
+      ],
+      "test": "003",
+      "validation": "002"
+    },
+    {
+      "adapt": [
+        "000",
+        "001",
+        "002"
+      ],
+      "test": "004",
+      "validation": "003"
+    }
+  ],
+  "steps": 100,
+  "tta": "none",
+  "validation_role": "monitoring only after final step",
+  "weight_decay": 0.01
+}

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "account": "A",
+  "seed": 0,
+  "protocol": "b54e47a54ef77b529ddb45af888f13958aeb905bfda6d811bf348f4bb81dc04f",
+  "previous_report_sha256": "2b1b94f73c5dae3528f61994fbc79d42ce7f4dfde4bf43f8308b7c196991dca6",
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.45.2",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "Tesla T4",
+    "device": "cuda:0",
+    "device_count": 2,
+    "precision": "FP32",
+    "tf32": false
+  },
+  "parts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fewshot_part": 1,
+  "strict_loads": 16,
+  "forward_passes": 16,
+  "backward_passes": 4,
+  "optimizer_updates": 0,
+  "test_evaluations": 0,
+  "smoke_tile": [
+    "004",
+    "frame0037"
+  ],
+  "elapsed_seconds": 34.56150501100001,
+  "outputs": {
+    "E14_04_smoke.csv": "94e5a71c84614572c8d80b30621eb666d7ab4aaf398f7913ffbe17bdf557c435",
+    "smoke.py": "0ac192d7ed99229f1a5886b06ae7ea7f776d9d31a04fa8a6346f4f2e1ce3d48d"
+  }
+}
