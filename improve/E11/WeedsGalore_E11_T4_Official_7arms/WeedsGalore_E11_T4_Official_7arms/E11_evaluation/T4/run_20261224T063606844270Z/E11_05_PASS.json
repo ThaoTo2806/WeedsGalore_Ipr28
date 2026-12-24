@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "experiment": "E11.05",
+  "run_id": "20261224T063606844270Z",
+  "run_directory": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z",
+  "protocol": "/kaggle/working/e11_checks/E11_02_protocol/E11_02_protocol.json",
+  "protocol_sha256": "f0fe92a7d266c26e2b629b4ff257fdeccfdffb133843639f1de6140302e907c4",
+  "script_sha256": "19a2e099c3f74418ab92c53349ecbd9577972a39f6c30338d0b77ecf8ae71e3e",
+  "smoke_report_sha256": "84a3a9740ea9098c531ebf2e2395f0fe82a21e89bc0bc82be00c868d119d3c76",
+  "complexity_report_sha256": "02aecde65c203503424487b6f45d9cb1eecea99a15070515ea7446898f85fc5d",
+  "runtime": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "Tesla T4",
+    "device": "cuda:0",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "gpu_total_memory_MiB": 14911.6875
+  },
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "input_sha256": "0fd9c89979c3d9b145502038680f819bfafe380bd8edcd5392f4d29ef1bde2ae",
+  "precision": "FP32",
+  "tf32": false,
+  "batch_size": 1,
+  "tta": "none",
+  "warmup_per_arm_round": 30,
+  "timed_per_arm_round": 100,
+  "rounds": 3,
+  "total_warmup_forwards": 630,
+  "total_timed_forwards": 2100,
+  "timed_per_arm": 300,
+  "timing_method": "perf_counter_ns with CUDA synchronization before and after each forward",
+  "timing_scope": "Device-resident input to device-resident logits",
+  "fps_formula": "1000 / mean_latency_ms",
+  "memory_unit": "MiB",
+  "memory_method": "PyTorch peak allocated and reserved memory after warm-up, maximum across three rounds",
+  "telemetry_sampling": "Before warm-up and after timing for every arm-round, plus benchmark start and end",
+  "telemetry_ok": true,
+  "outputs": {
+    "timings": {
+      "path": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_T4_timings.csv",
+      "sha256": "2a2c2453b8e65c1dba572e8e1a4b108f689f24e7f520d3aec7c1374231c1d53b",
+      "rows": 2100
+    },
+    "rounds": {
+      "path": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_T4_rounds.csv",
+      "sha256": "6f5d2ef530771290c284c3534731d936c2547c1246a1f071e16a865935defac4",
+      "rows": 21
+    },
+    "summary": {
+      "path": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_T4_summary.csv",
+      "sha256": "ae49618abca115220271046991143f781681cd9ee52144f4059bcbf4743d07f6",
+      "rows": 7
+    },
+    "telemetry": {
+      "path": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_T4_telemetry.csv",
+      "sha256": "29936a282510cfa4aec892d3ea40aab71b32dff451f832aab4190b683d577790",
+      "rows": 44
+    },
+    "contrasts": {
+      "path": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_T4_contrasts.csv",
+      "sha256": "de821201f2d9410ef87bc9530c9e810c5a82912be7d71d93978ce8146dbe89db",
+      "rows": 9
+    },
+    "paired_rounds": {
+      "path": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_T4_paired_rounds.csv",
+      "sha256": "69d416dab90f2154fdf2f6abfd5df76ac9956c6cec8a67e642924f58831671b0",
+      "rows": 27
+    },
+    "runtime": {
+      "path": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_runtime.json",
+      "sha256": "839adcd79f4ea5c9e39d21e39457a77a5e06e6b7ac22d7eb5d381e2b1ed9b2fc"
+    }
+  },
+  "benchmark_elapsed_s": 171.08125866499995,
+  "elapsed_s": 174.32217657
+}

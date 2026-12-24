@@ -1,0 +1,11 @@
+variable,latency_metric,n_arm_rounds,spearman_rho
+sequence,median_ms,21,0.7636363636363636
+sequence,relative_latency_pct,21,0.9870129870129869
+before_temperature.gpu,median_ms,21,0.763234856752844
+before_temperature.gpu,relative_latency_pct,21,0.986684040346868
+after_temperature.gpu,median_ms,21,0.7628331694828228
+after_temperature.gpu,relative_latency_pct,21,0.9876545294837228
+after_clocks.current.sm,median_ms,21,-0.5702318594924483
+after_clocks.current.sm,relative_latency_pct,21,-0.6343911272654217
+after_power.draw,median_ms,21,0.15974025974025974
+after_power.draw,relative_latency_pct,21,0.09480519480519481

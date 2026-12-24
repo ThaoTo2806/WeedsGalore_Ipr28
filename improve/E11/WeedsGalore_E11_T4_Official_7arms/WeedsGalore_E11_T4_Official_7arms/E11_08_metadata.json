@@ -1,0 +1,102 @@
+{
+  "experiment": "E11",
+  "title": "Seven-arm computational efficiency and agricultural Pareto analysis",
+  "repository_revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+  "benchmark_run": "20261224T063606844270Z",
+  "gpu": "Tesla T4",
+  "runtime": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "Tesla T4",
+    "device": "cuda:0",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "gpu_total_memory_MiB": 14911.6875
+  },
+  "input_shape": [
+    1,
+    5,
+    600,
+    600
+  ],
+  "input_sha256": "0fd9c89979c3d9b145502038680f819bfafe380bd8edcd5392f4d29ef1bde2ae",
+  "precision": "FP32",
+  "batch_size": 1,
+  "tta": "none",
+  "tf32": false,
+  "model_count": 7,
+  "timing_checkpoint": {
+    "part": 1,
+    "seed": 0,
+    "fold": "lodo_2023-05-25"
+  },
+  "quality_evaluation": {
+    "aggregation": "date_macro",
+    "seeds": 5,
+    "dates": 4,
+    "unique_images": 156
+  },
+  "warmup_forwards": 630,
+  "timed_forwards": 2100,
+  "timed_per_arm": 300,
+  "rounds": 3,
+  "telemetry_records": 44,
+  "removed_samples": 0,
+  "pareto_fronts": {
+    "miou": [
+      "no_llr",
+      "encoder_h2",
+      "raw_rgb",
+      "raw_rgb_nir"
+    ],
+    "iou_weed": [
+      "no_llr",
+      "encoder_h2",
+      "raw_rgb",
+      "raw_rgb_nir"
+    ],
+    "cover_mae_pp": [
+      "no_llr",
+      "encoder_h2",
+      "raw_rgb_nir",
+      "f1"
+    ],
+    "count_mae": [
+      "no_llr",
+      "raw_rgb",
+      "raw_rgb_nir",
+      "f1"
+    ]
+  },
+  "figures": 5,
+  "figure_files": 15,
+  "publication_tables": 8,
+  "checkpoint_files_included": false,
+  "captured_notebook_cells": [
+    "E11_01",
+    "E11_02",
+    "E11_06",
+    "E11_07"
+  ],
+  "limitations": [
+    "Three measurement rounds per configuration.",
+    "Potential temporal drift during sequential profiling.",
+    "Telemetry recorded at arm-round boundaries.",
+    "Small latency differences require cautious interpretation.",
+    "Counted FLOPs exclude unsupported arithmetic operations.",
+    "Latency excludes preprocessing and postprocessing.",
+    "Jetson was not measured."
+  ],
+  "report_sha256": {
+    "E11_02": "f0fe92a7d266c26e2b629b4ff257fdeccfdffb133843639f1de6140302e907c4",
+    "E11_03": "84a3a9740ea9098c531ebf2e2395f0fe82a21e89bc0bc82be00c868d119d3c76",
+    "E11_04": "02aecde65c203503424487b6f45d9cb1eecea99a15070515ea7446898f85fc5d",
+    "E11_05": "5156c614f224b527cf8932bb09ade365e891cdc704f9e1e2283599f8ec0fa091",
+    "E11_06": "dc8a05b974a78e601548903dd62ffc2ebb6eebec91f4081260ee9a19dd0000b8",
+    "E11_07": "7e171bbbaa5ec2c83fd2d2da157d5125493a2d6778f87d94b462db5a721966d7"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "profiler": "torch.utils.flop_counter.FlopCounterMode",
+  "scope": "One model forward from input to logits",
+  "batch_size": 1,
+  "input_shape": [
+    1,
+    5,
+    600,
+    600
+  ],
+  "precision": "FP32",
+  "tta": "none",
+  "tf32": false,
+  "mac_convention": "1 MAC = 2 FLOPs",
+  "gmac_divisor": 1000000000.0,
+  "gflop_divisor": 1000000000.0,
+  "operator_observation": "Independent TorchDispatchMode forward",
+  "limitation": "Reported GFLOPs include operations supported by the profiler. Operators without positive counts are listed separately. These values are not claimed to represent exhaustive arithmetic FLOPs."
+}

@@ -1,0 +1,102 @@
+{
+  "status": "INVENTORY_COMPLETE",
+  "repository_revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "arm_configs": {
+    "no_llr": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": false,
+      "llr_source": "none"
+    },
+    "f1": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "f1"
+    },
+    "encoder_h2": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "encoder_h2"
+    },
+    "raw_rgb": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw_rgb"
+    },
+    "raw_rgb_nir": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw_rgb_nir"
+    },
+    "raw_rgb_re": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw_rgb_re"
+    },
+    "raw_msi": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw"
+    }
+  },
+  "selected_part": 1,
+  "selected_fold": "lodo_2023-05-25",
+  "selected_seed": 0,
+  "verified_checkpoints": 7,
+  "checkpoint_manifest": "/kaggle/working/e11_checks/E11_01_inventory/E11_01_verified_checkpoints.csv",
+  "checkpoint_manifest_sha256": "494ba83d43c4e7448453d49cf4f2c45047583458f44c7e76f084cf4a203e2701",
+  "quality_reference": "/kaggle/working/e11_checks/E11_01_inventory/E11_01_quality_reference.csv",
+  "quality_reference_sha256": "2eea749bd3fda1897ce8d79be46bbdc48f19422a1eebc0aedad04af2e10ba9f1",
+  "e9_replay": "/kaggle/working/e9_checks/E9_04_smoke/e9_replay.py",
+  "e9_replay_sha256": "595e093e1fe60a7b99108389a3df2c14c2ba6a71dde014bfe6703cafca8baf2c",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "memory_GiB": 14.562,
+      "compute_capability": "7.5"
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "memory_GiB": 14.562,
+      "compute_capability": "7.5"
+    }
+  ],
+  "python": "3.13.15",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "transformers": "4.45.2",
+  "E8_expected_input_sha256": "0fd9c89979c3d9b145502038680f819bfafe380bd8edcd5392f4d29ef1bde2ae",
+  "E8_input_found": false,
+  "E8_input_candidates": [],
+  "E8_protocol_candidates": [],
+  "E8_timing_files": [],
+  "E8_source_files": [],
+  "E8_kit_archives": [],
+  "profiler_available": true,
+  "elapsed_seconds": 2.2596449851989746
+}

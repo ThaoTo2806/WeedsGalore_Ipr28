@@ -1,0 +1,174 @@
+{
+  "accuracy_sources": {
+    "E1": {
+      "aggregation": "equal mean across 4 dates, then 5 seeds",
+      "metric": "miou",
+      "path_in_repo": "improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_macro_by_seed.csv",
+      "sha256": "5dc1997818d32030b67a7815e381c39d9f2462eccaea66cb18e9ab20a034858f"
+    },
+    "E2": {
+      "aggregation": "equal mean across 4 dates, then 5 seeds",
+      "metric": "miou",
+      "path_in_repo": "improve/E2/WeedsGalore_E2_LODO_Official_140runs/official_report/E2_macro_by_seed.csv",
+      "sha256": "f4b74b8afa7dc152a89842effa62fea273c37a5399a345ac4f3ffda8cebafa13"
+    }
+  },
+  "benchmark": {
+    "arm_order_per_round": [
+      [
+        "no_llr",
+        "raw_msi",
+        "raw_ndvi_ndre",
+        "raw_light"
+      ],
+      [
+        "raw_msi",
+        "raw_ndvi_ndre",
+        "raw_light",
+        "no_llr"
+      ],
+      [
+        "raw_ndvi_ndre",
+        "raw_light",
+        "no_llr",
+        "raw_msi"
+      ]
+    ],
+    "autocast": false,
+    "batch_size": 1,
+    "fps": "1000 * number of timed frames / sum of their latency_ms",
+    "latency_report": [
+      "per-round median/p95",
+      "overall median/p95 across 300 samples"
+    ],
+    "memory": "record allocated bytes before timing, peak allocated, and peak reserved",
+    "model_mode": "eval + inference_mode",
+    "precision": "FP32",
+    "rounds": 3,
+    "runtime": "PyTorch eager",
+    "scope": "one forward pass from device-resident tensor to device-resident logits",
+    "t4_device": "cuda:0",
+    "telemetry": "record runtime, device, RAM, power mode, temperature and clocks when available",
+    "tf32": false,
+    "timed_per_arm_per_round": 100,
+    "timing": "synchronized batch-1 wall time; record each timed forward in ms",
+    "tta": "none",
+    "warmup_per_arm_per_round": 30
+  },
+  "checkpoints": [
+    {
+      "arm": "no_llr",
+      "arm_definition": {
+        "ccmc": false,
+        "head": "bilinear",
+        "llr_source": "none",
+        "segformer": true,
+        "use_low_level_refine": false
+      },
+      "checkpoint_sha256": "bf5921f3746a45f9864303425f0f192f1b51ada524a342ec5b7c455ef61dd6a2",
+      "experiment": "E1",
+      "fold": "lodo_2023-05-25",
+      "member": null,
+      "official_summary": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/no_llr/lodo_2023-05-25/seed0_none_summary.json",
+      "official_summary_sha256": "e52cb9ef236c087376c90e373f189aa690c9dcad8f2931de794a6467b70b98ee",
+      "path": "/kaggle/input/datasets/phpadmin123/e1-part01-2023-05-25-seed0-checkpoints/no_llr/lodo_2023-05-25/seed0/best_val.pth",
+      "seed": 0,
+      "storage": "file"
+    },
+    {
+      "arm": "raw_msi",
+      "arm_definition": {
+        "ccmc": false,
+        "head": "bilinear",
+        "llr_source": "raw",
+        "segformer": true,
+        "use_low_level_refine": true
+      },
+      "checkpoint_sha256": "fdb9523382cfa99eda1b05af0555ba6b0b6ba0c0a2b5ed3b49e74815f6b07dfd",
+      "experiment": "E1",
+      "fold": "lodo_2023-05-25",
+      "member": null,
+      "official_summary": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_msi/lodo_2023-05-25/seed0_none_summary.json",
+      "official_summary_sha256": "614c502576db59ffd0f9b7be0389ebf1796b2f35e57ded989e415421f3cb0d0d",
+      "path": "/kaggle/input/datasets/phpadmin123/e1-part01-2023-05-25-seed0-checkpoints/raw_msi/lodo_2023-05-25/seed0/best_val.pth",
+      "seed": 0,
+      "storage": "file"
+    },
+    {
+      "arm": "raw_ndvi_ndre",
+      "arm_definition": {
+        "ccmc": false,
+        "head": "bilinear",
+        "llr_source": "raw_ndvi_ndre",
+        "segformer": true,
+        "use_low_level_refine": true
+      },
+      "checkpoint_sha256": "f44759424b4d0ce4a254a5a518f90ab7d98dee21fc11fe212e5a7c0f8457c4b8",
+      "experiment": "E2",
+      "fold": "lodo_2023-05-25",
+      "member": null,
+      "official_summary": "/kaggle/working/WeedsGalore_Ipr28/improve/E2/WeedsGalore_E2_LODO_Official_140runs/test_metrics/raw_ndvi_ndre/lodo_2023-05-25/seed0_none_summary.json",
+      "official_summary_sha256": "f22f780995d839a925451867c4d0dff5b5f87ae81207808ddb6d0424a6a0c15e",
+      "path": "/kaggle/input/datasets/hongha1606/e2-part01-2023-05-25-seed0-checkpoints/raw_ndvi_ndre/lodo_2023-05-25/seed0/best_val.pth",
+      "seed": 0,
+      "storage": "file"
+    },
+    {
+      "arm": "raw_light",
+      "arm_definition": {
+        "ccmc": false,
+        "head": "bilinear",
+        "llr_source": "raw_light",
+        "segformer": true,
+        "use_low_level_refine": true
+      },
+      "checkpoint_sha256": "6c6e42a6ebed576ee87c1b1952e1b8399b7188f20af00534347cd1bdba4ee4d0",
+      "experiment": "E2",
+      "fold": "lodo_2023-05-25",
+      "member": null,
+      "official_summary": "/kaggle/working/WeedsGalore_Ipr28/improve/E2/WeedsGalore_E2_LODO_Official_140runs/test_metrics/raw_light/lodo_2023-05-25/seed0_none_summary.json",
+      "official_summary_sha256": "958e5077ee40432d5a0f61e39967ef265ad9c12bcb12fbc2c46dabaa74f9fa22",
+      "path": "/kaggle/input/datasets/hongha1606/e2-part01-2023-05-25-seed0-checkpoints/raw_light/lodo_2023-05-25/seed0/best_val.pth",
+      "seed": 0,
+      "storage": "file"
+    }
+  ],
+  "complexity": {
+    "counter": "torch.utils.flop_counter.FlopCounterMode",
+    "coverage": "report counted operators and list unsupported or uncounted operators",
+    "mac_convention": "1 multiply-accumulate = 2 FLOPs; report GMACs for MAC-based operators",
+    "parameters": "report total and trainable separately"
+  },
+  "config_sha256": "bd408701af1ef36f3a4456fe5377de355a74788a3683987c2a1ae41fb09a759d",
+  "input": {
+    "bands": [
+      "R",
+      "G",
+      "B",
+      "NIR",
+      "RE"
+    ],
+    "dtype": "float32",
+    "file": "E8_input_seed0_fp32_1x5x600x600.npy",
+    "generation": "NumPy PCG64(0), uniform [0,1), C-contiguous",
+    "sha256": "0fd9c89979c3d9b145502038680f819bfafe380bd8edcd5392f4d29ef1bde2ae",
+    "shape_nchw": [
+      1,
+      5,
+      600,
+      600
+    ]
+  },
+  "jetson": {
+    "record_on_device": [
+      "device model",
+      "JetPack and runtime versions",
+      "power mode",
+      "clock configuration",
+      "RAM",
+      "temperature during benchmark"
+    ],
+    "status": "pending"
+  },
+  "revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb"
+}

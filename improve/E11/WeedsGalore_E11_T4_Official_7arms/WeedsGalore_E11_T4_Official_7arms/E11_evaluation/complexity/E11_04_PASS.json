@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "experiment": "E11.04",
+  "protocol_sha256": "f0fe92a7d266c26e2b629b4ff257fdeccfdffb133843639f1de6140302e907c4",
+  "smoke_report_sha256": "84a3a9740ea9098c531ebf2e2395f0fe82a21e89bc0bc82be00c868d119d3c76",
+  "script_sha256": "69e6edb1d8d3a02220371610e8b63ebe20b247b635a88088ae6fc9c3f3deb25b",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "models": 7,
+  "E8_complexity_match": true,
+  "convention": {
+    "profiler": "torch.utils.flop_counter.FlopCounterMode",
+    "scope": "One model forward from input to logits",
+    "batch_size": 1,
+    "input_shape": [
+      1,
+      5,
+      600,
+      600
+    ],
+    "precision": "FP32",
+    "tta": "none",
+    "tf32": false,
+    "mac_convention": "1 MAC = 2 FLOPs",
+    "gmac_divisor": 1000000000.0,
+    "gflop_divisor": 1000000000.0,
+    "operator_observation": "Independent TorchDispatchMode forward",
+    "limitation": "Reported GFLOPs include operations supported by the profiler. Operators without positive counts are listed separately. These values are not claimed to represent exhaustive arithmetic FLOPs."
+  },
+  "outputs": {
+    "summary": {
+      "path": "/kaggle/working/E11_evaluation/complexity/E11_04_complexity_summary.csv",
+      "sha256": "960685be3c1203799db4bfd8bb67f20da1ec9e6f0e2d1c26ec0832ec5ae977be",
+      "rows": 7
+    },
+    "operators": {
+      "path": "/kaggle/working/E11_evaluation/complexity/E11_04_operator_breakdown.csv",
+      "sha256": "30cb51ee1fff06d60636adc5ee23301a421490ccd59a029d735d12075a813086",
+      "rows": 160
+    },
+    "uncounted": {
+      "path": "/kaggle/working/E11_evaluation/complexity/E11_04_uncounted_operators.csv",
+      "sha256": "4f2ebdc6974e8d31c388ca1fb4be8009ddd06736b953c9cb99fd41bec71d56b3",
+      "rows": 139
+    },
+    "contrasts": {
+      "path": "/kaggle/working/E11_evaluation/complexity/E11_04_complexity_contrasts.csv",
+      "sha256": "553bc921a6f3777a16f8a0489165af165ad956931a22b01dfe5641bcbef2133c",
+      "rows": 12
+    },
+    "historical": {
+      "path": "/kaggle/working/E11_evaluation/complexity/E11_04_E8_crosscheck.csv",
+      "sha256": "cd6388bd8d111ca203d2e2f86d72b312f5b956a17f2832f0bbb93199e6a2b0f8",
+      "rows": 2
+    },
+    "convention": {
+      "path": "/kaggle/working/E11_evaluation/complexity/E11_04_flop_convention.json",
+      "sha256": "9737eef3250b4037ee064bafc78cd7440d5e8b82382424b10c6b6f2e175e454b"
+    }
+  },
+  "elapsed_s": 15.93992252300086
+}

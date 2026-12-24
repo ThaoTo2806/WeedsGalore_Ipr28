@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "experiment": "E11.07",
+  "audit_sha256": "dc8a05b974a78e601548903dd62ffc2ebb6eebec91f4081260ee9a19dd0000b8",
+  "timing_report_sha256": "5156c614f224b527cf8932bb09ade365e891cdc704f9e1e2283599f8ec0fa091",
+  "complexity_report_sha256": "02aecde65c203503424487b6f45d9cb1eecea99a15070515ea7446898f85fc5d",
+  "quality_reference_sha256": "2eea749bd3fda1897ce8d79be46bbdc48f19422a1eebc0aedad04af2e10ba9f1",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "quality_aggregation": "date_macro",
+  "primary_latency": "median_ms",
+  "pareto_fronts": {
+    "miou": [
+      "no_llr",
+      "encoder_h2",
+      "raw_rgb",
+      "raw_rgb_nir"
+    ],
+    "iou_weed": [
+      "no_llr",
+      "encoder_h2",
+      "raw_rgb",
+      "raw_rgb_nir"
+    ],
+    "cover_mae_pp": [
+      "no_llr",
+      "encoder_h2",
+      "raw_rgb_nir",
+      "f1"
+    ],
+    "count_mae": [
+      "no_llr",
+      "raw_rgb",
+      "raw_rgb_nir",
+      "f1"
+    ]
+  },
+  "pareto_evaluations": 196,
+  "primary_pareto_records": 28,
+  "figure_count": 5,
+  "figure_files": 15,
+  "table_count": 8,
+  "outputs": {
+    "Table_A_full_results": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_A_full_results.csv",
+      "sha256": "f224de8911571fc9375930f04f589bdbe9544d05b26db004d67a2f561b5ae55b",
+      "rows": 7
+    },
+    "Table_B_publication_summary": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_B_publication_summary.csv",
+      "sha256": "4f44f704da8e47742f804cb8ef96bab382e35d4c1ca7bc9b159bf0badb8f7e4f",
+      "rows": 7
+    },
+    "Table_C_primary_pareto": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_C_primary_pareto.csv",
+      "sha256": "0088be85a5055dccc50715f880707b2460d92d5dda0ac06c49d8d9c91fe1e1fc",
+      "rows": 28
+    },
+    "Table_D_pareto_matrix": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_D_pareto_matrix.csv",
+      "sha256": "e1cc258cbc5ec3cab7584107f8a432578f905bb08366e0179ab8138f12aa91c0",
+      "rows": 7
+    },
+    "Table_E_pareto_sensitivity": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_E_pareto_sensitivity.csv",
+      "sha256": "5371d6e55c23d9c612d5a90c18483eb689d78b70f93a712af38a00f1065c768c",
+      "rows": 28
+    },
+    "Table_F_all_pareto_evaluations": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_F_all_pareto_evaluations.csv",
+      "sha256": "23d21f14bacf61940bb0a08ec33f2af14f62e3ce5d494412390cc14908f87223",
+      "rows": 196
+    },
+    "Table_G_scientific_contrasts": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_G_scientific_contrasts.csv",
+      "sha256": "e32c11b4dab6a9b1e7d1b751f448379390abf9a0c9c40bec5de93f1c579b5b5e",
+      "rows": 7
+    },
+    "Table_H_round_stability": {
+      "path": "/kaggle/working/E11_evaluation/publication/tables/Table_H_round_stability.csv",
+      "sha256": "7f44a18a2a3dd3ece5d96898e4646f9cf4f9beeeff34a52727de1f68fac2d20b",
+      "rows": 7
+    },
+    "Fig_A_mIoU_latency_Pareto.png": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_A_mIoU_latency_Pareto.png",
+      "sha256": "1a7ab78e036d9fd4268c68c8ea3c4000312fc20595a8bb017662e1baebf92823",
+      "bytes": 348756
+    },
+    "Fig_A_mIoU_latency_Pareto.pdf": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_A_mIoU_latency_Pareto.pdf",
+      "sha256": "a9ad5f5707b4ba6039a2dded23aa81cc1644505dbb29587cb18af62190ef2b5d",
+      "bytes": 23145
+    },
+    "Fig_A_mIoU_latency_Pareto.svg": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_A_mIoU_latency_Pareto.svg",
+      "sha256": "5c436183ebd82802c205e0e7d44013cb6cca70b79933819558b38ca05dc4646c",
+      "bytes": 20014
+    },
+    "Fig_B_Cover_MAE_latency_Pareto.png": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_B_Cover_MAE_latency_Pareto.png",
+      "sha256": "41006e098cfdfe024e4d33843de323479be1d46dbdcf4306abae7665b0da8806",
+      "bytes": 348612
+    },
+    "Fig_B_Cover_MAE_latency_Pareto.pdf": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_B_Cover_MAE_latency_Pareto.pdf",
+      "sha256": "51d8aa6bcdb03e11144e670dba2a387f1c91e4adf47d79ab3a2d48b5ba951dfa",
+      "bytes": 23504
+    },
+    "Fig_B_Cover_MAE_latency_Pareto.svg": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_B_Cover_MAE_latency_Pareto.svg",
+      "sha256": "bc4d6f747b8d2eab003da3ad9878070abc45c1f90695405e93e03df53f5c0b03",
+      "bytes": 21292
+    },
+    "Fig_C_Count_MAE_latency_Pareto.png": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_C_Count_MAE_latency_Pareto.png",
+      "sha256": "44a19c871ab16bfd3be495f298dd859a21a3037ae390cea90155c9b170608ef9",
+      "bytes": 335883
+    },
+    "Fig_C_Count_MAE_latency_Pareto.pdf": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_C_Count_MAE_latency_Pareto.pdf",
+      "sha256": "480bed9d26a964d55368800b3a34c253182106fc0f5ea0d65fc1c8a8c4356c9e",
+      "bytes": 22976
+    },
+    "Fig_C_Count_MAE_latency_Pareto.svg": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_C_Count_MAE_latency_Pareto.svg",
+      "sha256": "a7e53f9e79c58b3c05c70411d5363efff83338a9444e5f5bb5a642319a3f8d9a",
+      "bytes": 20777
+    },
+    "Fig_D_Latency_round_stability.png": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_D_Latency_round_stability.png",
+      "sha256": "cc09b88c4523398091c6a86e930a44c67146561abbe9b14ffc26841a7191f4c9",
+      "bytes": 438639
+    },
+    "Fig_D_Latency_round_stability.pdf": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_D_Latency_round_stability.pdf",
+      "sha256": "0a2cbda4c88e9e080c5bb64e6e9082d20a1f641facf41c85284a6c23ca31c8db",
+      "bytes": 23353
+    },
+    "Fig_D_Latency_round_stability.svg": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_D_Latency_round_stability.svg",
+      "sha256": "52d7415d8df328ccab30a3e904121994df1a56619b98f87c9c12c4aaf9339d11",
+      "bytes": 21273
+    },
+    "Fig_E_Temperature_latency_drift.png": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_E_Temperature_latency_drift.png",
+      "sha256": "a6d3060efb25f65e5c3e3966313c395b0bfa00efe26e26ac0963df4273935e2b",
+      "bytes": 514741
+    },
+    "Fig_E_Temperature_latency_drift.pdf": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_E_Temperature_latency_drift.pdf",
+      "sha256": "b3feb911076a239ae53b9b9c84ab28e7a334c4bd680d7d1e9ebc959b5290fbb0",
+      "bytes": 28297
+    },
+    "Fig_E_Temperature_latency_drift.svg": {
+      "path": "/kaggle/working/E11_evaluation/publication/figures/Fig_E_Temperature_latency_drift.svg",
+      "sha256": "ba40ae79a57533cdffeda06d90f2ce98d736f476faae737f9b4958ca26b7d1fe",
+      "bytes": 52102
+    },
+    "reporting_notes": {
+      "path": "/kaggle/working/E11_evaluation/publication/E11_07_reporting_notes.json",
+      "sha256": "96a4908ccdcc833b0706d270db3d9a625227cda86c5d99e0a1547b5303ed6f7e"
+    }
+  },
+  "elapsed_s": 10.029040602999885
+}

@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "experiment": "E11.06",
+  "timing_report": "/kaggle/working/E11_evaluation/T4/run_20261224T063606844270Z/E11_05_PASS.json",
+  "timing_report_sha256": "5156c614f224b527cf8932bb09ade365e891cdc704f9e1e2283599f8ec0fa091",
+  "protocol_sha256": "f0fe92a7d266c26e2b629b4ff257fdeccfdffb133843639f1de6140302e907c4",
+  "complexity_report_sha256": "02aecde65c203503424487b6f45d9cb1eecea99a15070515ea7446898f85fc5d",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "timed_forwards": 2100,
+  "reported_warmup_forwards": 630,
+  "arm_rounds": 21,
+  "telemetry_records": 44,
+  "numerical_checks": 245,
+  "maximum_numerical_error": 7.105427357601002e-15,
+  "removed_samples": 0,
+  "arms_with_monotonic_latency_increase": 7,
+  "main_pairs_with_direction_changes": 4,
+  "full_flops_claim_supported": false,
+  "same_session_comparison_required": true,
+  "temperature_causality_established": false,
+  "limitations": [
+    "Three measurement rounds per configuration.",
+    "Potential temporal drift during sequential profiling.",
+    "Telemetry recorded at arm-round boundaries.",
+    "Small latency differences require cautious interpretation.",
+    "Counted FLOPs exclude unsupported arithmetic operations.",
+    "Latency excludes preprocessing and postprocessing.",
+    "Jetson was not measured."
+  ],
+  "outputs": {
+    "numerical_checks": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_numerical_checks.csv",
+      "sha256": "6cbc4a15e4d89797dbb6c361d258153236a53148710c49dfbc35b0ee777cbf4a",
+      "rows": 245
+    },
+    "round_stability": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_round_stability.csv",
+      "sha256": "9ac9f3d9681203d425e84e6326a0530499abf62a65fa170353b1fa0eb346c5da",
+      "rows": 7
+    },
+    "paired_round_contrasts": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_paired_round_contrasts.csv",
+      "sha256": "3a975de0e9f694422205bb0a8b7d004c1044bf0560918574a13bb06be13f6f95",
+      "rows": 42
+    },
+    "main_contrasts": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_main_contrasts.csv",
+      "sha256": "e4c46f4f9ea0664254086ce0ea49a043bab0b575ddbe660c1ce16088950534ef",
+      "rows": 7
+    },
+    "thermal_audit": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_thermal_audit.csv",
+      "sha256": "37eeb7bc4b30956d28630f3c1aa250610d7ca50035b7483f30d6b5a1c86d9a77",
+      "rows": 21
+    },
+    "telemetry_correlations": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_telemetry_correlations.csv",
+      "sha256": "8362d5b296786a5ae3eb604299b961c443b3fd0b7a9212140ca3c0a9d01131ea",
+      "rows": 10
+    },
+    "outlier_audit": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_outlier_audit.csv",
+      "sha256": "b8c4b9982ce161ef5b5521621d52ed9c1fa46c6b1f431717615f1d44cf92b786",
+      "rows": 21
+    },
+    "operator_audit": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_operator_audit.csv",
+      "sha256": "3407ea3ce3b5b46d3d24bc8afbcb099352d6133212ff0c09bfe74724a154d9ab",
+      "rows": 26
+    },
+    "historical_comparison": {
+      "path": "/kaggle/working/E11_evaluation/validation/E11_06_historical_comparison.csv",
+      "sha256": "e3f74ad6c6f653da7effec62dd0ffd11a115f5ef5e2c938caa7af934e2d3b639",
+      "rows": 2
+    }
+  },
+  "elapsed_s": 0.25534070000048814
+}

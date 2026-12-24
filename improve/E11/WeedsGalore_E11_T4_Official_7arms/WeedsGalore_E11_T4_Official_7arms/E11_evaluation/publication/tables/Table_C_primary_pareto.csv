@@ -1,0 +1,29 @@
+arm,model,metric,direction,latency_definition,quality_value,latency_ms,pareto,dominated_by
+no_llr,No refinement,miou,max,median_ms,72.90005273339031,43.315869500000005,True,
+f1,Stage-1,miou,max,median_ms,74.32308006086411,53.6366675,False,"raw_rgb, raw_rgb_nir, raw_rgb_re, raw_msi"
+encoder_h2,Encoder H/2,miou,max,median_ms,73.94863373768956,52.041847,True,
+raw_rgb,RGB,miou,max,median_ms,74.55443505537451,52.4246515,True,
+raw_rgb_nir,RGB + NIR,miou,max,median_ms,75.12321819394279,52.585108000000005,True,
+raw_rgb_re,RGB + RE,miou,max,median_ms,74.40374513692525,52.825166,False,"raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,miou,max,median_ms,74.80084849539196,53.0747795,False,raw_rgb_nir
+no_llr,No refinement,iou_weed,max,median_ms,55.42976329051671,43.315869500000005,True,
+f1,Stage-1,iou_weed,max,median_ms,58.858340423633535,53.6366675,False,raw_rgb_nir
+encoder_h2,Encoder H/2,iou_weed,max,median_ms,57.77552301409095,52.041847,True,
+raw_rgb,RGB,iou_weed,max,median_ms,58.31400424393081,52.4246515,True,
+raw_rgb_nir,RGB + NIR,iou_weed,max,median_ms,58.93294701987416,52.585108000000005,True,
+raw_rgb_re,RGB + RE,iou_weed,max,median_ms,57.49277371440296,52.825166,False,"encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,iou_weed,max,median_ms,58.06288200783187,53.0747795,False,"raw_rgb, raw_rgb_nir"
+no_llr,No refinement,cover_mae_pp,min,median_ms,2.182678819444445,43.315869500000005,True,
+f1,Stage-1,cover_mae_pp,min,median_ms,1.4650321180555554,53.6366675,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,median_ms,1.997919849537037,52.041847,True,
+raw_rgb,RGB,cover_mae_pp,min,median_ms,2.2321255787037035,52.4246515,False,"no_llr, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,median_ms,1.9139751157407408,52.585108000000005,True,
+raw_rgb_re,RGB + RE,cover_mae_pp,min,median_ms,3.0395306712962964,52.825166,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,cover_mae_pp,min,median_ms,2.628960648148148,53.0747795,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,count_mae,min,median_ms,33.282291666666666,43.315869500000005,True,
+f1,Stage-1,count_mae,min,median_ms,27.73645833333334,53.6366675,True,
+encoder_h2,Encoder H/2,count_mae,min,median_ms,36.325,52.041847,False,no_llr
+raw_rgb,RGB,count_mae,min,median_ms,31.71875,52.4246515,True,
+raw_rgb_nir,RGB + NIR,count_mae,min,median_ms,28.440625,52.585108000000005,True,
+raw_rgb_re,RGB + RE,count_mae,min,median_ms,51.927083333333336,52.825166,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,count_mae,min,median_ms,45.95520833333333,53.0747795,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"

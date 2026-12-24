@@ -1,0 +1,157 @@
+{
+  "experiment": "E11",
+  "status": "LOCKED",
+  "repository_revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "arm_configs": {
+    "no_llr": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": false,
+      "llr_source": "none"
+    },
+    "f1": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "f1"
+    },
+    "encoder_h2": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "encoder_h2"
+    },
+    "raw_rgb": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw_rgb"
+    },
+    "raw_rgb_nir": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw_rgb_nir"
+    },
+    "raw_rgb_re": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw_rgb_re"
+    },
+    "raw_msi": {
+      "segformer": true,
+      "ccmc": false,
+      "head": "bilinear",
+      "use_low_level_refine": true,
+      "llr_source": "raw"
+    }
+  },
+  "device": "cuda:0",
+  "runtime": {
+    "python": "3.13.15",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91900,
+    "gpu": "Tesla T4",
+    "device": "cuda:0",
+    "transformers": "4.45.2",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true
+  },
+  "precision": "FP32",
+  "batch_size": 1,
+  "tta": "none",
+  "input_shape": [
+    1,
+    5,
+    600,
+    600
+  ],
+  "input_path": "/kaggle/working/e11_checks/E11_02_protocol/E11_input_fp32_1x5x600x600.npy",
+  "input_sha256": "0fd9c89979c3d9b145502038680f819bfafe380bd8edcd5392f4d29ef1bde2ae",
+  "input_matches_E8": true,
+  "original_E8_protocol_verified": true,
+  "E8_runtime_identical": false,
+  "checkpoint_part": 1,
+  "checkpoint_seed": 0,
+  "checkpoint_fold": "lodo_2023-05-25",
+  "checkpoint_manifest": "/kaggle/working/e11_checks/E11_01_inventory/E11_01_verified_checkpoints.csv",
+  "checkpoint_manifest_sha256": "494ba83d43c4e7448453d49cf4f2c45047583458f44c7e76f084cf4a203e2701",
+  "checkpoint_hashes": {
+    "no_llr": "bf5921f3746a45f9864303425f0f192f1b51ada524a342ec5b7c455ef61dd6a2",
+    "f1": "600f25d90906ab67ce39022db0ee8b20ef08347ee4f281f96a2adb6aba1efc5e",
+    "encoder_h2": "2ad298ab5be532c27410a3c94d9950f332416661ff150088ac738e5c4b0bae9c",
+    "raw_rgb": "13ccaafd4a043666b524775154d330607435c7eba7461c1c93679bb8fcdc12f6",
+    "raw_rgb_nir": "28eae38631f5b286054e625aa6c29afe7651db8473b1c8b87874101a16b33939",
+    "raw_rgb_re": "3095b1a0aee4d5c8d6e59ef5a5dbc06cb037146fc8327f15ee9f96d1664164e3",
+    "raw_msi": "fdb9523382cfa99eda1b05af0555ba6b0b6ba0c0a2b5ed3b49e74815f6b07dfd"
+  },
+  "quality_reference": "/kaggle/working/e11_checks/E11_01_inventory/E11_01_quality_reference.csv",
+  "quality_reference_sha256": "2eea749bd3fda1897ce8d79be46bbdc48f19422a1eebc0aedad04af2e10ba9f1",
+  "quality_aggregation": "date_macro",
+  "quality_seeds": 5,
+  "quality_folds": 4,
+  "model_loader": "/kaggle/working/e9_checks/E9_04_smoke/e9_replay.py",
+  "model_loader_sha256": "595e093e1fe60a7b99108389a3df2c14c2ba6a71dde014bfe6703cafca8baf2c",
+  "measurement": {
+    "warmup_per_arm_round": 30,
+    "timed_per_arm_round": 100,
+    "rounds": 3,
+    "total_timed_per_arm": 300,
+    "total_timed_forwards": 2100,
+    "total_warmup_forwards": 630,
+    "timing_method": "synchronized_wall_time",
+    "timer": "time.perf_counter_ns",
+    "scope": "device-resident input to logits",
+    "synchronize_before": true,
+    "synchronize_after": true,
+    "inference_mode": true,
+    "model_eval": true,
+    "include_host_to_device": false,
+    "include_preprocessing": false,
+    "include_postprocessing": false,
+    "latency_statistics": [
+      "median_ms",
+      "p95_ms",
+      "mean_ms"
+    ],
+    "fps_definition": "1000 / mean_latency_ms",
+    "memory_statistics": [
+      "peak_allocated_MiB",
+      "peak_reserved_MiB"
+    ]
+  },
+  "complexity": {
+    "profiler": "torch.utils.flop_counter.FlopCounterMode",
+    "mac_convention": "1 MAC = 2 FLOPs",
+    "report_unsupported_operators": true,
+    "report_counted_flops_only": true
+  },
+  "schedule_path": "/kaggle/working/e11_checks/E11_02_protocol/E11_02_schedule.csv",
+  "schedule_sha256": "a236e23292e0fc67384f19c05beb5a4044821029b0dcd9331d59828baf7f6248",
+  "interpretation": [
+    "Primary benchmark comparisons use E11 same-session data.",
+    "Historical E8 runtime differs from E11.",
+    "Latency uses one representative checkpoint per architecture.",
+    "Quality is aggregated over four folds and five seeds.",
+    "Jetson results are not inferred from Tesla T4."
+  ]
+}

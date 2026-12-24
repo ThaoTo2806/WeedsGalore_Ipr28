@@ -1,0 +1,13 @@
+{
+  "quality": "Date-macro estimates across four acquisition dates and five training seeds.",
+  "timing": "Tesla T4, FP32, batch size 1, 5 x 600 x 600 input, no TTA, 300 timed forwards per configuration.",
+  "timing_checkpoint": "One verified checkpoint per configuration from the 25 May fold and seed 0.",
+  "primary_latency": "Median of all 300 timed forward passes.",
+  "pareto_definition": "A configuration is non-dominated when no other configuration is at least as good on both objectives and strictly better on at least one.",
+  "pareto_limit": "Pareto membership is based on point estimates. It does not establish statistically reliable speed superiority.",
+  "sensitivity": "Pareto fronts are recomputed using individual round medians, mean round medians, mean latency and p95 latency.",
+  "thermal_limit": "Latency increased across rounds. Temperature and measurement order were associated with relative latency.",
+  "memory": "Maximum PyTorch peak allocated GPU memory across three measurement rounds.",
+  "flops": "Counted GFLOPs use two FLOPs per MAC. Unsupported arithmetic operations are excluded.",
+  "jetson": "Not measured."
+}

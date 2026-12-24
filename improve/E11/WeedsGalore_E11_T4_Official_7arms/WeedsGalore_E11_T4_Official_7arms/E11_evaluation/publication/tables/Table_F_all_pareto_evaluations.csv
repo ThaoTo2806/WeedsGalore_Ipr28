@@ -1,0 +1,197 @@
+arm,model,metric,direction,latency_definition,quality_value,latency_ms,pareto,dominated_by
+no_llr,No refinement,miou,max,median_ms,72.90005273339031,43.315869500000005,True,
+f1,Stage-1,miou,max,median_ms,74.32308006086411,53.6366675,False,"raw_rgb, raw_rgb_nir, raw_rgb_re, raw_msi"
+encoder_h2,Encoder H/2,miou,max,median_ms,73.94863373768956,52.041847,True,
+raw_rgb,RGB,miou,max,median_ms,74.55443505537451,52.4246515,True,
+raw_rgb_nir,RGB + NIR,miou,max,median_ms,75.12321819394279,52.585108000000005,True,
+raw_rgb_re,RGB + RE,miou,max,median_ms,74.40374513692525,52.825166,False,"raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,miou,max,median_ms,74.80084849539196,53.0747795,False,raw_rgb_nir
+no_llr,No refinement,miou,max,mean_round_median_ms,72.90005273339031,42.78604016666666,True,
+f1,Stage-1,miou,max,mean_round_median_ms,74.32308006086411,52.820139000000005,False,raw_rgb_re
+encoder_h2,Encoder H/2,miou,max,mean_round_median_ms,73.94863373768956,52.6280165,True,
+raw_rgb,RGB,miou,max,mean_round_median_ms,74.55443505537451,52.8373985,True,
+raw_rgb_nir,RGB + NIR,miou,max,mean_round_median_ms,75.12321819394279,53.09306316666667,True,
+raw_rgb_re,RGB + RE,miou,max,mean_round_median_ms,74.40374513692525,52.754619,True,
+raw_msi,Direct five-band,miou,max,mean_round_median_ms,74.80084849539196,53.0648985,True,
+no_llr,No refinement,miou,max,mean_ms,72.90005273339031,42.76745941333333,True,
+f1,Stage-1,miou,max,mean_ms,74.32308006086411,52.90342463666667,False,"raw_rgb, raw_rgb_re"
+encoder_h2,Encoder H/2,miou,max,mean_ms,73.94863373768956,52.627100633333335,True,
+raw_rgb,RGB,miou,max,mean_ms,74.55443505537451,52.79159860666667,True,
+raw_rgb_nir,RGB + NIR,miou,max,mean_ms,75.12321819394279,53.08340177,True,
+raw_rgb_re,RGB + RE,miou,max,mean_ms,74.40374513692525,52.75843697333333,True,
+raw_msi,Direct five-band,miou,max,mean_ms,74.80084849539196,53.13729055,False,raw_rgb_nir
+no_llr,No refinement,miou,max,p95_ms,72.90005273339031,45.29925,True,
+f1,Stage-1,miou,max,p95_ms,74.32308006086411,55.9252476,False,"raw_rgb_re, raw_msi"
+encoder_h2,Encoder H/2,miou,max,p95_ms,73.94863373768956,56.248875250000005,False,"f1, raw_rgb_re, raw_msi"
+raw_rgb,RGB,miou,max,p95_ms,74.55443505537451,56.2675934,False,raw_msi
+raw_rgb_nir,RGB + NIR,miou,max,p95_ms,75.12321819394279,56.5323888,True,
+raw_rgb_re,RGB + RE,miou,max,p95_ms,74.40374513692525,54.887438,True,
+raw_msi,Direct five-band,miou,max,p95_ms,74.80084849539196,55.38096395,True,
+no_llr,No refinement,miou,max,round_1_ms,72.90005273339031,40.550186,True,
+f1,Stage-1,miou,max,round_1_ms,74.32308006086411,49.911708,True,
+encoder_h2,Encoder H/2,miou,max,round_1_ms,73.94863373768956,50.424402,False,f1
+raw_rgb,RGB,miou,max,round_1_ms,74.55443505537451,50.4603455,True,
+raw_rgb_nir,RGB + NIR,miou,max,round_1_ms,75.12321819394279,50.6755555,True,
+raw_rgb_re,RGB + RE,miou,max,round_1_ms,74.40374513692525,51.285041,False,"raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,miou,max,round_1_ms,74.80084849539196,51.541114,False,raw_rgb_nir
+no_llr,No refinement,miou,max,round_2_ms,72.90005273339031,43.352818,True,
+f1,Stage-1,miou,max,round_2_ms,74.32308006086411,53.739292,False,"raw_rgb, raw_rgb_nir, raw_rgb_re, raw_msi"
+encoder_h2,Encoder H/2,miou,max,round_2_ms,73.94863373768956,52.041847,True,
+raw_rgb,RGB,miou,max,round_2_ms,74.55443505537451,52.4246515,True,
+raw_rgb_nir,RGB + NIR,miou,max,round_2_ms,75.12321819394279,52.585108000000005,True,
+raw_rgb_re,RGB + RE,miou,max,round_2_ms,74.40374513692525,52.9299435,False,"raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,miou,max,round_2_ms,74.80084849539196,53.2284065,False,raw_rgb_nir
+no_llr,No refinement,miou,max,round_3_ms,72.90005273339031,44.4551165,True,
+f1,Stage-1,miou,max,round_3_ms,74.32308006086411,54.809417,False,"raw_rgb_re, raw_msi"
+encoder_h2,Encoder H/2,miou,max,round_3_ms,73.94863373768956,55.4178005,False,"f1, raw_rgb_re, raw_msi"
+raw_rgb,RGB,miou,max,round_3_ms,74.55443505537451,55.6271985,False,raw_msi
+raw_rgb_nir,RGB + NIR,miou,max,round_3_ms,75.12321819394279,56.018526,True,
+raw_rgb_re,RGB + RE,miou,max,round_3_ms,74.40374513692525,54.0488725,True,
+raw_msi,Direct five-band,miou,max,round_3_ms,74.80084849539196,54.425175,True,
+no_llr,No refinement,iou_weed,max,median_ms,55.42976329051671,43.315869500000005,True,
+f1,Stage-1,iou_weed,max,median_ms,58.858340423633535,53.6366675,False,raw_rgb_nir
+encoder_h2,Encoder H/2,iou_weed,max,median_ms,57.77552301409095,52.041847,True,
+raw_rgb,RGB,iou_weed,max,median_ms,58.31400424393081,52.4246515,True,
+raw_rgb_nir,RGB + NIR,iou_weed,max,median_ms,58.93294701987416,52.585108000000005,True,
+raw_rgb_re,RGB + RE,iou_weed,max,median_ms,57.49277371440296,52.825166,False,"encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,iou_weed,max,median_ms,58.06288200783187,53.0747795,False,"raw_rgb, raw_rgb_nir"
+no_llr,No refinement,iou_weed,max,mean_round_median_ms,55.42976329051671,42.78604016666666,True,
+f1,Stage-1,iou_weed,max,mean_round_median_ms,58.858340423633535,52.820139000000005,True,
+encoder_h2,Encoder H/2,iou_weed,max,mean_round_median_ms,57.77552301409095,52.6280165,True,
+raw_rgb,RGB,iou_weed,max,mean_round_median_ms,58.31400424393081,52.8373985,False,f1
+raw_rgb_nir,RGB + NIR,iou_weed,max,mean_round_median_ms,58.93294701987416,53.09306316666667,True,
+raw_rgb_re,RGB + RE,iou_weed,max,mean_round_median_ms,57.49277371440296,52.754619,False,encoder_h2
+raw_msi,Direct five-band,iou_weed,max,mean_round_median_ms,58.06288200783187,53.0648985,False,"f1, raw_rgb"
+no_llr,No refinement,iou_weed,max,mean_ms,55.42976329051671,42.76745941333333,True,
+f1,Stage-1,iou_weed,max,mean_ms,58.858340423633535,52.90342463666667,True,
+encoder_h2,Encoder H/2,iou_weed,max,mean_ms,57.77552301409095,52.627100633333335,True,
+raw_rgb,RGB,iou_weed,max,mean_ms,58.31400424393081,52.79159860666667,True,
+raw_rgb_nir,RGB + NIR,iou_weed,max,mean_ms,58.93294701987416,53.08340177,True,
+raw_rgb_re,RGB + RE,iou_weed,max,mean_ms,57.49277371440296,52.75843697333333,False,encoder_h2
+raw_msi,Direct five-band,iou_weed,max,mean_ms,58.06288200783187,53.13729055,False,"f1, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,iou_weed,max,p95_ms,55.42976329051671,45.29925,True,
+f1,Stage-1,iou_weed,max,p95_ms,58.858340423633535,55.9252476,True,
+encoder_h2,Encoder H/2,iou_weed,max,p95_ms,57.77552301409095,56.248875250000005,False,"f1, raw_msi"
+raw_rgb,RGB,iou_weed,max,p95_ms,58.31400424393081,56.2675934,False,f1
+raw_rgb_nir,RGB + NIR,iou_weed,max,p95_ms,58.93294701987416,56.5323888,True,
+raw_rgb_re,RGB + RE,iou_weed,max,p95_ms,57.49277371440296,54.887438,True,
+raw_msi,Direct five-band,iou_weed,max,p95_ms,58.06288200783187,55.38096395,True,
+no_llr,No refinement,iou_weed,max,round_1_ms,55.42976329051671,40.550186,True,
+f1,Stage-1,iou_weed,max,round_1_ms,58.858340423633535,49.911708,True,
+encoder_h2,Encoder H/2,iou_weed,max,round_1_ms,57.77552301409095,50.424402,False,f1
+raw_rgb,RGB,iou_weed,max,round_1_ms,58.31400424393081,50.4603455,False,f1
+raw_rgb_nir,RGB + NIR,iou_weed,max,round_1_ms,58.93294701987416,50.6755555,True,
+raw_rgb_re,RGB + RE,iou_weed,max,round_1_ms,57.49277371440296,51.285041,False,"f1, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,iou_weed,max,round_1_ms,58.06288200783187,51.541114,False,"f1, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,iou_weed,max,round_2_ms,55.42976329051671,43.352818,True,
+f1,Stage-1,iou_weed,max,round_2_ms,58.858340423633535,53.739292,False,raw_rgb_nir
+encoder_h2,Encoder H/2,iou_weed,max,round_2_ms,57.77552301409095,52.041847,True,
+raw_rgb,RGB,iou_weed,max,round_2_ms,58.31400424393081,52.4246515,True,
+raw_rgb_nir,RGB + NIR,iou_weed,max,round_2_ms,58.93294701987416,52.585108000000005,True,
+raw_rgb_re,RGB + RE,iou_weed,max,round_2_ms,57.49277371440296,52.9299435,False,"encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,iou_weed,max,round_2_ms,58.06288200783187,53.2284065,False,"raw_rgb, raw_rgb_nir"
+no_llr,No refinement,iou_weed,max,round_3_ms,55.42976329051671,44.4551165,True,
+f1,Stage-1,iou_weed,max,round_3_ms,58.858340423633535,54.809417,True,
+encoder_h2,Encoder H/2,iou_weed,max,round_3_ms,57.77552301409095,55.4178005,False,"f1, raw_msi"
+raw_rgb,RGB,iou_weed,max,round_3_ms,58.31400424393081,55.6271985,False,f1
+raw_rgb_nir,RGB + NIR,iou_weed,max,round_3_ms,58.93294701987416,56.018526,True,
+raw_rgb_re,RGB + RE,iou_weed,max,round_3_ms,57.49277371440296,54.0488725,True,
+raw_msi,Direct five-band,iou_weed,max,round_3_ms,58.06288200783187,54.425175,True,
+no_llr,No refinement,cover_mae_pp,min,median_ms,2.182678819444445,43.315869500000005,True,
+f1,Stage-1,cover_mae_pp,min,median_ms,1.4650321180555554,53.6366675,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,median_ms,1.997919849537037,52.041847,True,
+raw_rgb,RGB,cover_mae_pp,min,median_ms,2.2321255787037035,52.4246515,False,"no_llr, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,median_ms,1.9139751157407408,52.585108000000005,True,
+raw_rgb_re,RGB + RE,cover_mae_pp,min,median_ms,3.0395306712962964,52.825166,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,cover_mae_pp,min,median_ms,2.628960648148148,53.0747795,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,cover_mae_pp,min,mean_round_median_ms,2.182678819444445,42.78604016666666,True,
+f1,Stage-1,cover_mae_pp,min,mean_round_median_ms,1.4650321180555554,52.820139000000005,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,mean_round_median_ms,1.997919849537037,52.6280165,True,
+raw_rgb,RGB,cover_mae_pp,min,mean_round_median_ms,2.2321255787037035,52.8373985,False,"no_llr, f1, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,mean_round_median_ms,1.9139751157407408,53.09306316666667,False,f1
+raw_rgb_re,RGB + RE,cover_mae_pp,min,mean_round_median_ms,3.0395306712962964,52.754619,False,"no_llr, encoder_h2"
+raw_msi,Direct five-band,cover_mae_pp,min,mean_round_median_ms,2.628960648148148,53.0648985,False,"no_llr, f1, encoder_h2, raw_rgb"
+no_llr,No refinement,cover_mae_pp,min,mean_ms,2.182678819444445,42.76745941333333,True,
+f1,Stage-1,cover_mae_pp,min,mean_ms,1.4650321180555554,52.90342463666667,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,mean_ms,1.997919849537037,52.627100633333335,True,
+raw_rgb,RGB,cover_mae_pp,min,mean_ms,2.2321255787037035,52.79159860666667,False,"no_llr, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,mean_ms,1.9139751157407408,53.08340177,False,f1
+raw_rgb_re,RGB + RE,cover_mae_pp,min,mean_ms,3.0395306712962964,52.75843697333333,False,"no_llr, encoder_h2"
+raw_msi,Direct five-band,cover_mae_pp,min,mean_ms,2.628960648148148,53.13729055,False,"no_llr, f1, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,cover_mae_pp,min,p95_ms,2.182678819444445,45.29925,True,
+f1,Stage-1,cover_mae_pp,min,p95_ms,1.4650321180555554,55.9252476,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,p95_ms,1.997919849537037,56.248875250000005,False,f1
+raw_rgb,RGB,cover_mae_pp,min,p95_ms,2.2321255787037035,56.2675934,False,"no_llr, f1, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,p95_ms,1.9139751157407408,56.5323888,False,f1
+raw_rgb_re,RGB + RE,cover_mae_pp,min,p95_ms,3.0395306712962964,54.887438,False,no_llr
+raw_msi,Direct five-band,cover_mae_pp,min,p95_ms,2.628960648148148,55.38096395,False,no_llr
+no_llr,No refinement,cover_mae_pp,min,round_1_ms,2.182678819444445,40.550186,True,
+f1,Stage-1,cover_mae_pp,min,round_1_ms,1.4650321180555554,49.911708,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,round_1_ms,1.997919849537037,50.424402,False,f1
+raw_rgb,RGB,cover_mae_pp,min,round_1_ms,2.2321255787037035,50.4603455,False,"no_llr, f1, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,round_1_ms,1.9139751157407408,50.6755555,False,f1
+raw_rgb_re,RGB + RE,cover_mae_pp,min,round_1_ms,3.0395306712962964,51.285041,False,"no_llr, f1, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,cover_mae_pp,min,round_1_ms,2.628960648148148,51.541114,False,"no_llr, f1, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,cover_mae_pp,min,round_2_ms,2.182678819444445,43.352818,True,
+f1,Stage-1,cover_mae_pp,min,round_2_ms,1.4650321180555554,53.739292,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,round_2_ms,1.997919849537037,52.041847,True,
+raw_rgb,RGB,cover_mae_pp,min,round_2_ms,2.2321255787037035,52.4246515,False,"no_llr, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,round_2_ms,1.9139751157407408,52.585108000000005,True,
+raw_rgb_re,RGB + RE,cover_mae_pp,min,round_2_ms,3.0395306712962964,52.9299435,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,cover_mae_pp,min,round_2_ms,2.628960648148148,53.2284065,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,cover_mae_pp,min,round_3_ms,2.182678819444445,44.4551165,True,
+f1,Stage-1,cover_mae_pp,min,round_3_ms,1.4650321180555554,54.809417,True,
+encoder_h2,Encoder H/2,cover_mae_pp,min,round_3_ms,1.997919849537037,55.4178005,False,f1
+raw_rgb,RGB,cover_mae_pp,min,round_3_ms,2.2321255787037035,55.6271985,False,"no_llr, f1, encoder_h2"
+raw_rgb_nir,RGB + NIR,cover_mae_pp,min,round_3_ms,1.9139751157407408,56.018526,False,f1
+raw_rgb_re,RGB + RE,cover_mae_pp,min,round_3_ms,3.0395306712962964,54.0488725,False,no_llr
+raw_msi,Direct five-band,cover_mae_pp,min,round_3_ms,2.628960648148148,54.425175,False,no_llr
+no_llr,No refinement,count_mae,min,median_ms,33.282291666666666,43.315869500000005,True,
+f1,Stage-1,count_mae,min,median_ms,27.73645833333334,53.6366675,True,
+encoder_h2,Encoder H/2,count_mae,min,median_ms,36.325,52.041847,False,no_llr
+raw_rgb,RGB,count_mae,min,median_ms,31.71875,52.4246515,True,
+raw_rgb_nir,RGB + NIR,count_mae,min,median_ms,28.440625,52.585108000000005,True,
+raw_rgb_re,RGB + RE,count_mae,min,median_ms,51.927083333333336,52.825166,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,count_mae,min,median_ms,45.95520833333333,53.0747795,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,count_mae,min,mean_round_median_ms,33.282291666666666,42.78604016666666,True,
+f1,Stage-1,count_mae,min,mean_round_median_ms,27.73645833333334,52.820139000000005,True,
+encoder_h2,Encoder H/2,count_mae,min,mean_round_median_ms,36.325,52.6280165,False,no_llr
+raw_rgb,RGB,count_mae,min,mean_round_median_ms,31.71875,52.8373985,False,f1
+raw_rgb_nir,RGB + NIR,count_mae,min,mean_round_median_ms,28.440625,53.09306316666667,False,f1
+raw_rgb_re,RGB + RE,count_mae,min,mean_round_median_ms,51.927083333333336,52.754619,False,"no_llr, encoder_h2"
+raw_msi,Direct five-band,count_mae,min,mean_round_median_ms,45.95520833333333,53.0648985,False,"no_llr, f1, encoder_h2, raw_rgb"
+no_llr,No refinement,count_mae,min,mean_ms,33.282291666666666,42.76745941333333,True,
+f1,Stage-1,count_mae,min,mean_ms,27.73645833333334,52.90342463666667,True,
+encoder_h2,Encoder H/2,count_mae,min,mean_ms,36.325,52.627100633333335,False,no_llr
+raw_rgb,RGB,count_mae,min,mean_ms,31.71875,52.79159860666667,True,
+raw_rgb_nir,RGB + NIR,count_mae,min,mean_ms,28.440625,53.08340177,False,f1
+raw_rgb_re,RGB + RE,count_mae,min,mean_ms,51.927083333333336,52.75843697333333,False,"no_llr, encoder_h2"
+raw_msi,Direct five-band,count_mae,min,mean_ms,45.95520833333333,53.13729055,False,"no_llr, f1, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,count_mae,min,p95_ms,33.282291666666666,45.29925,True,
+f1,Stage-1,count_mae,min,p95_ms,27.73645833333334,55.9252476,True,
+encoder_h2,Encoder H/2,count_mae,min,p95_ms,36.325,56.248875250000005,False,"no_llr, f1"
+raw_rgb,RGB,count_mae,min,p95_ms,31.71875,56.2675934,False,f1
+raw_rgb_nir,RGB + NIR,count_mae,min,p95_ms,28.440625,56.5323888,False,f1
+raw_rgb_re,RGB + RE,count_mae,min,p95_ms,51.927083333333336,54.887438,False,no_llr
+raw_msi,Direct five-band,count_mae,min,p95_ms,45.95520833333333,55.38096395,False,no_llr
+no_llr,No refinement,count_mae,min,round_1_ms,33.282291666666666,40.550186,True,
+f1,Stage-1,count_mae,min,round_1_ms,27.73645833333334,49.911708,True,
+encoder_h2,Encoder H/2,count_mae,min,round_1_ms,36.325,50.424402,False,"no_llr, f1"
+raw_rgb,RGB,count_mae,min,round_1_ms,31.71875,50.4603455,False,f1
+raw_rgb_nir,RGB + NIR,count_mae,min,round_1_ms,28.440625,50.6755555,False,f1
+raw_rgb_re,RGB + RE,count_mae,min,round_1_ms,51.927083333333336,51.285041,False,"no_llr, f1, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,count_mae,min,round_1_ms,45.95520833333333,51.541114,False,"no_llr, f1, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,count_mae,min,round_2_ms,33.282291666666666,43.352818,True,
+f1,Stage-1,count_mae,min,round_2_ms,27.73645833333334,53.739292,True,
+encoder_h2,Encoder H/2,count_mae,min,round_2_ms,36.325,52.041847,False,no_llr
+raw_rgb,RGB,count_mae,min,round_2_ms,31.71875,52.4246515,True,
+raw_rgb_nir,RGB + NIR,count_mae,min,round_2_ms,28.440625,52.585108000000005,True,
+raw_rgb_re,RGB + RE,count_mae,min,round_2_ms,51.927083333333336,52.9299435,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+raw_msi,Direct five-band,count_mae,min,round_2_ms,45.95520833333333,53.2284065,False,"no_llr, encoder_h2, raw_rgb, raw_rgb_nir"
+no_llr,No refinement,count_mae,min,round_3_ms,33.282291666666666,44.4551165,True,
+f1,Stage-1,count_mae,min,round_3_ms,27.73645833333334,54.809417,True,
+encoder_h2,Encoder H/2,count_mae,min,round_3_ms,36.325,55.4178005,False,"no_llr, f1"
+raw_rgb,RGB,count_mae,min,round_3_ms,31.71875,55.6271985,False,f1
+raw_rgb_nir,RGB + NIR,count_mae,min,round_3_ms,28.440625,56.018526,False,f1
+raw_rgb_re,RGB + RE,count_mae,min,round_3_ms,51.927083333333336,54.0488725,False,no_llr
+raw_msi,Direct five-band,count_mae,min,round_3_ms,45.95520833333333,54.425175,False,no_llr
