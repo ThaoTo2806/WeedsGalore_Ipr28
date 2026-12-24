@@ -1,0 +1,7 @@
+Exploratory WeedMap transfer on a single previously examined test scene (003, 204 tiles). Five paired seeds. Intervals are unadjusted 95% percentile intervals over 3,125 ordered paired seed resamples. They do not capture target-scene sampling uncertainty.
+A. Zero-shot performance averaged across four source folds within each seed. Points show means and bars show intervals.
+B. Mean performance by adaptation budget using the same source fold (held-out 25 May) for every budget, including zero.
+C. Paired effects of changing the tile budget on Weed IoU. Positive values indicate improvement. Bars show intervals. pp = percentage points.
+D. Label support by seed for nested budgets. Three one-tile selections contain background only.
+E. Each point is one seed-specific difference. Python, CUDA and cuDNN versions vary with seed group. The groups cannot identify a causal runtime effect or establish equivalence. The two panels use separate scales.
+CSV differences are arm minus reference. In budget comparisons, the reference budget is subtracted. f1 denotes the Stage-1 model. The original strict runtime check failed. Member hashes were verified for extracted inputs, not original ZIP bytes.

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "account": "A",
+  "seed": 0,
+  "parts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fewshot_part": 1,
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "revision": "51f661151770b6337a2cb79d582d8ddcea24435f",
+  "E13_01_sha256": "273b2f2f73499886cb9e5ae24a3adec02c899ebfdb1073156bfd10996e02258c",
+  "E13_02_sha256": "dcc4db6e0b4ea63a87d87f3f1a411222a8973af89f748af0c9a5e1bb14ea4a6e",
+  "models": 4,
+  "strict_loads": 4,
+  "forward_passes": 4,
+  "backward_passes": 4,
+  "input_shape": [
+    1,
+    5,
+    360,
+    480
+  ],
+  "output_shape": [
+    1,
+    3,
+    360,
+    480
+  ],
+  "precision": "FP32",
+  "device": "cuda:0",
+  "torch": "2.11.0+cu128",
+  "transformers": "4.45.2",
+  "smoke_tile": [
+    "004",
+    "frame0037"
+  ],
+  "optimizer_updates": 0,
+  "test_evaluations": 0,
+  "source_checkpoints_modified": false,
+  "outputs": {
+    "E13_03_smoke_summary.csv": "5b43a40be9d97cb120c3f0837d2bba149f60f7887f376316678c5b66556b7bd5"
+  },
+  "elapsed_seconds": 12.875908374786377
+}

@@ -1,0 +1,152 @@
+
+=== NEW EXECUTION / RESUME ===
+Jobs 12 protocol 2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6
+000 221 779e41ae8e1f
+001 176 839e0c069108
+004 117 567bd1c8af89
+002 252 779740b90036
+003 204 14c856b5e731
+no_llr_p17_k01 ff7389ee3fae
+  step 10/100 | loss 0.17863
+  step 20/100 | loss 0.16723
+  step 30/100 | loss 0.13825
+  step 40/100 | loss 0.12417
+  step 50/100 | loss 0.11499
+  step 60/100 | loss 0.11171
+  step 70/100 | loss 0.11199
+  step 80/100 | loss 0.10261
+  step 90/100 | loss 0.09786
+  step 100/100 | loss 0.09582
+PASS /kaggle/working/E13/runs/no_llr_p17_k01.json {'WeedRecall': 58.23402627698161, 'WeedPrecision': 30.276286539537555, 'IoU_weed': 24.874854167365545, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.15080118367605, 'IoU_crop': 40.601821694863055, 'mIoU': 53.87582568196822, 'WeedF1': 39.839652799957015}
+no_llr_p17_k05 ff7389ee3fae
+  step 10/100 | loss 0.21494
+  step 20/100 | loss 0.07166
+  step 30/100 | loss 0.14006
+  step 40/100 | loss 0.08169
+  step 50/100 | loss 0.20410
+  step 60/100 | loss 0.12725
+  step 70/100 | loss 0.08156
+  step 80/100 | loss 0.04889
+  step 90/100 | loss 0.11766
+  step 100/100 | loss 0.05254
+PASS /kaggle/working/E13/runs/no_llr_p17_k05.json {'WeedRecall': 36.107725735095215, 'WeedPrecision': 68.56786195620954, 'IoU_weed': 30.979897929898552, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.94382939462588, 'IoU_crop': 62.47634295108707, 'mIoU': 63.13335675853717, 'WeedF1': 47.30481305838127}
+no_llr_p17_k10 ff7389ee3fae
+  step 10/100 | loss 0.21470
+  step 20/100 | loss 0.02883
+  step 30/100 | loss 0.14474
+  step 40/100 | loss 0.20042
+  step 50/100 | loss 0.02757
+  step 60/100 | loss 0.28541
+  step 70/100 | loss 0.10529
+  step 80/100 | loss 0.09809
+  step 90/100 | loss 0.09388
+  step 100/100 | loss 0.21291
+PASS /kaggle/working/E13/runs/no_llr_p17_k10.json {'WeedRecall': 41.11064895476718, 'WeedPrecision': 66.22031897149496, 'IoU_weed': 33.983895050938095, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.92144274026457, 'IoU_crop': 61.50362445091793, 'mIoU': 63.802987414040196, 'WeedF1': 50.72832826365896}
+raw_msi_p17_k01 eb314805378b
+  step 10/100 | loss 0.18360
+  step 20/100 | loss 0.16396
+  step 30/100 | loss 0.13111
+  step 40/100 | loss 0.11368
+  step 50/100 | loss 0.10084
+  step 60/100 | loss 0.11029
+  step 70/100 | loss 0.09412
+  step 80/100 | loss 0.08436
+  step 90/100 | loss 0.08091
+  step 100/100 | loss 0.07865
+PASS /kaggle/working/E13/runs/raw_msi_p17_k01.json {'WeedRecall': 60.180512450588864, 'WeedPrecision': 21.54622545328822, 'IoU_weed': 18.857778263881293, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.85561061592627, 'IoU_crop': 22.000348359411905, 'mIoU': 45.57124574640648, 'WeedF1': 31.73166878824594}
+raw_msi_p17_k05 eb314805378b
+  step 10/100 | loss 0.22545
+  step 20/100 | loss 0.12035
+  step 30/100 | loss 0.18664
+  step 40/100 | loss 0.10012
+  step 50/100 | loss 0.18909
+  step 60/100 | loss 0.20428
+  step 70/100 | loss 0.07310
+  step 80/100 | loss 0.04773
+  step 90/100 | loss 0.14078
+  step 100/100 | loss 0.05143
+PASS /kaggle/working/E13/runs/raw_msi_p17_k05.json {'WeedRecall': 44.3640033856992, 'WeedPrecision': 59.07004844949982, 'IoU_weed': 33.93298522969723, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.80801404747322, 'IoU_crop': 62.75956689409671, 'mIoU': 64.16685539042238, 'WeedF1': 50.671587990817365}
+raw_msi_p17_k10 eb314805378b
+  step 10/100 | loss 0.22978
+  step 20/100 | loss 0.05136
+  step 30/100 | loss 0.19370
+  step 40/100 | loss 0.22102
+  step 50/100 | loss 0.03898
+  step 60/100 | loss 0.36718
+  step 70/100 | loss 0.12912
+  step 80/100 | loss 0.10432
+  step 90/100 | loss 0.08267
+  step 100/100 | loss 0.25165
+PASS /kaggle/working/E13/runs/raw_msi_p17_k10.json {'WeedRecall': 54.35036169389672, 'WeedPrecision': 55.01136403782517, 'IoU_weed': 37.626230590945426, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.62116792558695, 'IoU_crop': 59.157334999596365, 'mIoU': 64.13491117204292, 'WeedF1': 54.67886525611332}
+f1_p17_k01 879c4749bddc
+  step 10/100 | loss 0.18327
+  step 20/100 | loss 0.16166
+  step 30/100 | loss 0.13822
+  step 40/100 | loss 0.12180
+  step 50/100 | loss 0.10623
+  step 60/100 | loss 0.09729
+  step 70/100 | loss 0.09750
+  step 80/100 | loss 0.08412
+  step 90/100 | loss 0.07872
+  step 100/100 | loss 0.07581
+PASS /kaggle/working/E13/runs/f1_p17_k01.json {'WeedRecall': 64.36057114767641, 'WeedPrecision': 37.613850782803816, 'IoU_weed': 31.129941277268646, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.11398982950837, 'IoU_crop': 49.88887239143621, 'mIoU': 59.04426783273774, 'WeedF1': 47.47953209472689}
+f1_p17_k05 879c4749bddc
+  step 10/100 | loss 0.25110
+  step 20/100 | loss 0.11120
+  step 30/100 | loss 0.15345
+  step 40/100 | loss 0.08712
+  step 50/100 | loss 0.17280
+  step 60/100 | loss 0.12058
+  step 70/100 | loss 0.06232
+  step 80/100 | loss 0.03911
+  step 90/100 | loss 0.10052
+  step 100/100 | loss 0.04035
+PASS /kaggle/working/E13/runs/f1_p17_k05.json {'WeedRecall': 42.6059994357168, 'WeedPrecision': 80.15442198461253, 'IoU_weed': 38.54041140223014, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.4573921240395, 'IoU_crop': 67.57861358034747, 'mIoU': 67.52547236887237, 'WeedF1': 55.637789742567115}
+f1_p17_k10 879c4749bddc
+  step 10/100 | loss 0.24818
+  step 20/100 | loss 0.04122
+  step 30/100 | loss 0.17020
+  step 40/100 | loss 0.19081
+  step 50/100 | loss 0.02670
+  step 60/100 | loss 0.27092
+  step 70/100 | loss 0.11636
+  step 80/100 | loss 0.08454
+  step 90/100 | loss 0.07224
+  step 100/100 | loss 0.19378
+PASS /kaggle/working/E13/runs/f1_p17_k10.json {'WeedRecall': 52.848612125107984, 'WeedPrecision': 73.8499369995529, 'IoU_weed': 44.517758786286926, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.38247188339732, 'IoU_crop': 66.50039032444667, 'mIoU': 69.13354033137696, 'WeedF1': 61.60870353950043}
+raw_rgb_nir_p17_k01 d55a352c5ce3
+  step 10/100 | loss 0.16924
+  step 20/100 | loss 0.14989
+  step 30/100 | loss 0.12379
+  step 40/100 | loss 0.10507
+  step 50/100 | loss 0.09668
+  step 60/100 | loss 0.11013
+  step 70/100 | loss 0.09162
+  step 80/100 | loss 0.08164
+  step 90/100 | loss 0.07837
+  step 100/100 | loss 0.07607
+PASS /kaggle/working/E13/runs/raw_rgb_nir_p17_k01.json {'WeedRecall': 54.20521874700043, 'WeedPrecision': 23.98864652991871, 'IoU_weed': 19.94622694924633, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.4102707589492, 'IoU_crop': 29.070698550902584, 'mIoU': 48.47573208636604, 'WeedF1': 33.25861505870679}
+raw_rgb_nir_p17_k05 d55a352c5ce3
+  step 10/100 | loss 0.22222
+  step 20/100 | loss 0.13889
+  step 30/100 | loss 0.16732
+  step 40/100 | loss 0.10272
+  step 50/100 | loss 0.17246
+  step 60/100 | loss 0.16523
+  step 70/100 | loss 0.07355
+  step 80/100 | loss 0.04266
+  step 90/100 | loss 0.11496
+  step 100/100 | loss 0.04772
+PASS /kaggle/working/E13/runs/raw_rgb_nir_p17_k05.json {'WeedRecall': 33.70574085439458, 'WeedPrecision': 76.06968897291478, 'IoU_weed': 30.47444727589263, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.16056448811557, 'IoU_crop': 67.38706025439264, 'mIoU': 64.67402400613362, 'WeedF1': 46.71328051147575}
+raw_rgb_nir_p17_k10 d55a352c5ce3
+  step 10/100 | loss 0.22518
+  step 20/100 | loss 0.04111
+  step 30/100 | loss 0.17604
+  step 40/100 | loss 0.19607
+  step 50/100 | loss 0.03654
+  step 60/100 | loss 0.31531
+  step 70/100 | loss 0.12242
+  step 80/100 | loss 0.10180
+  step 90/100 | loss 0.07409
+  step 100/100 | loss 0.23629
+PASS /kaggle/working/E13/runs/raw_rgb_nir_p17_k10.json {'WeedRecall': 46.04260047295077, 'WeedPrecision': 68.61227178944813, 'IoU_weed': 38.031969208073754, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.22816557497265, 'IoU_crop': 65.34909993161698, 'mIoU': 66.53641157155447, 'WeedF1': 55.106030039668795}

@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "experiment": "E13",
+  "account": "A",
+  "seed": 0,
+  "parts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fewshot_part": 1,
+  "revision": "51f661151770b6337a2cb79d582d8ddcea24435f",
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "previous_report_sha256": "273b2f2f73499886cb9e5ae24a3adec02c899ebfdb1073156bfd10996e02258c",
+  "archive": "/kaggle/working/E13_inputs/WeedMap_google_drive.zip",
+  "archive_sha256": "dacb80545c98a39fa6dfac0662882d8b508add7db6bbb7e3ad5e46c5235ef928",
+  "rededge_root": "/kaggle/working/E13_data/Tiles/RedEdge",
+  "scenes": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "004"
+  ],
+  "scene_hashes": {
+    "000": "779e41ae8e1fb27aea0aabd0fc6533acf161d7c8b6dd6c34f84a90dc162534e1",
+    "001": "839e0c06910896fcc06646fc8e808313dff502358028e4d49fda887400c2de5b",
+    "002": "779740b9003632d5c55a7e41d56aa802300cf0577d2461f5455148022ba12b5a",
+    "003": "14c856b5e731855314444c911c487e539ec59e7e3ad89f419a7653d0971748fb",
+    "004": "567bd1c8af8947574dd1f91e07d164da8aec5c2136c25378cf18f23ff11cca26"
+  },
+  "total_frames": 970,
+  "adaptation_pool": 296,
+  "adaptation_scenes": [
+    "000",
+    "001",
+    "004"
+  ],
+  "validation_scene": "002",
+  "test_scene": "003",
+  "shot_budgets": [
+    1,
+    5,
+    10
+  ],
+  "selection": {
+    "1": [
+      [
+        "004",
+        "frame0037"
+      ]
+    ],
+    "5": [
+      [
+        "004",
+        "frame0037"
+      ],
+      [
+        "000",
+        "frame0211"
+      ],
+      [
+        "001",
+        "frame0040"
+      ],
+      [
+        "004",
+        "frame0029"
+      ],
+      [
+        "000",
+        "frame0172"
+      ]
+    ],
+    "10": [
+      [
+        "004",
+        "frame0037"
+      ],
+      [
+        "000",
+        "frame0211"
+      ],
+      [
+        "001",
+        "frame0040"
+      ],
+      [
+        "004",
+        "frame0029"
+      ],
+      [
+        "000",
+        "frame0172"
+      ],
+      [
+        "001",
+        "frame0052"
+      ],
+      [
+        "004",
+        "frame0041"
+      ],
+      [
+        "000",
+        "frame0146"
+      ],
+      [
+        "001",
+        "frame0147"
+      ],
+      [
+        "000",
+        "frame0088"
+      ]
+    ]
+  },
+  "outputs": {
+    "E13_02_scene_support.csv": "6b311b98f3a3aa19d1ecfa270ec850b49c73169e4609b42263801659914f9ca3",
+    "E13_02_locked_tiles.csv": "200742ed095062196d0b186a34b8610f8cebfee1bfb128dc351b4ddac419bae3",
+    "E13_02_label_budget.csv": "dd8cccbef21c7a2e274d109fd58019da3cf56c8dc1c24c4afcd35bb9d877aebf"
+  },
+  "training_performed": false,
+  "inference_performed": false,
+  "elapsed_seconds": 91.6672797203064
+}

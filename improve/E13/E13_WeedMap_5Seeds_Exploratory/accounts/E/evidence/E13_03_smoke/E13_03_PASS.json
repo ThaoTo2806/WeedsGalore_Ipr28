@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "account": "E",
+  "seed": 4,
+  "parts": [
+    17,
+    18,
+    19,
+    20
+  ],
+  "fewshot_part": 17,
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "revision": "51f661151770b6337a2cb79d582d8ddcea24435f",
+  "E13_01_sha256": "d4487e1d6fb235a28b9559627db43059cb263d2a340a3190fb576211afb42149",
+  "E13_02_sha256": "e28f3281e3c165b066b141db6d3b1065ced4e288d7e0684238a79341a574c0b6",
+  "models": 4,
+  "strict_loads": 4,
+  "forward_passes": 4,
+  "backward_passes": 4,
+  "input_shape": [
+    1,
+    5,
+    360,
+    480
+  ],
+  "output_shape": [
+    1,
+    3,
+    360,
+    480
+  ],
+  "precision": "FP32",
+  "device": "cuda:0",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.45.2",
+  "smoke_tile": [
+    "000",
+    "frame0185"
+  ],
+  "optimizer_updates": 0,
+  "test_evaluations": 0,
+  "source_checkpoints_modified": false,
+  "outputs": {
+    "E13_03_smoke_summary.csv": "2e785152ed0e0409154aa45031b802ca07519d3130d95610920caeda3de62d5f"
+  },
+  "elapsed_seconds": 11.762964963912964
+}

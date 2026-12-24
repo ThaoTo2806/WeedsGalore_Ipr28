@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "experiment": "E13",
+  "account": "E",
+  "seed": 4,
+  "parts": [
+    17,
+    18,
+    19,
+    20
+  ],
+  "fewshot_part": 17,
+  "repository": "/kaggle/working/WeedsGalore_Ipr28",
+  "revision": "51f661151770b6337a2cb79d582d8ddcea24435f",
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "transformers": "4.45.2",
+    "cuda_available": true,
+    "gpu_count": 2
+  },
+  "patch_hashes": {
+    "configs/e13_weedmap.json": "52bf4d10d7bf7f234ffd11ada3662922782c02374fe914bb78e470f025f39444",
+    "src/scripts/e13_common.py": "27fb458421c1f71bf1dc00a354b10baa1bf3589a91f97576c5095ddfbfff5d9f",
+    "src/scripts/e13_zeroshot.py": "361b30ad98b368c891073ba0a9e192b83b7ba3d7e7022c6ca1817e0fe471c4f1",
+    "src/scripts/e13_fewshot.py": "12ddfbb5cd019d110f610068f21c85bc9d8c5230b124214246a10760f0e544d7",
+    "src/scripts/e13_report.py": "9f2f37ae6d4e19707dc4de3fb9107f4571bd9dc3b575f7e110543d416fcd21bb",
+    "tests/test_e13_weedmap.py": "f369a001d7003557e79590b1fedfcf21e44ec341e5e6c7f298ee1d8b33f041ce"
+  },
+  "e1_root": "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs",
+  "checkpoint_root": "/kaggle/input",
+  "verified_checkpoints": 16,
+  "checkpoint_issues": [],
+  "weedmap_found": true,
+  "rededge_roots": [],
+  "weedmap_archives": [
+    {
+      "path": "/kaggle/working/E13_inputs/WeedMap_google_drive.zip",
+      "bytes": 2294199316,
+      "sha256": "dacb80545c98a39fa6dfac0662882d8b508add7db6bbb7e3ad5e46c5235ef928",
+      "scene_members": {
+        "000": "Tiles/RedEdge/000.zip",
+        "001": "Tiles/RedEdge/001.zip",
+        "002": "Tiles/RedEdge/002.zip",
+        "003": "Tiles/RedEdge/003.zip",
+        "004": "Tiles/RedEdge/004.zip"
+      },
+      "historical_archive_match": true
+    }
+  ],
+  "scene_archives": [],
+  "zero_shot_jobs": 16,
+  "few_shot_jobs": 12,
+  "training_performed": false,
+  "inference_performed": false,
+  "outputs": {
+    "E13_01_schedule.csv": "ff12971c75c8981d26591dc1de0bb25320ba362709fe32f6c6ded140c4cc69cf",
+    "E13_01_verified_checkpoints.csv": "3c2a999fead08ad2c5d919c2c027c299026e2adfa3806d768b679970daa4d462"
+  },
+  "elapsed_seconds": 86.20433807373047,
+  "recovery": {
+    "source_drive_id": "1tGelF2tv9u0hfkibTsIYD_NJRB2XGKjR",
+    "previous_report_sha256": "f95477412f2124644608507c4a5d6765e556c1cfbaf07e6c7c983571f6e2fbd3",
+    "recovery_elapsed_seconds": 49.1317937374115
+  }
+}

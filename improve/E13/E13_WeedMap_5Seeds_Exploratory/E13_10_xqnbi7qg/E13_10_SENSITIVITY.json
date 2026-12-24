@@ -1,0 +1,26 @@
+{
+  "status": "EXPLORATORY_SENSITIVITY_COMPLETE",
+  "previous_sha256": "b29625fa2e975454516a0813779f0fa8204aab24e5b3ab1f4247961f8f3147f1",
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "groups": {
+    "cu128": [
+      0,
+      2
+    ],
+    "cu130": [
+      1,
+      3,
+      4
+    ]
+  },
+  "contrasts": 378,
+  "bootstrap_draws": 3125,
+  "outputs": {
+    "paired_sensitivity.csv": "19a08acb8956387cf4239ea29f7a601c5e54ab9238c34affdf9e797fb6ed3f1b",
+    "label_budget.csv": "5bc3e41bc1c00c066389251f0c3873e00cd8780d27c26635eb53249de5294eb5",
+    "weed_iou_groups.csv": "e9422a72b6af26859b2b33753423e8bf24aad38b39e6d5b2343c0350c9423160"
+  },
+  "strict_runtime_pass": false,
+  "limitation": "Runtime confounded with seed. Descriptive groups only. Fixed target scene 003. Unadjusted percentile intervals.",
+  "created": "2026-12-24T11:22:11.555522+00:00"
+}

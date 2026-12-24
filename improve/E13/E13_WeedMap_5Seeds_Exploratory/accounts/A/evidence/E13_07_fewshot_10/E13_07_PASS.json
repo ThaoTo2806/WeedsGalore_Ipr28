@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "stage": "E13_07",
+  "account": "A",
+  "seed": 0,
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "revision": "51f661151770b6337a2cb79d582d8ddcea24435f",
+  "E13_04_sha256": "ba664156d9fb2015bc5afd8f1870cca061b9e53c93abe63cd4d952bb856f3300",
+  "execution_log_sha256": "97b3ef416df0e4014e26158abc09bb29b678ae3457d9501ca991498d6cb9dd05",
+  "budget": 10,
+  "fewshot_runs": 4,
+  "optimizer_steps": 400,
+  "test_image_evaluations": 816,
+  "validation_image_evaluations": 1008,
+  "result_hashes": {
+    "no_llr_p01_k10.json": "76af38a5aa986543aad30de45c225882860cf8d2937149817878c43c8c0aba68",
+    "raw_msi_p01_k10.json": "359c5de2591ee2e7f576e44802f09847a717f02cb32c6953b7882651f785e6f8",
+    "f1_p01_k10.json": "0585dde64a0714bc6ad25556a31df281078fc5e3e64d86a840e3e4eeb3b20041",
+    "raw_rgb_nir_p01_k10.json": "fee975140148121f700beef56591a88c7d8d8ea14e8672742145551f178ca2df"
+  },
+  "outputs": {
+    "E13_07_matched_results.csv": "85b4c9d1b1155eff8f975319c6dc5a78bd78ec7756be035118687b383572dac0"
+  }
+}

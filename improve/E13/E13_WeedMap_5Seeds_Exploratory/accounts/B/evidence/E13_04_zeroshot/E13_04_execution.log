@@ -1,0 +1,34 @@
+Jobs 16 protocol 2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6
+003 204 14c856b5e731
+no_llr_p05_k00 c9f3595b4f57
+RESUME: verified completed run
+raw_msi_p05_k00 12d5b0ab2f52
+RESUME: verified completed run
+f1_p05_k00 2566f8fea40c
+RESUME: verified completed run
+raw_rgb_nir_p05_k00 bb3f56f0f469
+RESUME: verified completed run
+no_llr_p06_k00 e251029ae7da
+RESUME: verified completed run
+raw_msi_p06_k00 472a978c0b14
+PASS /kaggle/working/E13/runs/raw_msi_p06_k00.json {'WeedRecall': 42.700240547529226, 'WeedPrecision': 15.993528636328971, 'IoU_weed': 13.167534617889183, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.56715389808765, 'IoU_crop': 10.043933898204623, 'mIoU': 39.59287413806049, 'WeedF1': 23.27086944563993}
+f1_p06_k00 1ab9bb58696f
+PASS /kaggle/working/E13/runs/f1_p06_k00.json {'WeedRecall': 47.691238194410104, 'WeedPrecision': 19.44827635288773, 'IoU_weed': 16.02907017667347, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.4985001717236, 'IoU_crop': 21.867624494350675, 'mIoU': 44.46506494758258, 'WeedF1': 27.629403824863125}
+raw_rgb_nir_p06_k00 035493354ede
+PASS /kaggle/working/E13/runs/raw_rgb_nir_p06_k00.json {'WeedRecall': 48.60049040282258, 'WeedPrecision': 18.46563939796145, 'IoU_weed': 15.448653346524035, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.74662655914665, 'IoU_crop': 13.977892540922058, 'mIoU': 41.72439081553092, 'WeedF1': 26.76281255555965}
+no_llr_p07_k00 9c4cdbde7cd3
+PASS /kaggle/working/E13/runs/no_llr_p07_k00.json {'WeedRecall': 59.444908216719654, 'WeedPrecision': 15.81889899082157, 'IoU_weed': 14.277999399177013, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 94.84046263098803, 'IoU_crop': 2.245684944218753, 'mIoU': 37.1213823247946, 'WeedF1': 24.98818578246801}
+raw_msi_p07_k00 d1da338c8d05
+PASS /kaggle/working/E13/runs/raw_msi_p07_k00.json {'WeedRecall': 50.68891997940657, 'WeedPrecision': 17.033463266255627, 'IoU_weed': 14.61216159674935, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.08778892023736, 'IoU_crop': 0.4715170787872142, 'mIoU': 37.057155865257975, 'WeedF1': 25.49844866927941}
+f1_p07_k00 500c2af6c84f
+PASS /kaggle/working/E13/runs/f1_p07_k00.json {'WeedRecall': 66.94551176704994, 'WeedPrecision': 19.834828973097444, 'IoU_weed': 18.065578557221507, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 96.0627065309966, 'IoU_crop': 1.8535608425088026, 'mIoU': 38.6606153102423, 'WeedF1': 30.60261725387788}
+raw_rgb_nir_p07_k00 df329f7a1730
+PASS /kaggle/working/E13/runs/raw_rgb_nir_p07_k00.json {'WeedRecall': 53.2756058045544, 'WeedPrecision': 16.740562006736038, 'IoU_weed': 14.597374941522355, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.94929609413208, 'IoU_crop': 0.31100112672961905, 'mIoU': 36.952557387461354, 'WeedF1': 25.475932496658352}
+no_llr_p08_k00 0d45862dda52
+PASS /kaggle/working/E13/runs/no_llr_p08_k00.json {'WeedRecall': 48.269192173333835, 'WeedPrecision': 28.5440797553399, 'IoU_weed': 21.857597454256165, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.1378537400611, 'IoU_crop': 47.803031507599215, 'mIoU': 54.9328275673055, 'WeedF1': 35.874000326424024}
+raw_msi_p08_k00 57b9aefc5348
+PASS /kaggle/working/E13/runs/raw_msi_p08_k00.json {'WeedRecall': 54.45158362880637, 'WeedPrecision': 16.550950996262856, 'IoU_weed': 14.538174317683385, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.21702218237935, 'IoU_crop': 3.8990555247674186, 'mIoU': 37.88475067494338, 'WeedF1': 25.385727342502015}
+f1_p08_k00 c891000db880
+PASS /kaggle/working/E13/runs/f1_p08_k00.json {'WeedRecall': 36.10103577962705, 'WeedPrecision': 28.998628514286114, 'IoU_weed': 19.162805490923855, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.88974430219965, 'IoU_crop': 50.568374068608044, 'mIoU': 55.20697462057718, 'WeedF1': 32.16239398187618}
+raw_rgb_nir_p08_k00 a0c36a35d826
+PASS /kaggle/working/E13/runs/raw_rgb_nir_p08_k00.json {'WeedRecall': 44.73544134799694, 'WeedPrecision': 20.127781311263444, 'IoU_weed': 16.119616357323054, 'n_valid_pixels': 13012439, 'n_crop_gt_pixels': 668227, 'three_class_metrics_available': True, 'IoU_bg': 95.9102848069535, 'IoU_crop': 12.394150994587957, 'mIoU': 41.474684052954835, 'WeedF1': 27.76381263217371}

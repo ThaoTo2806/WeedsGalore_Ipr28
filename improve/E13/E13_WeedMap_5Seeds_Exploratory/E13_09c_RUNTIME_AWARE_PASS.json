@@ -1,0 +1,37 @@
+{
+  "status": "RUNTIME_AWARE_AGGREGATION_PASS",
+  "strict_original_runtime_check": "FAILED",
+  "strict_original_report_pass": false,
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "zero_shot_runs": 80,
+  "few_shot_runs": 60,
+  "total_runs": 140,
+  "seeds": 5,
+  "bootstrap_resamples": 3125,
+  "original_script_sha256": "9f2f37ae6d4e19707dc4de3fb9107f4571bd9dc3b575f7e110543d416fcd21bb",
+  "analysis_script_sha256": "3e8d6b285086649b580fef1ade27ce84425ba86dd006a63f9555ba819ef71e93",
+  "original_runs_modified": false,
+  "within_seed_runtime_consistency": true,
+  "global_runtime_consistency": false,
+  "runtime_groups": {
+    "cu128": [
+      0,
+      2
+    ],
+    "cu130": [
+      1,
+      3,
+      4
+    ]
+  },
+  "runtime_equivalence_established": false,
+  "runtime_sensitivity": "PENDING",
+  "limitation": "Runtime environment is confounded with seed. Cross-runtime numerical equivalence is not established.",
+  "report_sha256": "55d03784522e22fe01ecf18a55e484f7fd2c925ac75bb577ae3bd5c2f946a151",
+  "outputs": {
+    "runtime_per_run.csv": "687eb84c31cae4567fd5e99041add8255fee024ae40a28d8182db03d2c03b335",
+    "e13_report_runtime_aware.py": "3e8d6b285086649b580fef1ade27ce84425ba86dd006a63f9555ba819ef71e93",
+    "environment_by_seed.csv": "7b3a795ff6820f40715f9012775de8967c8279c1ac6ceec870a7ffe834ff2450"
+  },
+  "elapsed_seconds": 2.2475316524505615
+}

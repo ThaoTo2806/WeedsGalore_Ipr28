@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "experiment": "E13",
+  "account": "A",
+  "seed": 0,
+  "parts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "revision": "51f661151770b6337a2cb79d582d8ddcea24435f",
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "E13_01_sha256": "273b2f2f73499886cb9e5ae24a3adec02c899ebfdb1073156bfd10996e02258c",
+  "E13_02_sha256": "dcc4db6e0b4ea63a87d87f3f1a411222a8973af89f748af0c9a5e1bb14ea4a6e",
+  "E13_03_sha256": "9b6a9864353562b951363b83ada37e0322f75cae4d389d0b4ad485a691383a7d",
+  "arms": [
+    "no_llr",
+    "raw_msi",
+    "f1",
+    "raw_rgb_nir"
+  ],
+  "zero_shot_runs": 16,
+  "test_scene": "003",
+  "unique_test_frames": 204,
+  "image_evaluations": 3264,
+  "valid_pixels_per_run": 13012439,
+  "gt_weed_pixels_per_run": 343799,
+  "training_performed": false,
+  "optimizer_updates": 0,
+  "result_directory": "/kaggle/working/E13",
+  "result_hashes": {
+    "no_llr_p01_k00.json": "ed215f363dec9d1bca81815822c83375ded6939ee43bc097a08abb69628fd694",
+    "raw_msi_p01_k00.json": "42c3834fc434579c7cc48a026f9e45033fe130570f9a5bc72439edff7a3383e1",
+    "f1_p01_k00.json": "f69b7cc24d0319f1877cd91701c770598375bee7b16d25ca89e5d7fe1e2caba8",
+    "raw_rgb_nir_p01_k00.json": "fd5db9742c9cc67b77509f706f2183dae2a7b43ee484901a355e355d32777e92",
+    "no_llr_p02_k00.json": "57b01e645cc289f982f55e669da16446fe07d471601ae5181c5845c2ff1a3ad9",
+    "raw_msi_p02_k00.json": "2fd9d33eea695249846e24c5c4e8eef6163d34c49661df7affb1492c09fdf72e",
+    "f1_p02_k00.json": "0160c3f1bffbaeacfbee9cf62498abf268d2c102222902f2b08f99e7232a4b84",
+    "raw_rgb_nir_p02_k00.json": "15d537bbc0270f70da610e2932fecc5e61bdb598de289ec7576825e1ad0b5aa4",
+    "no_llr_p03_k00.json": "fc8b522b074fea4173a6c73507aa8ff801192d59a1ce5b2792a7f4d49bae2c90",
+    "raw_msi_p03_k00.json": "1054896805ece804f494abff20f5c90b96c9e25d8c26364d3f0e1ddde030ac52",
+    "f1_p03_k00.json": "b1da72145edc66441cf42e3056eb1c286fcfde49a48c5ee0eb5a88e4ed13061e",
+    "raw_rgb_nir_p03_k00.json": "da323d723fcf0d27bbab960ffeef041697716419b29696d26fd0aa871991d553",
+    "no_llr_p04_k00.json": "b84747ebcdcee42bc0277eb7246023055c51cf958eb0caf743435cf6640f4575",
+    "raw_msi_p04_k00.json": "4e78dcd555a31c338033847078f936cde646f346e0054a03a004cb457d2c89c8",
+    "f1_p04_k00.json": "a10f4e03d263c558b5720b84b32734a58a81b5a6f30a5cd4179752af00ab4ee0",
+    "raw_rgb_nir_p04_k00.json": "f05b62ec7bef21e0405ea647155b3cfc2dd7ddc32dc32a1e639b5dc2533e1dfc"
+  },
+  "outputs": {
+    "E13_04_execution.log": "a98175dbc21dcf947928c7c5bdd72fb79f077e4291ac78b4c52a9e715384abf0",
+    "E13_04_by_checkpoint.csv": "7d78f6966a58db554efcbf5b1ee3cd5b235186c0ebc3df39a5cd05e0ab008e18",
+    "E13_04_by_seed.csv": "71316f385e0a9621b236001ce760dc3496e426a472ab623a5aac89ddd1ebb376"
+  },
+  "elapsed_seconds": 264.10393023490906
+}

@@ -1,0 +1,40 @@
+{
+  "status": "RECOVERY_PASS",
+  "account": "C",
+  "seed": 2,
+  "parts": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "protocol": "2fc5588b1b908002abdc10637cb3b9856e8255936b8ab1b7ab1fd98f7e9aabd6",
+  "revision": "51f661151770b6337a2cb79d582d8ddcea24435f",
+  "zero_shot_runs": 16,
+  "image_evaluations": 3264,
+  "test_frames": 204,
+  "result_hashes": {
+    "no_llr_p09_k00.json": "0049831389e4ee766db3652cad163ad6d2c8755e11e13e51fde66587c5512d5e",
+    "raw_msi_p09_k00.json": "5049528637355fd5076bf519f5bf62db2a1378298b419d551d5dec1284fd23e5",
+    "f1_p09_k00.json": "7790784aa0908601f0070cee3a3cdb1a220c0c64a1ef1407a6bab029872a9e69",
+    "raw_rgb_nir_p09_k00.json": "3f2934f8baa838e010c7aafaa68a2a388db0220459574bf0e89059902b5882d6",
+    "no_llr_p10_k00.json": "22ee4dd7afccce88bee992b523bf38eb9c49198b85c09f55ba0d248115fa0b6f",
+    "raw_msi_p10_k00.json": "30df927620440656a471b4e9325876c0ab2f33d8b299349f4ef78cf446d8da35",
+    "f1_p10_k00.json": "6bb9d3c8059fb4040c41ec865a3f39dad786f100fe2ee95dad9a4a7ff481499a",
+    "raw_rgb_nir_p10_k00.json": "4a7c13abab17500ba47d139ba6be07595dac1feea2f3992bd5c2e7e8c3cac755",
+    "no_llr_p11_k00.json": "c4436685c83d7cafc4afe6d399e0b3eb97094ad5f07bb43e514ddde7e03e22cd",
+    "raw_msi_p11_k00.json": "14ca60fb79cb9a2cda50697b8adf5f85287eb1435ff338d1a3373f5da7c54113",
+    "f1_p11_k00.json": "7cc573fc5f5ae77f2f73b02b042ad4bff907e95e9c1f2bcb8d203a3be0347059",
+    "raw_rgb_nir_p11_k00.json": "da303544808a4165819de483f9fa677569e353cd20793aa0423f934e27d39efb",
+    "no_llr_p12_k00.json": "b9cf58a7f9de9fcb95392e36bbdd3c2ad2b96982fae6c8024ead757d4c76a1e8",
+    "raw_msi_p12_k00.json": "06c8b86ae89d8dac2cef71f262e91812575a09b013988cc711653775a486dab9",
+    "f1_p12_k00.json": "442edabdb1d833e4c754816beaeb60da1341858a9f148a39fffc4f96847af0f7",
+    "raw_rgb_nir_p12_k00.json": "b206942416c9735649101fdb73c00026a33b97cf9539f541b67053fc8c9576d0"
+  },
+  "backup": "/kaggle/working/E13_C_Seed2_ZeroShot_Recovery_1798109774085015938.zip",
+  "backup_sha256": "baa30982dcb67a7490d8b5e0d92e30e76c392817f6f767645eca848131dc4d1a",
+  "outputs": {
+    "E13_04_recovered_results.csv": "930c6fe56c83c69a7b68f7c0938217854b41f4361238ccbf3f0ec5e3818c4867"
+  },
+  "inference_repeated": false
+}
