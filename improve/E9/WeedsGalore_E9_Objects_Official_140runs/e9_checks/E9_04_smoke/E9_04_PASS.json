@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "protocol_sha256": "01b9beca67ce41f5570f0a7bb0a66297363eb94a616b48106a3ec9fd2147f95f",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu128",
+  "results": [
+    {
+      "arm": "encoder_h2",
+      "part": 1,
+      "fold": "lodo_2023-05-25",
+      "seed": 0,
+      "tta": "none",
+      "images": 48,
+      "matched_confusions": 48,
+      "params": 24609267,
+      "weed_iou_pct": 36.647421859446546,
+      "checkpoint_sha256": "2ad298ab5be532c27410a3c94d9950f332416661ff150088ac738e5c4b0bae9c",
+      "config_sha256": "a6b57f430dca5e34fc9329a684d95e6bce7d1526d69748fb144df296ab34ec85",
+      "reference_sha256": "7972508a6914feb4328896b1d4288f9b3a0a304770259aeb39e2e6866a9a6f23",
+      "masks": "/kaggle/working/e9_checks/E9_04_smoke/E1_encoder_h2_part01_seed0_none_masks.npz",
+      "masks_sha256": "5280e462120a615f111c69ae568ab99b97902fb1cc7c403c6d2112e08e7404cc",
+      "peak_allocated_mib": 410.091796875,
+      "elapsed_seconds": 14.498660564422607
+    },
+    {
+      "arm": "raw_rgb_nir",
+      "part": 1,
+      "fold": "lodo_2023-05-25",
+      "seed": 0,
+      "tta": "none",
+      "images": 48,
+      "matched_confusions": 48,
+      "params": 24607827,
+      "weed_iou_pct": 35.91225428350494,
+      "checkpoint_sha256": "28eae38631f5b286054e625aa6c29afe7651db8473b1c8b87874101a16b33939",
+      "config_sha256": "2cd5b7d6a242862de94a7ebd8623e9ff6e4aa2cd80f47dc14b08baa4dab60808",
+      "reference_sha256": "a0a4f61f89e5f352bcbe9c24d653621563226c589413470b8d41d4f74572e2ef",
+      "masks": "/kaggle/working/e9_checks/E9_04_smoke/E1_raw_rgb_nir_part01_seed0_none_masks.npz",
+      "masks_sha256": "c10163ffa3b2721dd4be0d255ebd4b4f335f722af5ab87900366565a98e22f5a",
+      "peak_allocated_mib": 394.2412109375,
+      "elapsed_seconds": 6.3522889614105225
+    },
+    {
+      "arm": "raw_rgb_re",
+      "part": 1,
+      "fold": "lodo_2023-05-25",
+      "seed": 0,
+      "tta": "none",
+      "images": 48,
+      "matched_confusions": 48,
+      "params": 24607827,
+      "weed_iou_pct": 37.22534955511168,
+      "checkpoint_sha256": "3095b1a0aee4d5c8d6e59ef5a5dbc06cb037146fc8327f15ee9f96d1664164e3",
+      "config_sha256": "051f736c1f73e86e1c2c086bf7fd89ba4797a4c4efdc3ee9690c304abf5d402b",
+      "reference_sha256": "b7e89aad6f40753eaa2baeb25beb068e486415133a43629684d4e9cffb3fafa9",
+      "masks": "/kaggle/working/e9_checks/E9_04_smoke/E1_raw_rgb_re_part01_seed0_none_masks.npz",
+      "masks_sha256": "bccc528d890c3624e5cad00c8c1d1be45354481320c2e16511478ddedf3c3153",
+      "peak_allocated_mib": 394.2412109375,
+      "elapsed_seconds": 6.386458396911621
+    }
+  ],
+  "elapsed_seconds": 28.239137172698975
+}

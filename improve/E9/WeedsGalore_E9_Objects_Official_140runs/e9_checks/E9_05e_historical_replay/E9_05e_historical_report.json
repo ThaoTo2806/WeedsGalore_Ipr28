@@ -1,0 +1,228 @@
+{
+  "historical_commit": "07d03c4d56c6cf35bb0419ca3031d74c3241e8f1",
+  "checkpoints": 4,
+  "images": 120,
+  "matched_confusions": 116,
+  "remaining_mismatches": 4,
+  "different_pixels_vs_E9_05b": 0,
+  "records": [
+    {
+      "arm": "encoder_h2",
+      "part": 4,
+      "seed": 0,
+      "fold": "lodo_2023-06-15",
+      "images": 12,
+      "matched": 11,
+      "different_pixels_vs_E9_05b": 0,
+      "mask_path": "/kaggle/working/e9_checks/E9_05e_historical_replay/encoder_h2_part04_seed0_historical.npz",
+      "sha256": "662a2d06b9009d558fed2b431b19b2ddcb9935f922c00041cfdafd4c1c4cf803"
+    },
+    {
+      "arm": "raw_rgb_nir",
+      "part": 8,
+      "seed": 1,
+      "fold": "lodo_2023-06-15",
+      "images": 12,
+      "matched": 11,
+      "different_pixels_vs_E9_05b": 0,
+      "mask_path": "/kaggle/working/e9_checks/E9_05e_historical_replay/raw_rgb_nir_part08_seed1_historical.npz",
+      "sha256": "7c4e72ababb59b05b1a621e99fdd7878185e6b201a4a59e1719eb4ca9d3b07eb"
+    },
+    {
+      "arm": "raw_rgb_nir",
+      "part": 11,
+      "seed": 2,
+      "fold": "lodo_2023-06-06",
+      "images": 48,
+      "matched": 47,
+      "different_pixels_vs_E9_05b": 0,
+      "mask_path": "/kaggle/working/e9_checks/E9_05e_historical_replay/raw_rgb_nir_part11_seed2_historical.npz",
+      "sha256": "7e59fb0eb4c152e1f846a8d3bc80433bf05553b4da76db44ffd7dbd2b909d1e8"
+    },
+    {
+      "arm": "raw_rgb_re",
+      "part": 14,
+      "seed": 3,
+      "fold": "lodo_2023-05-30",
+      "images": 48,
+      "matched": 47,
+      "different_pixels_vs_E9_05b": 0,
+      "mask_path": "/kaggle/working/e9_checks/E9_05e_historical_replay/raw_rgb_re_part14_seed3_historical.npz",
+      "sha256": "4d040c39467da21c3b00498dad2232fc256a0fdf6993f720b9a7807dc89ddba8"
+    }
+  ],
+  "issues": [
+    {
+      "arm": "encoder_h2",
+      "part": 4,
+      "seed": 0,
+      "name": "2023-06-15_0728",
+      "computed": [
+        [
+          220335,
+          2266,
+          4664
+        ],
+        [
+          4708,
+          38131,
+          6527
+        ],
+        [
+          15052,
+          10160,
+          58157
+        ]
+      ],
+      "expected": [
+        [
+          220335,
+          2266,
+          4664
+        ],
+        [
+          4708,
+          38131,
+          6527
+        ],
+        [
+          15053,
+          10160,
+          58156
+        ]
+      ],
+      "absolute_difference": 2,
+      "minimum_changed_pixels": 1,
+      "different_vs_previous": 0
+    },
+    {
+      "arm": "raw_rgb_nir",
+      "part": 8,
+      "seed": 1,
+      "name": "2023-06-15_0169",
+      "computed": [
+        [
+          252705,
+          1382,
+          4259
+        ],
+        [
+          892,
+          18965,
+          753
+        ],
+        [
+          23093,
+          2651,
+          55300
+        ]
+      ],
+      "expected": [
+        [
+          252706,
+          1381,
+          4259
+        ],
+        [
+          892,
+          18965,
+          753
+        ],
+        [
+          23093,
+          2651,
+          55300
+        ]
+      ],
+      "absolute_difference": 2,
+      "minimum_changed_pixels": 1,
+      "different_vs_previous": 0
+    },
+    {
+      "arm": "raw_rgb_nir",
+      "part": 11,
+      "seed": 2,
+      "name": "2023-06-06_0670",
+      "computed": [
+        [
+          301201,
+          1370,
+          5408
+        ],
+        [
+          1372,
+          14263,
+          598
+        ],
+        [
+          2124,
+          379,
+          33285
+        ]
+      ],
+      "expected": [
+        [
+          301201,
+          1370,
+          5408
+        ],
+        [
+          1373,
+          14262,
+          598
+        ],
+        [
+          2124,
+          379,
+          33285
+        ]
+      ],
+      "absolute_difference": 2,
+      "minimum_changed_pixels": 1,
+      "different_vs_previous": 0
+    },
+    {
+      "arm": "raw_rgb_re",
+      "part": 14,
+      "seed": 3,
+      "name": "2023-05-30_0649",
+      "computed": [
+        [
+          344311,
+          323,
+          1237
+        ],
+        [
+          710,
+          3390,
+          33
+        ],
+        [
+          1556,
+          33,
+          8407
+        ]
+      ],
+      "expected": [
+        [
+          344311,
+          323,
+          1237
+        ],
+        [
+          709,
+          3391,
+          33
+        ],
+        [
+          1556,
+          33,
+          8407
+        ]
+      ],
+      "absolute_difference": 2,
+      "minimum_changed_pixels": 1,
+      "different_vs_previous": 0
+    }
+  ]
+}

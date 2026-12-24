@@ -1,0 +1,21 @@
+{
+  "experiment": "E1",
+  "arm": "raw_rgb_re",
+  "part": 20,
+  "fold": "lodo_2023-06-15",
+  "seed": 4,
+  "tta": "none",
+  "split": "test",
+  "images": 12,
+  "checkpoint_sha256": "8c7fdb2c2f782caa3ed6b0d11f6c15c0b7cbe30907978e5ea54135375c30ca32",
+  "config_sha256": "c7464c419a7f791d86e3b23ffe435a21b1782b9397d58dbce6aa8253dea91364",
+  "reference_sha256": "449c7bc9f15c6f08ae2bc443727bd1be6d068fa8f3155f4120b3a7e6e4daeb54",
+  "protocol_sha256": "01b9beca67ce41f5570f0a7bb0a66297363eb94a616b48106a3ec9fd2147f95f",
+  "status": "PASS",
+  "origin": "new",
+  "matched_confusions": 12,
+  "masks": "/kaggle/working/E9_evaluation/test_predictions/masks/E1_raw_rgb_re_part20_seed4_none_masks.npz",
+  "masks_sha256": "af6c7540ffa0cea3f3a1fb10e8035e9438f149921d0656d1c579de27aa653d56",
+  "weed_iou_pct": 56.82413690571748,
+  "params": 24607827
+}

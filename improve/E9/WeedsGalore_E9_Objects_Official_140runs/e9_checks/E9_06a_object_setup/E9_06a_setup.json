@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "mask_manifest": "/kaggle/working/E9_evaluation/replay_audit/E9_05f_audited_masks.csv",
+  "mask_manifest_sha256": "910ce6573e92dac999491f07bcdd82897f6f4e5ecf63bfd6f157b7623fd15385",
+  "checkpoint_sets": 60,
+  "image_evaluations": 2340,
+  "matcher_path": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/e7_checks/E7_04_matcher/e7_object_matching.py",
+  "matcher_sha256": "0b77880e755636481b2e7c7f94996b2f0714d33cacb4c8ecffb9a3301d74744a",
+  "gt_report": "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/e7_checks/E7_03_gt_audit/E7_03_PASS.json",
+  "gt_files": [
+    "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/e7_checks/E7_03_gt_audit/E7_03_PASS.json",
+    "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/e7_checks/E7_03_gt_audit/E7_03_gt_weed_objects.csv"
+  ],
+  "object_files": [
+    "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/objects/E7_07_per_image.csv",
+    "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/objects/E7_07_per_image_size.csv",
+    "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/objects/E7_07_pooled_by_seed.csv",
+    "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/objects/E7_07_size_by_seed.csv"
+  ],
+  "seed_statistics": [
+    "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/statistics/E7_08_metrics_by_seed.csv"
+  ],
+  "elapsed_seconds": 0.10959243774414062
+}

@@ -1,0 +1,17 @@
+{
+  "status": "AUDITED_WITH_DISCREPANCIES",
+  "checkpoints": 60,
+  "strict_cm_matched_checkpoints": 56,
+  "stable_discrepant_checkpoints": 4,
+  "image_evaluations": 2340,
+  "matched_confusions": 2336,
+  "mismatched_confusions": 4,
+  "minimum_changed_pixels": 4,
+  "historical_replay_different_pixels": 0,
+  "max_abs_fold_miou_delta_pp": 0.00014351703221393564,
+  "max_abs_fold_weed_iou_delta_pp": 6.666804447519326e-05,
+  "max_abs_image_cover_delta_pp": 0.00027777777777515666,
+  "object_metric_impact": "not_yet_established",
+  "manifest": "/kaggle/working/E9_evaluation/replay_audit/E9_05f_audited_masks.csv",
+  "manifest_sha256": "910ce6573e92dac999491f07bcdd82897f6f4e5ecf63bfd6f157b7623fd15385"
+}

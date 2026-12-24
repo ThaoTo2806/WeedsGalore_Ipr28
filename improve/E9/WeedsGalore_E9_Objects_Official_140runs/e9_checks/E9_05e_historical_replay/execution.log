@@ -1,0 +1,34 @@
+
+[3] MODULE ORIGIN
+eval_lodo | /kaggle/working/e9_checks/E9_05d_historical_source/E1_original/src/scripts/eval_lodo.py
+llr_extension_eval_new | /kaggle/working/e9_checks/E9_05d_historical_source/E1_original/src/scripts/llr_extension_eval_new.py
+datasets | /kaggle/working/e9_checks/E9_05d_historical_source/E1_original/src/datasets/__init__.py
+GPU: Tesla T4
+
+START encoder_h2_part04_seed0
+ MISMATCH 2023-06-15_0728 | L1 = 2 | replay pixel diff = 0
+encoder_h2 | part 04 | 11/12 E1 matched | pixel diff vs E9.05b=0 | 5.2s
+
+START raw_rgb_nir_part08_seed1
+ MISMATCH 2023-06-15_0169 | L1 = 2 | replay pixel diff = 0
+raw_rgb_nir | part 08 | 11/12 E1 matched | pixel diff vs E9.05b=0 | 2.1s
+
+START raw_rgb_nir_part11_seed2
+ MISMATCH 2023-06-06_0670 | L1 = 2 | replay pixel diff = 0
+raw_rgb_nir | part 11 | 47/48 E1 matched | pixel diff vs E9.05b=0 | 5.8s
+
+START raw_rgb_re_part14_seed3
+ MISMATCH 2023-05-30_0649 | L1 = 2 | replay pixel diff = 0
+raw_rgb_re | part 14 | 47/48 E1 matched | pixel diff vs E9.05b=0 | 5.8s
+
+========================================================================
+HISTORICAL REPLAY SUMMARY
+========================================================================
+Checkpoint: 4
+Images: 120
+Matched E1: 116
+Remaining mismatch: 4
+Different pixels vs E9.05b: 0
+
+Report: /kaggle/working/e9_checks/E9_05e_historical_replay/E9_05e_historical_report.json
+E9.05e REPLAY STABLE | E1 discrepancies retained for audit

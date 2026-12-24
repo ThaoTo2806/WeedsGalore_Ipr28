@@ -1,0 +1,9 @@
+threshold,metric,best_full,best_reduced,same_best,same_full_ranking
+0.5,f1,f1,f1,True,False
+0.5,recall_small,raw_rgb_re,raw_rgb_re,True,True
+0.5,count_mae,f1,f1,True,True
+0.5,mean_matched_iou,raw_msi,raw_msi,True,True
+0.25,f1,raw_rgb_nir,raw_rgb_nir,True,False
+0.25,recall_small,raw_rgb,raw_rgb,True,True
+0.25,count_mae,f1,f1,True,True
+0.25,mean_matched_iou,raw_msi,raw_rgb_re,False,False

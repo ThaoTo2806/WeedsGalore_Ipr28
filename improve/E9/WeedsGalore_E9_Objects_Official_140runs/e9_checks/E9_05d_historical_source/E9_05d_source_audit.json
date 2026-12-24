@@ -1,0 +1,53 @@
+{
+  "historical_commit": "07d03c4d56c6cf35bb0419ca3031d74c3241e8f1",
+  "current_commit": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+  "historical_source": "/kaggle/working/e9_checks/E9_05d_historical_source/E1_original",
+  "source_files": [
+    {
+      "file": "src/scripts/eval_lodo.py",
+      "old_sha256": "38941f0a9f93cfa54f3be56dd73be54f21810726a64b8eca5b40c15d1b7617c4",
+      "current_sha256": "d53fec3f7f10198a2793e70b144a73384cfb8f1162226b435f7bd3909d4a6c8f",
+      "identical": false
+    },
+    {
+      "file": "src/scripts/llr_extension_eval_new.py",
+      "old_sha256": "ad49969bd23934a54a33a68d116f5a60b2446e6911bc6c41e4912fbdef434fa2",
+      "current_sha256": "ad49969bd23934a54a33a68d116f5a60b2446e6911bc6c41e4912fbdef434fa2",
+      "identical": true
+    },
+    {
+      "file": "src/scripts/llr_extension_eval.py",
+      "old_sha256": "30d517343db110a507b90b4ac54d5d775a640effc2b4aef14483e787cf123408",
+      "current_sha256": "30d517343db110a507b90b4ac54d5d775a640effc2b4aef14483e787cf123408",
+      "identical": true
+    },
+    {
+      "file": "src/nets/ccmc_sr.py",
+      "old_sha256": "be85c3b791e69dec2c8aac7feca60745f3e280dd2362b88513af64a0657be82a",
+      "current_sha256": "be85c3b791e69dec2c8aac7feca60745f3e280dd2362b88513af64a0657be82a",
+      "identical": true
+    },
+    {
+      "file": "src/ccmc_metrics.py",
+      "old_sha256": "9324fe0a58b961754c7d1907400c28ca5373d483c35a3e6eda285197e329f0dd",
+      "current_sha256": "9324fe0a58b961754c7d1907400c28ca5373d483c35a3e6eda285197e329f0dd",
+      "identical": true
+    },
+    {
+      "file": "configs/lodo_q2.json",
+      "old_sha256": "3bc5be78729764c888abf1671ef84b43d4edb34163978567a3988917a9725fc3",
+      "current_sha256": "bd408701af1ef36f3a4456fe5377de355a74788a3683987c2a1ae41fb09a759d",
+      "identical": false
+    }
+  ],
+  "function_comparison": {
+    "audit": "CHANGED",
+    "build_net": "CHANGED",
+    "fold_split_hash": "SAME",
+    "lines": "SAME",
+    "main": "CHANGED",
+    "resolve_baseline_lock": "NEW",
+    "run_eval": "CHANGED"
+  },
+  "elapsed_seconds": 0.08762359619140625
+}

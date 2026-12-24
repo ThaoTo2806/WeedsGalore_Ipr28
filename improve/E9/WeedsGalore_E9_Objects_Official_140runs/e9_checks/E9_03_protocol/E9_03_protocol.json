@@ -1,0 +1,122 @@
+{
+  "E12_area_candidates_px": [
+    0,
+    3,
+    5,
+    10
+  ],
+  "all_comparison_arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "checkpoint": "official_E1_best_validation_EMA",
+  "checkpoint_manifest_sha256": "390585ec88988ab81c24a83782ab55b0878d3b26c7fe9f9f2cbb531d6090b162",
+  "connectivity": 8,
+  "count_unit": "weeds per image",
+  "cover_unit": "percentage points",
+  "display_names": {
+    "encoder_h2": "Encoder-H/2",
+    "f1": "Stage-1",
+    "no_llr": "No refinement",
+    "raw_msi": "Five-band",
+    "raw_rgb": "RGB",
+    "raw_rgb_nir": "RGB+NIR",
+    "raw_rgb_re": "RGB+RE"
+  },
+  "experiment": "E9",
+  "folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "gt_csv_sha256": "4a42c183e23d2ce5991fa36a061ec195deb5bc2dcb432b52dee4efa1dfbbadbe",
+  "gt_images": 156,
+  "gt_instances": 10029,
+  "input_order": [
+    "R",
+    "G",
+    "B",
+    "NIR",
+    "RE"
+  ],
+  "input_shape": [
+    5,
+    600,
+    600
+  ],
+  "iou_threshold_primary": 0.5,
+  "iou_threshold_sensitivity": 0.25,
+  "matcher_sha256": "0b77880e755636481b2e7c7f94996b2f0714d33cacb4c8ecffb9a3301d74744a",
+  "matching": "E7 official greedy one-to-one",
+  "min_area_primary": 0,
+  "new_arms": [
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "encoder_h2"
+  ],
+  "new_test_image_evaluations": 2340,
+  "primary_area_filter": "none",
+  "purpose": "Complete object evaluation for missing E1 arms",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "size_bins": {
+    "large": "area >= 148",
+    "medium": "46 <= area <= 147",
+    "small": "area <= 45"
+  },
+  "split_records": [
+    {
+      "fold": "lodo_2023-05-25",
+      "group_source": "image_id",
+      "manifest_sha256": "4de4577bba832b2f04333f0f9ca1dbe2e3566b1db1d0e7a1331c641a68f37526",
+      "split_seed": 2023,
+      "test": 48,
+      "train": 86,
+      "val": 22
+    },
+    {
+      "fold": "lodo_2023-05-30",
+      "group_source": "image_id",
+      "manifest_sha256": "97ed44a6d779a0ef6c465786a0889e3505132e7d343c68150545b98d30d6721d",
+      "split_seed": 2023,
+      "test": 48,
+      "train": 86,
+      "val": 22
+    },
+    {
+      "fold": "lodo_2023-06-06",
+      "group_source": "image_id",
+      "manifest_sha256": "3c1d1dd643a130096c3be7fa040e66a66ba4947b17e8a940a458920316447552",
+      "split_seed": 2023,
+      "test": 48,
+      "train": 86,
+      "val": 22
+    },
+    {
+      "fold": "lodo_2023-06-15",
+      "group_source": "image_id",
+      "manifest_sha256": "fd96433f8e967c82c021da38cd4a9c79ef20b682bff58c735013fb3d2324dce1",
+      "split_seed": 2023,
+      "test": 12,
+      "train": 114,
+      "val": 30
+    }
+  ],
+  "test_checkpoints": 60,
+  "test_use": "Final evaluation only",
+  "tta": "none",
+  "validation_checkpoints": 140,
+  "validation_image_evaluations": 3360,
+  "validation_use": "E12 postprocessing selection only"
+}

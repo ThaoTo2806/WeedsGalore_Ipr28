@@ -1,0 +1,17 @@
+========================================================================
+E9.06b | OFFICIAL OBJECT EVALUATION
+========================================================================
+PASS official E7 matcher
+Traceback (most recent call last):
+  File "/kaggle/working/E9_evaluation/objects/e9_06b_object_evaluation.py", line 129, in <module>
+    require(
+    ~~~~~~~^
+        sha(gt_csv) == gt_report["gt_objects_sha256"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "Official GT object CSV SHA mismatch"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/kaggle/working/E9_evaluation/objects/e9_06b_object_evaluation.py", line 30, in require
+    raise RuntimeError(message)
+RuntimeError: Official GT object CSV SHA mismatch

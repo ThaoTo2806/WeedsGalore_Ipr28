@@ -1,0 +1,422 @@
+{
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "ram_gib": 31.346481323242188,
+    "free_gib": 18.014244079589844
+  },
+  "scan_errors": [],
+  "repository": {
+    "candidates": [
+      "/kaggle/working/WeedsGalore_Ipr28",
+      "/kaggle/input/datasets/phpadmin123/weedsgalore-e0-pilot-ef8938b/source/repo_ef8938b"
+    ],
+    "selected_for_inventory": "/kaggle/working/WeedsGalore_Ipr28",
+    "revision": "9ca7a04066525b3c6e3d997cee2a21718d241ccb",
+    "arms": {
+      "no_llr": {
+        "segformer": true,
+        "ccmc": false,
+        "head": "bilinear",
+        "use_low_level_refine": false,
+        "llr_source": "none"
+      },
+      "f1": {
+        "segformer": true,
+        "ccmc": false,
+        "head": "bilinear",
+        "use_low_level_refine": true,
+        "llr_source": "f1"
+      },
+      "encoder_h2": {
+        "segformer": true,
+        "ccmc": false,
+        "head": "bilinear",
+        "use_low_level_refine": true,
+        "llr_source": "encoder_h2"
+      },
+      "raw_rgb": {
+        "segformer": true,
+        "ccmc": false,
+        "head": "bilinear",
+        "use_low_level_refine": true,
+        "llr_source": "raw_rgb"
+      },
+      "raw_rgb_nir": {
+        "segformer": true,
+        "ccmc": false,
+        "head": "bilinear",
+        "use_low_level_refine": true,
+        "llr_source": "raw_rgb_nir"
+      },
+      "raw_rgb_re": {
+        "segformer": true,
+        "ccmc": false,
+        "head": "bilinear",
+        "use_low_level_refine": true,
+        "llr_source": "raw_rgb_re"
+      },
+      "raw_msi": {
+        "segformer": true,
+        "ccmc": false,
+        "head": "bilinear",
+        "use_low_level_refine": true,
+        "llr_source": "raw"
+      }
+    },
+    "scripts": {
+      "src/train.py": true,
+      "src/ccmc_common.py": true,
+      "src/ccmc_metrics.py": true,
+      "src/weedmap_evaluation.py": true,
+      "src/nets/segformer.py": true,
+      "src/nets/spectral_llr.py": true,
+      "src/scripts/eval_lodo.py": true,
+      "src/scripts/eval_weed_objects.py": true,
+      "src/scripts/build_lodo_splits.py": true,
+      "src/scripts/run_lodo.py": true,
+      "src/scripts/exp28_weedmap.py": true,
+      "src/scripts/make_instance_bins.py": true
+    }
+  },
+  "dataset": [
+    {
+      "root": "/kaggle/working/weedsgalore-dataset",
+      "complete": true,
+      "dates": [
+        {
+          "date": "2023-05-25",
+          "images": 48,
+          "expected": 48,
+          "missing_instance": 0,
+          "missing_band_files": 0,
+          "missing_examples": [],
+          "pass": true
+        },
+        {
+          "date": "2023-05-30",
+          "images": 48,
+          "expected": 48,
+          "missing_instance": 0,
+          "missing_band_files": 0,
+          "missing_examples": [],
+          "pass": true
+        },
+        {
+          "date": "2023-06-06",
+          "images": 48,
+          "expected": 48,
+          "missing_instance": 0,
+          "missing_band_files": 0,
+          "missing_examples": [],
+          "pass": true
+        },
+        {
+          "date": "2023-06-15",
+          "images": 12,
+          "expected": 12,
+          "missing_instance": 0,
+          "missing_band_files": 0,
+          "missing_examples": [],
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "checkpoint_coverage": [
+    {
+      "arm": "no_llr",
+      "all_candidates": 20,
+      "nonpilot_candidates": 20,
+      "expected": 20,
+      "multiple": 1,
+      "missing_parts": [],
+      "needed_E9": false,
+      "needed_E11": true
+    },
+    {
+      "arm": "f1",
+      "all_candidates": 20,
+      "nonpilot_candidates": 20,
+      "expected": 20,
+      "multiple": 1,
+      "missing_parts": [],
+      "needed_E9": false,
+      "needed_E11": true
+    },
+    {
+      "arm": "encoder_h2",
+      "all_candidates": 20,
+      "nonpilot_candidates": 20,
+      "expected": 20,
+      "multiple": 0,
+      "missing_parts": [],
+      "needed_E9": true,
+      "needed_E11": false
+    },
+    {
+      "arm": "raw_rgb",
+      "all_candidates": 20,
+      "nonpilot_candidates": 20,
+      "expected": 20,
+      "multiple": 0,
+      "missing_parts": [],
+      "needed_E9": false,
+      "needed_E11": false
+    },
+    {
+      "arm": "raw_rgb_nir",
+      "all_candidates": 20,
+      "nonpilot_candidates": 20,
+      "expected": 20,
+      "multiple": 0,
+      "missing_parts": [],
+      "needed_E9": true,
+      "needed_E11": false
+    },
+    {
+      "arm": "raw_rgb_re",
+      "all_candidates": 20,
+      "nonpilot_candidates": 20,
+      "expected": 20,
+      "multiple": 0,
+      "missing_parts": [],
+      "needed_E9": true,
+      "needed_E11": false
+    },
+    {
+      "arm": "raw_msi",
+      "all_candidates": 20,
+      "nonpilot_candidates": 20,
+      "expected": 20,
+      "multiple": 1,
+      "missing_parts": [],
+      "needed_E9": false,
+      "needed_E11": false
+    }
+  ],
+  "archive_errors": [],
+  "archives": [
+    {
+      "path": "/kaggle/working/weedsgalore-dataset.zip",
+      "members": 1119,
+      "checkpoints": 0,
+      "has_lodo_config": false,
+      "has_semantics": true,
+      "has_weedmap": false,
+      "has_e7_masks": false
+    },
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/archives/SPECTRAL_ABLATION_BOOTSTRAP_20261204_102630_491754.zip",
+      "members": 10,
+      "checkpoints": 0,
+      "has_lodo_config": false,
+      "has_semantics": false,
+      "has_weedmap": false,
+      "has_e7_masks": false
+    },
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/archives/FINAL_MASTER_RESULTS_20261204_104343_321953.zip",
+      "members": 23,
+      "checkpoints": 0,
+      "has_lodo_config": false,
+      "has_semantics": false,
+      "has_weedmap": false,
+      "has_e7_masks": false
+    },
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/archives/B2_RAW_RGB_TEST_EVIDENCE_20261204_100347_094800.zip",
+      "members": 50,
+      "checkpoints": 0,
+      "has_lodo_config": false,
+      "has_semantics": false,
+      "has_weedmap": false,
+      "has_e7_masks": false
+    },
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/archives/DEEPLABV3PLUS_HISTORY_20261204_073115_489549.zip",
+      "members": 4,
+      "checkpoints": 0,
+      "has_lodo_config": false,
+      "has_semantics": false,
+      "has_weedmap": false,
+      "has_e7_masks": false
+    },
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/doc/result_rv/FJCAI2027_FINAL_EVIDENCE_20261204_105343_054860/archives/DEEPLABV3PLUS_TEST_EVIDENCE_20261204_072749_213130.zip",
+      "members": 12,
+      "checkpoints": 0,
+      "has_lodo_config": false,
+      "has_semantics": false,
+      "has_weedmap": false,
+      "has_e7_masks": false
+    },
+    {
+      "path": "/kaggle/working/WeedsGalore_Ipr28/improve/E6/WeedsGalore_E6_WeedMap_raw_light_5seeds_results/e6_checks/E6_03_spatial_audit/official_tiling/scripts.zip",
+      "members": 3,
+      "checkpoints": 0,
+      "has_lodo_config": false,
+      "has_semantics": false,
+      "has_weedmap": false,
+      "has_e7_masks": false
+    }
+  ],
+  "evidence": {
+    "E1_macro": [
+      "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_macro_by_seed.csv"
+    ],
+    "E1_runs": [
+      "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/official_report/tables/E1_all_runs_with_instance_recall.csv"
+    ],
+    "E7_GT": [
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/e7_checks/E7_03_gt_audit/E7_03_gt_weed_objects.csv",
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/e7_checks/E7_03_gt_audit/E7_03_gt_weed_objects.csv"
+    ],
+    "E7_masks": [
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/predictions/E7_06_E1_verified_masks.csv"
+    ],
+    "E7_metrics": [
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/statistics/E7_08_metrics_by_seed.csv",
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E2_E4/statistics/E7_08_metrics_by_seed.csv",
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_Objects_Official_120runs/E7_evaluation/E1/statistics/E7_08_metrics_by_seed.csv"
+    ],
+    "E5_selection": [
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/e5_checks/E5_05_protocol/E5_source_selection.json",
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_E2_20ckpt_none_D4/e5_checks/E5_05_protocol/E5_source_selection.json",
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_E4_20ckpt_none_D4/e5_checks/E5_05_protocol/E5_source_selection.json",
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_E1_20ckpt_none_D4/e5_checks/E5_05_protocol/E5_source_selection.json"
+    ],
+    "E5_E1_manifest": [
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/e5_checks/E5_05d_E1/E5_E1_verified_checkpoints.json",
+      "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_E1_20ckpt_none_D4/e5_checks/E5_05d_E1/E5_E1_verified_checkpoints.json"
+    ]
+  },
+  "artifacts": {
+    "E1 summaries": {
+      "count": 280,
+      "examples": [
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed2_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed3_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed0_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed4_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed1_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed2_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed3_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed0_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed4_none_summary.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed1_none_summary.json"
+      ]
+    },
+    "E1 instance CSV": {
+      "count": 140,
+      "examples": [
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed1_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed0_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed3_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed2_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed4_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed1_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed0_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed3_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed2_none_instances.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed4_none_instances.csv"
+      ]
+    },
+    "E1 confusion candidates": {
+      "count": 140,
+      "examples": [
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed3_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed4_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed0_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed2_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-06-06/seed1_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed3_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed4_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed0_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed2_none_per_image.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/WeedsGalore_E1_LODO_Official_140runs/test_metrics/raw_rgb_re/lodo_2023-05-25/seed1_none_per_image.csv"
+      ]
+    },
+    "E7 masks NPZ": {
+      "count": 160,
+      "examples": [
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E4_raw_msi_zscore_specaug_part09_seed2_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part07_seed1_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E4_raw_msi_zscore_specaug_part20_seed4_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part01_seed0_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part12_seed2_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part19_seed4_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E4_raw_msi_zscore_specaug_part07_seed1_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E4_raw_msi_zscore_specaug_part19_seed4_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part09_seed2_none_masks.npz",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E2_raw_light_part02_seed0_none_masks.npz"
+      ]
+    },
+    "E7 object/stat CSV": {
+      "count": 40,
+      "examples": [
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/E7_E2E4_portable_masks.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/statistics/E7_08_count_error.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/statistics/E7_08_paired_summary.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/statistics/E7_08_mean_sd.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/statistics/E7_08_size_counts_by_seed.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/statistics/E7_08_paired_by_seed.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/statistics/E7_08_metrics_by_seed.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/predictions/E7_06_E2E4_verified_masks.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/objects/E7_07_pooled_by_seed.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E7/WeedsGalore_E7_E2E4_Objects_40runs/E7_evaluation/E2_E4/objects/E7_07_per_image.csv"
+      ]
+    },
+    "E5 report CSV": {
+      "count": 13,
+      "examples": [
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/E5_10_scene_by_seed.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/E5_10_scene_mean_sd.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/E5_10_checkpoint_scene_iou.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/E5_10_paired_D4_minus_none.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/sensitivity/E5_11_checkpoint_scene_counts.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/sensitivity/E5_11_tta_contrasts.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/sensitivity/E5_11_tta_pairs_by_seed.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/sensitivity/E5_11_pixel_support.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/sensitivity/E5_11_label_contrasts.csv",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E5/WeedsGalore_E5_WeedMap_Official_60ckpt_none_D4/E5_evaluation/official_report/sensitivity/E5_11_scene_by_seed.csv"
+      ]
+    },
+    "LODO manifests": {
+      "count": 85,
+      "examples": [
+        "/kaggle/input/datasets/phpadmin123/weedsgalore-e0-pilot-ef8938b/splits_lodo/lodo_2023-05-25/manifest.json",
+        "/kaggle/input/datasets/phpadmin123/weedsgalore-e0-pilot-ef8938b/splits_lodo/lodo_2023-05-30/manifest.json",
+        "/kaggle/input/datasets/phpadmin123/weedsgalore-e0-pilot-ef8938b/splits_lodo/lodo_2023-06-06/manifest.json",
+        "/kaggle/input/datasets/phpadmin123/weedsgalore-e0-pilot-ef8938b/splits_lodo/lodo_2023-06-15/manifest.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E4/E4_part13_2023-05-25_seed3_results/splits_lodo/lodo_2023-05-25/manifest.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E4/E4_part20_2023-06-15_seed4_results/splits_lodo/lodo_2023-06-15/manifest.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E4/E4_part18_2023-05-30_seed4_results/splits_lodo/lodo_2023-05-30/manifest.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E4/E4_part09_2023-05-25_seed2_results/splits_lodo/lodo_2023-05-25/manifest.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E4/E4_part06_2023-05-30_seed1_results/splits_lodo/lodo_2023-05-30/manifest.json",
+        "/kaggle/working/WeedsGalore_Ipr28/improve/E4/WeedsGalore_E4_LODO_Official_160runs/splits_lodo/lodo_2023-06-06/manifest.json"
+      ]
+    },
+    "WeedMap archives": {
+      "count": 0,
+      "examples": []
+    }
+  },
+  "status": {
+    "repository_found": true,
+    "dataset_complete": true,
+    "E9_checkpoint_candidates": "60/60",
+    "E11_checkpoint_candidates": "40/40",
+    "all_E1_checkpoint_candidates": "140/140",
+    "E1_evidence_found": true,
+    "E7_mask_candidates": 160,
+    "E7_metrics_found": true,
+    "E5_report_candidates": 13,
+    "CUDA_available": true,
+    "checkpoint_hash_verified": false
+  }
+}
