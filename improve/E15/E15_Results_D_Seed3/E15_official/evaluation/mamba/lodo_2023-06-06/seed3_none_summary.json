@@ -1,0 +1,41 @@
+{
+  "arm": "mamba",
+  "fold": "lodo_2023-06-06",
+  "seed": 3,
+  "tta": "none",
+  "n_images": 48,
+  "params": 27430683,
+  "checkpoint": "best_val.pth",
+  "ckpt_sha256": "b698de77bdd47e1cba2b37e0e49ea14ec513c170d9945492274ac3b4117a64fd",
+  "metrics": {
+    "miou": 0.8106052334489912,
+    "iou_bg": 0.9732636309327234,
+    "iou_crop": 0.7584545798688773,
+    "iou_weed": 0.700097489545373,
+    "bf1_crop": 0.9113346095398468,
+    "bf1_weed": 0.8916722641659496,
+    "bf1_fg": 0.9015034368528982
+  },
+  "split_manifest_sha256": {
+    "train": "5809a92bfea7aaf2c7f741b27336265819e7d4c17e04827cb586c63ffa690b52",
+    "val": "8b3da0ba439ae64d19a07ef5eef00d8003f6f1544466c8775b5f05d0a4f78a7c",
+    "test": "800de5062a6ef23b7c41f9bd4b0543bf022ada24d93a316aaa6124b68ebcb3dc"
+  },
+  "group_source": "image_id",
+  "train_git_commit": "unknown",
+  "eval_source_commit": "unknown",
+  "tta_aggregation": "none",
+  "precision": "fp32",
+  "role": "primary",
+  "split": "test",
+  "baseline_lock": {
+    "path": "/kaggle/working/e15_checks/D/E15_06_s56ow1hs/configs/e15_smoke.json",
+    "sha256": "d23d6e62b3406d726b1af94e58d032a70e21fcc3e421a8a75518771e4224532c"
+  },
+  "run_summary_val_keys": {
+    "best_val_miou": 81.0491943359375,
+    "best_val_sha256": "b698de77bdd47e1cba2b37e0e49ea14ec513c170d9945492274ac3b4117a64fd",
+    "final_val_miou": 80.97389221191406,
+    "final_ema_val_miou": 81.01834106445312
+  }
+}
