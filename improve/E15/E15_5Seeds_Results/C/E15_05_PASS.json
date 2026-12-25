@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "account": "C",
+  "seed": 2,
+  "kit": "/kaggle/working/e15_checks/C/E15_05_cu130_r5ri7a_6/kit",
+  "split_source": "/kaggle/input/datasets/phpadmin123/e15-t4-kit/evidence/full/original/src/datasets/weedsgalore/splits",
+  "verification": "EXTRACTED_FILE_PRESENCE_ONLY",
+  "checksums_verified": false,
+  "runtime": {
+    "python": "3.13.16",
+    "python_tag": "cp313",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "abi": true,
+    "gpu": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "libraries": {
+      "torchvision": "0.26.0+cu130",
+      "transformers": "4.45.2",
+      "timm": "1.0.30",
+      "einops": "0.8.2",
+      "numpy": "2.1.3",
+      "absl-py": "2.0.0"
+    }
+  },
+  "mismatch": {},
+  "dataset": "/kaggle/working/weedsgalore-dataset",
+  "legacy_splits": "/kaggle/working/e15_checks/C/E15_05_cu130_r5ri7a_6/legacy_splits",
+  "pending": [],
+  "jobs": 16,
+  "training": false,
+  "model_inference": false,
+  "free_GiB": 17.87,
+  "output_sizes_bytes": {
+    "parity.log": 100,
+    "install.log": 150,
+    "runtime_smp.log": 33,
+    "build.log": 818232
+  },
+  "previous_pending": "/kaggle/working/e15_checks/C/E15_05_6sxluaym/E15_05_PENDING.json",
+  "original_kit": "/kaggle/input/datasets/phpadmin123/e15-t4-kit",
+  "cu130_probe": {
+    "key": "E15_Mamba_T4_cu130_cp313_torch211",
+    "source": "104cc47e9101e5401a675fa2b784f2952b9b037f3b1dd83b5ac544394e95d028",
+    "wheel": "4ce84d6778ca132415068836af626748e1c3edb27e4041391487a2f35cdcb5b2",
+    "runtime": {
+      "python": "3.13.16",
+      "python_tag": "cp313",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "cudnn": 92700,
+      "abi": true,
+      "gpu": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ],
+      "libraries": {
+        "torchvision": "0.26.0+cu130",
+        "transformers": "4.45.2",
+        "timm": "1.0.30",
+        "einops": "0.8.2",
+        "numpy": "2.1.3",
+        "absl-py": "2.0.0"
+      }
+    },
+    "parity": {
+      "ok": true,
+      "max_rel_err_out": 1.3494963013727101e-07,
+      "max_rel_err_grad": 2.7405314995121444e-07
+    }
+  },
+  "original_mismatch": {
+    "torch": [
+      "2.11.0+cu128",
+      "2.11.0+cu130"
+    ],
+    "cuda": [
+      "12.8",
+      "13.0"
+    ]
+  },
+  "bundle": "/kaggle/working/e15_checks/C/E15_05_cu130_r5ri7a_6/E15_Mamba_T4_cu130_cp313_torch211.zip"
+}
