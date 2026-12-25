@@ -1,0 +1,72 @@
+{
+  "arms": [
+    "no_llr",
+    "f1",
+    "encoder_h2",
+    "raw_rgb",
+    "raw_rgb_nir",
+    "raw_rgb_re",
+    "raw_msi"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "folds": [
+    "lodo_2023-05-25",
+    "lodo_2023-05-30",
+    "lodo_2023-06-06",
+    "lodo_2023-06-15"
+  ],
+  "tta": "none",
+  "precision": "FP32",
+  "checkpoint": "E1 best_val.pth EMA",
+  "validation_only": true,
+  "selection_unit": "arm, seed, held-out fold",
+  "primary": "count MAE, equal date weights after per-fold scoring",
+  "methods": [
+    "CC",
+    "CC_area",
+    "watershed",
+    "watershed_area"
+  ],
+  "connectivity": 8,
+  "minimum_area_px": [
+    0,
+    3,
+    5,
+    10
+  ],
+  "watershed": "negative Euclidean distance of binary weed mask, per component, 8-connected, no watershed lines; ensure at least one marker per component",
+  "markers": "h-maxima (pixels); one marker per connected plateau, fallback to first distance maximum in row-major order",
+  "h_px": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "filter": "remove predicted objects smaller than minimum area after segmentation; zero disables filtering",
+  "validation_rule": "minimise mean absolute count error on validation only within each method. Tie: lower min area then lower h. Freeze all choices before test scoring.",
+  "reporting": [
+    "count MAE",
+    "relative MAE = 100 * sum absolute error / sum GT",
+    "RMSE",
+    "R2",
+    "bias",
+    "paired seed CI",
+    "by date",
+    "pooled"
+  ],
+  "sensitivity_exclusions_test_only": [
+    "2023-05-30_0649",
+    "2023-06-06_0670",
+    "2023-06-15_0169",
+    "2023-06-15_0728"
+  ],
+  "primary_test_images": 156,
+  "validation_predictions": 3360,
+  "test_predictions": 5460
+}

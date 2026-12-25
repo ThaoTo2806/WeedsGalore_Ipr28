@@ -1,0 +1,16 @@
+{
+ "status": "PASS",
+ "validation": 3360,
+ "test": 5460,
+ "CC_count_differences_vs_E10": 0,
+ "training": false,
+ "bootstrap": 3125,
+ "unit": "paired seed, fixed dates",
+ "method_order": [
+  "CC",
+  "CC_area",
+  "watershed",
+  "watershed_area"
+ ],
+ "scope": "Counts only. No mask equivalence claim. Fixed validation selection. Date macro averages metrics across dates."
+}
